@@ -228,6 +228,23 @@ async function auditViewport(client, url, vp) {
     const loadedFamilies = [...new Set(fonts.filter((f) => f.status === 'loaded').map((f) => f.family))];
     const h1Text = document.querySelector('h1')?.textContent?.trim() || '';
     const hasVietDiacritics = /[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i.test(h1Text);
+    const bodyText = document.body.innerText || '';
+    const rawHtml = document.documentElement.innerHTML || '';
+    const forbiddenStrings = ['8 video', '6 BẢN DEMO', 'KINGFOODmart'];
+    const foundForbidden = forbiddenStrings.filter(
+      (s) => bodyText.includes(s) || rawHtml.includes(s)
+    );
+    const requiredStrings = [
+      'KINGFOODMART',
+      'LIVE PREVIEW · 3S HOOK',
+      'Trình chiếu 6 bản tiêu biểu',
+      'tách lớp âm thanh',
+      'trạm tăng tốc độc lập',
+    ];
+    const missingRequired = requiredStrings.filter(
+      (s) => !bodyText.includes(s) && !rawHtml.includes(s)
+    );
+
     return {
       innerWidth: window.innerWidth,
       scrollWidth: document.documentElement.scrollWidth,
@@ -235,6 +252,8 @@ async function auditViewport(client, url, vp) {
       sections,
       loadedFamilies,
       hasVietDiacritics,
+      foundForbidden,
+      missingRequired,
     };
   })()`);
 
@@ -281,6 +300,13 @@ async function auditViewport(client, url, vp) {
   })()`);
 
   // Wait briefly for video frame/poster paint, then capture Playground + TikTok UI screenshot
+  await client.evaluate(`(() => {
+    const tb = document.querySelector('.ratio-toolbar');
+    if (tb) {
+      const top = tb.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top, behavior: 'instant' });
+    }
+  })()`);
   await sleep(900);
   await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-02-playground-tiktok.png`));
 
@@ -313,7 +339,46 @@ async function auditViewport(client, url, vp) {
     variantChecks.push(res);
   }
 
-  // Test Mini Hook Playground edits + Custom Campaign CTA drawer + TimelineProgressPill beat click
+  // Test the 3 Supermarket Quick-Select Hook preset buttons + Copy Hook Config button
+  const hookPresetChecks = [];
+  for (const preset of [
+    { id: 'price-shock', vId: 'v01', eyebrow: 'ĐI CHỢ TIỆC CUỐI NĂM', offer: 'TỪ 9.9K' },
+    { id: 'gift-tet', vId: 'v06', eyebrow: 'TRÁI CÂY & QUÀ TẾT', offer: 'DEAL HỜI' },
+    { id: 'combo-save', vId: 'v03', eyebrow: 'MÂM TIỆC 5 NGƯỜI', offer: 'GIẢM 50%' },
+  ]) {
+    const res = await client.evaluate(`(async () => {
+      const btn = document.querySelector('.kfm-preset-btn[data-preset-id="${preset.id}"]');
+      btn.click();
+      await new Promise((r) => setTimeout(r, 350));
+      return {
+        id: "${preset.id}",
+        active: btn.classList.contains('is-active'),
+        eyebrow: document.getElementById('hook-preview-eyebrow').textContent,
+        offer: document.getElementById('hook-preview-offer').textContent,
+        subline: document.getElementById('hook-preview-subline').textContent,
+        src: document.getElementById('demo-video').getAttribute('src'),
+      };
+    })()`);
+    hookPresetChecks.push({ expected: preset, actual: res });
+  }
+
+  // Test Copy Hook Config button feedback
+  const copyHookCheck = await client.evaluate(`(async () => {
+    const btn = document.getElementById('copy-hook-config-btn');
+    btn.click();
+    await new Promise((r) => setTimeout(r, 250));
+    return {
+      label: document.getElementById('copy-hook-config-label').textContent.trim(),
+      hasCopiedClass: btn.classList.contains('is-copied'),
+    };
+  })()`);
+
+  // Capture Hook Playground with the 3 authentic banner preset buttons + Live Preview
+  await client.evaluate(`document.getElementById('hook-pills').scrollIntoView({ behavior: 'instant', block: 'center' })`);
+  await sleep(350);
+  await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-03b-hook-playground.png`));
+
+  // Also test custom input edit + run brief drawer + TimelineProgressPill beat click
   const playgroundCheck = await client.evaluate(`(async () => {
     const titleInput = document.getElementById('hook-title-input');
     const offerInput = document.getElementById('hook-offer-input');
@@ -335,10 +400,6 @@ async function auditViewport(client, url, vp) {
     };
   })()`);
 
-  await client.evaluate(`document.getElementById('hook-preview-card').scrollIntoView({ behavior: 'instant', block: 'center' })`);
-  await sleep(400);
-  await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-03b-hook-playground.png`));
-
   // Capture Comparison & Workflow + Footer CTA screenshots
   await client.evaluate(`document.getElementById('comparison').scrollIntoView({ behavior: 'instant', block: 'start' })`);
   await sleep(450);
@@ -352,10 +413,22 @@ async function auditViewport(client, url, vp) {
     baseMetrics.overflowPx === 0 &&
     playgroundCheck.overflowAfterActions === 0 &&
     baseMetrics.hasVietDiacritics &&
+    baseMetrics.foundForbidden.length === 0 &&
+    baseMetrics.missingRequired.length === 0 &&
     baseMetrics.sections.every((s) => s.opacity >= 0.99) &&
     tiktokOnState.visibleClass &&
     tiktokOffState.pressed === 'false' &&
     variantChecks.every((v) => v.active && v.src && v.src.includes(`/${v.vId}.mp4`) && v.beats === 4) &&
+    hookPresetChecks.every(
+      (p) =>
+        p.actual.active &&
+        p.actual.eyebrow === p.expected.eyebrow &&
+        p.actual.offer === p.expected.offer &&
+        p.actual.src &&
+        p.actual.src.includes(`/${p.expected.vId}.mp4`)
+    ) &&
+    copyHookCheck.label === 'Đã sao chép' &&
+    copyHookCheck.hasCopiedClass &&
     playgroundCheck.previewEyebrow === 'ĐẠI TIỆC CUỐI NĂM' &&
     playgroundCheck.previewOffer === '-35%' &&
     playgroundCheck.drawerOpen &&
@@ -372,6 +445,8 @@ async function auditViewport(client, url, vp) {
     tiktokOnState,
     tiktokOffState,
     variantChecks,
+    hookPresetChecks,
+    copyHookCheck,
     playgroundCheck,
   };
 }

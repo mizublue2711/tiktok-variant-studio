@@ -110,19 +110,19 @@
           <div class="metrics-bar" role="list">
             <div class="metric-cell" role="listitem">
               <div class="metric-cell__value"><span>11</span> Biến thể Video</div>
-              <p class="metric-cell__desc">Tối ưu cho từng nhóm khách &amp; A/B Test</p>
+              <p class="metric-cell__desc">Trình chiếu 6 bản tiêu biểu bên dưới</p>
             </div>
             <div class="metric-cell" role="listitem">
-              <div class="metric-cell__value"><span>3</span> Tỷ lệ chuẩn</div>
+              <div class="metric-cell__value"><span>3</span> Tỷ lệ Đa nền tảng</div>
               <p class="metric-cell__desc">
                 <span class="metric-cell__mono">9:16</span> TikTok/Reels ·
-                <span class="metric-cell__mono">4:5</span> Facebook/IG Feed ·
+                <span class="metric-cell__mono">4:5</span> FB/IG Feed ·
                 <span class="metric-cell__mono">1:1</span> Square
               </p>
             </div>
             <div class="metric-cell" role="listitem">
               <div class="metric-cell__value"><span>5 – 10</span> Phút / Bản</div>
-              <p class="metric-cell__desc">Bao gồm đổi Hook, Render &amp; Tự động kiểm lỗi</p>
+              <p class="metric-cell__desc">Từ lúc đổi dữ liệu đến khi xuất file sạch</p>
             </div>
           </div>
         </div>
@@ -143,7 +143,7 @@
               </h2>
             </div>
             <p class="section-lead">
-              Toàn bộ 8 video bên dưới là thành phẩm xuất trực tiếp từ dữ liệu chiến dịch Đại tiệc cuối năm Kingfoodmart — không cắt nền mờ 2 bên, tự căn vùng an toàn hiển thị.
+              Chọn tỷ lệ khung hình hoặc bấm thử các biến thể bên dưới để xem cách hệ thống tự động căn vùng an toàn (không bị nút Tim/Bình luận của TikTok che mất giá) và tự động điều chỉnh câu mở đầu 3 giây theo từng nhóm khách hàng.
             </p>
           </div>
 
@@ -234,7 +234,7 @@
                   </button>
 
                   <div class="audio-hint-toast" id="audio-hint-toast" role="status" aria-live="polite">
-                    Bản demo xuất không kèm nhạc nền (đã sẵn sàng bật tiếng)
+                    Bản xuất sạch tách lớp âm thanh — sẵn sàng ghép nhạc trend TikTok hoặc lồng tiếng theo chiến dịch.
                   </div>
 
                   <!-- Authentic TikTok UI Safe-Zone Simulator (9:16) -->
@@ -346,7 +346,7 @@
               <div>
                 <div class="cluster-head">
                   <h3 class="cluster-head__title">Ma trận biến thể theo nhóm bán hàng</h3>
-                  <span class="type-mono-tag" style="color: var(--fg-3);">6 BẢN DEMO THẬT</span>
+                  <span class="type-mono-tag" style="color: var(--fg-3);">6 BẢN TIÊU BIỂU</span>
                 </div>
                 <div class="variant-groups" id="variant-matrix"></div>
               </div>
@@ -355,10 +355,16 @@
               <div class="hook-playground">
                 <div class="cluster-head">
                   <h3 class="cluster-head__title">Thử đổi Hook 3 giây đầu (1-Click)</h3>
-                  <span class="type-mono-tag" style="color: var(--accent);">INTERACTIVE</span>
+                  <span class="type-mono-tag" style="color: var(--accent);">LIVE PREVIEW · 3S HOOK</span>
                 </div>
 
-                <div class="hook-pills" id="hook-pills" role="group" aria-label="Chọn 5 mẫu Hook 3 giây đầu"></div>
+                <!-- 3 Supermarket Quick-Select Buttons (modeled directly from real Hook Banner Menu) -->
+                <div
+                  class="hook-preset-menu"
+                  id="hook-pills"
+                  role="group"
+                  aria-label="Chọn nhanh 3 nhóm Hook ngành siêu thị"
+                ></div>
 
                 <div class="hook-inputs">
                   <div class="field-group">
@@ -368,8 +374,8 @@
                       class="field-input"
                       type="text"
                       maxlength="36"
-                      value="GIỎ HÀNG ĐẠI TIỆC"
-                      placeholder="VD: ĐẠI TIỆC CUỐI NĂM"
+                      value="MÂM TIỆC 5 NGƯỜI"
+                      placeholder="VD: ĐI CHỢ TIỆC CUỐI NĂM"
                     />
                   </div>
                   <div class="field-group">
@@ -378,57 +384,85 @@
                       id="hook-offer-input"
                       class="field-input"
                       type="text"
-                      maxlength="10"
-                      value="-50%"
-                      placeholder="VD: -35%"
+                      maxlength="14"
+                      value="GIẢM 50%"
+                      placeholder="VD: TỪ 9.9K"
                     />
                   </div>
                 </div>
 
-                <div class="quick-chips" id="offer-quick-chips">
-                  <span class="quick-chips__label">Đổi nhanh mức giảm:</span>
-                </div>
-
-                <!-- Live Simulated Hook Banner Preview -->
+                <!-- Authentic Banner Preview Card (PillFrameContainer + BreakoutPercentTag + VoucherTicketChip) -->
                 <div class="hook-preview-card" id="hook-preview-card" data-theme="orange">
                   <div class="hook-preview-card__top">
                     <div class="hook-preview-brand">
-                      <span class="hook-preview-brand-mark">KINGFOODmart</span>
+                      <span class="hook-preview-brand-mark">KINGFOODMART</span>
                       <span>Xem trước thẻ Hook</span>
                     </div>
-                    <span class="type-mono-tag" id="hook-preview-tag" style="color: var(--fg-3);">
-                      LIVE PREVIEW · v03
+                    <span class="type-mono-tag" id="hook-preview-tag" style="color: var(--accent);">
+                      LIVE PREVIEW · 3S HOOK
                     </span>
                   </div>
 
-                  <div class="hook-preview-stage">
-                    <div class="hook-preview-pill">
-                      <div class="hook-preview-eyebrow" id="hook-preview-eyebrow">GIỎ HÀNG ĐẠI TIỆC</div>
-                      <div class="hook-preview-offer" id="hook-preview-offer">-50%</div>
+                  <div class="kfm-banner-wrap">
+                    <!-- Top-left tilted breakout % tag -->
+                    <span class="kfm-breakout-tag kfm-breakout-tag--tl" id="hook-tag-tl" aria-hidden="true">%</span>
+                    <!-- Bottom-right tilted breakout % tag -->
+                    <span class="kfm-breakout-tag kfm-breakout-tag--br" id="hook-tag-br" aria-hidden="true">%</span>
+
+                    <!-- Outer glossy frame with electric rim & chasing chevrons -->
+                    <div class="kfm-pill-frame">
+                      <div class="kfm-chevrons kfm-chevrons--left" aria-hidden="true">
+                        <span>›</span><span>›</span>
+                      </div>
+
+                      <div class="kfm-pill-core">
+                        <div class="kfm-pill-gloss" aria-hidden="true"></div>
+                        <div class="kfm-eyebrow-pill" id="hook-preview-eyebrow">MÂM TIỆC 5 NGƯỜI</div>
+                        <div class="kfm-offer-3d" id="hook-preview-offer">GIẢM 50%</div>
+                      </div>
+
+                      <div class="kfm-chevrons kfm-chevrons--right" aria-hidden="true">
+                        <span>‹</span><span>‹</span>
+                      </div>
+                    </div>
+
+                    <!-- Serrated Voucher Ticket Chip -->
+                    <div class="kfm-voucher-chip">
+                      <span class="kfm-voucher-star" aria-hidden="true">★</span>
+                      <span id="hook-preview-subline">ĐỦ MÓN NGON · KHÔNG LO ĐẮT ĐỎ</span>
+                      <span class="kfm-voucher-star" aria-hidden="true">★</span>
                     </div>
                   </div>
 
-                  <div class="hook-preview-sub">
-                    <span id="hook-preview-subline">CHỐT ĐƠN HÔM NAY · ĐỦ ĐẦY MÓN</span>
-                    <span style="color: var(--accent);">Tự xuất 9:16 · 4:5 · 1:1</span>
-                  </div>
+                  <p class="hook-preview-caption">
+                    Xem trước trực tiếp bố cục 3 giây đầu — xuất file MP4 hoàn chỉnh trong 5–10 phút.
+                  </p>
                 </div>
 
-                <button
-                  type="button"
-                  id="run-custom-campaign-btn"
-                  class="btn-roll btn-roll--accent"
-                  style="width: 100%;"
-                >
-                  <span class="btn-roll__fill" aria-hidden="true"></span>
-                  <span class="btn-roll__icon" aria-hidden="true">▶</span>
-                  <span class="btn-roll__viewport">
-                    <span class="btn-roll__track">
-                      <span>Chạy thử với dữ liệu chiến dịch của bạn</span>
-                      <span aria-hidden="true">Chạy thử với dữ liệu chiến dịch của bạn</span>
+                <div class="hook-action-row">
+                  <button
+                    type="button"
+                    id="copy-hook-config-btn"
+                    class="ctrl-btn hook-copy-btn"
+                  >
+                    <span id="copy-hook-config-label">Sao chép cấu hình Hook này</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    id="run-custom-campaign-btn"
+                    class="btn-roll btn-roll--accent hook-run-btn"
+                  >
+                    <span class="btn-roll__fill" aria-hidden="true"></span>
+                    <span class="btn-roll__icon" aria-hidden="true">▶</span>
+                    <span class="btn-roll__viewport">
+                      <span class="btn-roll__track">
+                        <span>Chạy thử với dữ liệu chiến dịch của bạn</span>
+                        <span aria-hidden="true">Chạy thử với dữ liệu chiến dịch của bạn</span>
+                      </span>
                     </span>
-                  </span>
-                </button>
+                  </button>
+                </div>
 
                 <!-- Inline Simulated Campaign Run Drawer -->
                 <div class="glass-panel campaign-brief-drawer" id="campaign-brief-drawer" aria-live="polite">
@@ -481,48 +515,48 @@
             <table class="comparison-table">
               <thead>
                 <tr>
-                  <th>Hạng mục vận hành</th>
-                  <th>Dựng tay truyền thống</th>
-                  <th class="col-engine">Kingfoodmart Campaign Engine</th>
+                  <th>Hạng mục</th>
+                  <th>Cách dựng thủ công hiện tại</th>
+                  <th class="col-engine">Hệ thống Tự động hóa (Plug-and-Play)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td class="col-criterion">Thời gian làm 1 biến thể mới</td>
+                  <td class="col-criterion">Tốc độ ra biến thể mới</td>
                   <td class="col-manual">
-                    <span class="comparison-muted-val">1 – 2 tiếng</span><br />
-                    Mở lại file dựng, thay từng sản phẩm, căn chỉnh nhịp hiệu ứng và chờ xuất file thủ công.
+                    <span class="comparison-muted-val">1 – 2 tiếng / clip</span><br />
+                    Phải mở lại file gốc, thay từng hình sản phẩm, căn chỉnh lại chữ và chờ xuất file.
                   </td>
                   <td class="col-engine">
-                    <span class="comparison-highlight">5 – 10 phút</span><br />
-                    Đổi dữ liệu đầu vào là hệ thống tự ráp trọn gói biến thể mới, sẵn sàng đăng ngay.
+                    <span class="comparison-highlight">5 – 10 phút / clip</span><br />
+                    Chỉ cần nhập thông tin deal mới, hệ thống tự lắp ráp hoàn chỉnh.
                   </td>
                 </tr>
                 <tr>
-                  <td class="col-criterion">Khi đổi giá / Đổi câu Hook 3s đầu</td>
+                  <td class="col-criterion">Thử nghiệm A/B Test (Đổi tệp khách)</td>
                   <td class="col-manual">
-                    Phải mở project gốc, sửa từng layer chữ/bảng giá rồi kiểm tra lại toàn bộ timeline từ đầu.
+                    Thường chỉ làm 1–2 bản vì tốn công sửa lại toàn bộ phần mở đầu cho từng nhóm khách.
                   </td>
                   <td class="col-engine">
-                    <strong>Cập nhật 1 dòng dữ liệu duy nhất</strong> → Tự động thay Hook 3 giây đầu, bảng giá mới và giữ nguyên toàn bộ phần thân đã duyệt.
+                    <strong>Tách riêng 3 giây đầu (Hook)</strong> — Dễ dàng nhân bản 10+ biến thể (đánh vào giá rẻ, combo gia đình, hàng tươi sống) trên cùng 1 phần thân.
                   </td>
                 </tr>
                 <tr>
-                  <td class="col-criterion">Xuất đa kênh (9:16 · 4:5 · 1:1)</td>
+                  <td class="col-criterion">Định dạng đa kênh (TikTok, FB, IG)</td>
                   <td class="col-manual">
-                    Thường phải cắt khung thủ công hoặc thêm 2 dải nền mờ 2 bên khiến video kém sắc nét trên Facebook/IG.
+                    Cắt khung thủ công hoặc thêm 2 dải nền mờ 2 bên làm giảm tính thẩm mỹ trên Facebook/IG.
                   </td>
                   <td class="col-engine">
-                    <strong>Tự động bố cục lại tràn viền 100%</strong> cho từng nền tảng TikTok, Facebook Feed và Square — không viền đen, không nền mờ.
+                    <strong>Tự động tái bố cục tràn viền 100% cho cả 9:16, 4:5 và 1:1</strong> — sắc nét ở mọi vị trí hiển thị.
                   </td>
                 </tr>
                 <tr>
-                  <td class="col-criterion">Kiểm soát lỗi hiển thị &amp; Safe-zone</td>
+                  <td class="col-criterion">Kiểm soát lỗi hiển thị (Safe-Zone)</td>
                   <td class="col-manual">
-                    Kiểm tra bằng mắt thường nên dễ sót lỗi chữ đè lên nút Tim/Bình luận của TikTok hoặc tràn khung giá.
+                    Kiểm tra bằng mắt thường nên dễ bị nút Like/Share của TikTok che mất bảng giá khi chạy gấp.
                   </td>
                   <td class="col-engine">
-                    <strong>Tự động kiểm định 91 điểm giao cắt &amp; vùng an toàn</strong> trước khi giao file (0 lỗi chồng lấn trên toàn bộ chiến dịch mẫu).
+                    <strong>Tự động khóa vùng an toàn &amp; quét lỗi định dạng trước khi xuất file</strong> — đảm bảo 0 lỗi chồng lấn.
                   </td>
                 </tr>
               </tbody>
@@ -594,7 +628,7 @@
             </h2>
 
             <p class="closing-quote">
-              “Đây là bản demo dựng thử từ dữ liệu công khai của chiến dịch Đại tiệc cuối năm Kingfoodmart. Khi đồng hành cùng team, hệ thống này sẽ hoạt động như một trạm tăng tốc độc lập — giúp rút ngắn 80% thời gian hậu kỳ lặp lại để đội ngũ sáng tạo tập trung vào ý tưởng và doanh thu.”
+              “Đây là bản thử nghiệm dựng từ dữ liệu công khai của chiến dịch Đại tiệc cuối năm Kingfoodmart. Khi đồng hành cùng team, hệ thống này sẽ đóng vai trò một <strong style="color: var(--fg); font-style: normal;">trạm tăng tốc độc lập</strong>: không làm thay đổi quy trình hiện tại của các brand, nhưng giúp nhân bản nhanh các biến thể video để team liên tục chạy test và tối ưu doanh thu thực tế.”
             </p>
 
             <div class="closing-actions">

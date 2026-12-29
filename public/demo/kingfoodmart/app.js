@@ -1,7 +1,6 @@
 import {
-  HOOK_PLAYGROUND_PRESETS,
+  HOOK_QUICK_PRESETS,
   MASTER_RATIOS,
-  OFFER_QUICK_CHIPS,
   VARIANTS,
   VARIANT_GROUPS,
 } from './data.js';
@@ -53,6 +52,8 @@ function formatTime(sec) {
 /* ==========================================================================
    APPLICATION STATE
    ========================================================================== */
+const DEFAULT_PRESET = HOOK_QUICK_PRESETS[1]; // Combo tiết kiệm -> Master v03
+
 const state = {
   activeVariantId: 'v03',
   activeRatio: '9:16',
@@ -63,11 +64,12 @@ const state = {
   programmaticPlay: false,
   programmaticPause: false,
   isInView: false,
-  activeHookId: 'hook-05',
-  customTitle: VARIANTS.v03.eyebrow,
-  customOffer: VARIANTS.v03.badge,
-  customSubline: VARIANTS.v03.subline,
-  customTheme: VARIANTS.v03.theme,
+  activePresetId: DEFAULT_PRESET.id,
+  customTitle: DEFAULT_PRESET.eyebrow,
+  customOffer: DEFAULT_PRESET.offer,
+  customSubline: DEFAULT_PRESET.subline,
+  customTagSymbol: DEFAULT_PRESET.tagSymbol,
+  customTheme: DEFAULT_PRESET.theme,
 };
 
 /* ==========================================================================
@@ -102,7 +104,6 @@ const activeBeatReadout = document.getElementById('active-beat-readout');
 
 const variantMatrixEl = document.getElementById('variant-matrix');
 const hookPillsEl = document.getElementById('hook-pills');
-const offerQuickChipsEl = document.getElementById('offer-quick-chips');
 
 const hookTitleInput = document.getElementById('hook-title-input');
 const hookOfferInput = document.getElementById('hook-offer-input');
@@ -111,7 +112,11 @@ const hookPreviewTag = document.getElementById('hook-preview-tag');
 const hookPreviewEyebrow = document.getElementById('hook-preview-eyebrow');
 const hookPreviewOffer = document.getElementById('hook-preview-offer');
 const hookPreviewSubline = document.getElementById('hook-preview-subline');
+const hookTagTl = document.getElementById('hook-tag-tl');
+const hookTagBr = document.getElementById('hook-tag-br');
 
+const copyHookConfigBtn = document.getElementById('copy-hook-config-btn');
+const copyHookConfigLabel = document.getElementById('copy-hook-config-label');
 const runCustomBtn = document.getElementById('run-custom-campaign-btn');
 const briefDrawer = document.getElementById('campaign-brief-drawer');
 const briefSummaryEl = document.getElementById('campaign-brief-summary');
@@ -121,6 +126,7 @@ const copyEmailBtn = document.getElementById('copy-email-btn');
 const copyEmailLabel = document.getElementById('copy-email-label');
 
 let audioHintTimer = null;
+let copyHookTimer = null;
 let timelineBeatNodes = [];
 
 /* ==========================================================================
@@ -178,19 +184,40 @@ function renderVariantMatrix() {
   }
 }
 
-function renderHookPills() {
+/**
+ * Renders the 3 Supermarket Quick-Select Hook buttons modeled directly after
+ * the real in-video Hook menu (`PillFrameContainer`: golden/orange or flash-red
+ * beveled outer frame + inward `››` / `‹‹` chevrons + recessed pill core).
+ */
+function renderHookPresetMenu() {
   hookPillsEl.innerHTML = '';
-  for (const preset of HOOK_PLAYGROUND_PRESETS) {
+
+  for (const preset of HOOK_QUICK_PRESETS) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'hook-pill';
-    btn.dataset.hookId = preset.id;
-    btn.textContent = `${preset.code} · ${preset.name}`;
+    btn.className = 'kfm-preset-btn';
+    btn.dataset.presetId = preset.id;
+    btn.dataset.theme = preset.theme;
+    btn.setAttribute('aria-pressed', String(preset.id === state.activePresetId));
+    btn.innerHTML = `
+      <span class="kfm-mini-frame">
+        <span class="kfm-mini-chevrons" aria-hidden="true">›</span>
+        <span class="kfm-mini-core">
+          <span class="kfm-mini-gloss" aria-hidden="true"></span>
+          <span class="kfm-mini-eyebrow">${preset.label}</span>
+          <span class="kfm-mini-offer">${preset.offer}</span>
+        </span>
+        <span class="kfm-mini-chevrons" aria-hidden="true">‹</span>
+      </span>
+      <span class="kfm-mini-sub">${preset.variantId.toUpperCase()} · ${preset.eyebrow}</span>
+    `;
+
     btn.addEventListener('click', () => {
-      state.activeHookId = preset.id;
+      state.activePresetId = preset.id;
       state.customTitle = preset.eyebrow;
       state.customOffer = preset.offer;
       state.customSubline = preset.subline;
+      state.customTagSymbol = preset.tagSymbol;
       state.customTheme = preset.theme;
 
       hookTitleInput.value = preset.eyebrow;
@@ -202,23 +229,8 @@ function renderHookPills() {
       });
       syncHookPlaygroundUi();
     });
-    hookPillsEl.appendChild(btn);
-  }
-}
 
-function renderQuickOfferChips() {
-  for (const chipVal of OFFER_QUICK_CHIPS) {
-    const chip = document.createElement('button');
-    chip.type = 'button';
-    chip.className = 'quick-chip';
-    chip.dataset.offerChip = chipVal;
-    chip.textContent = chipVal;
-    chip.addEventListener('click', () => {
-      state.customOffer = chipVal;
-      hookOfferInput.value = chipVal;
-      syncHookPlaygroundUi();
-    });
-    offerQuickChipsEl.appendChild(chip);
+    hookPillsEl.appendChild(btn);
   }
 }
 
@@ -323,8 +335,6 @@ function selectRatio(ratioKey) {
   if (ratioKey !== '9:16') {
     state.activeVariantId = 'v03';
     state.tiktokOverlayOn = false;
-  } else if (switchingFromReplica) {
-    // Stay on current 9:16 variant if already 9:16
   }
 
   loadActiveMedia({ preserveTime: !switchingFromReplica, seekToZero: false });
@@ -341,10 +351,11 @@ function selectVariant(variantId, { seekToZero = true, syncPlayground = true } =
   }
 
   if (syncPlayground) {
-    state.activeHookId = variant.hookId;
+    state.activePresetId = variant.presetId || '';
     state.customTitle = variant.eyebrow;
     state.customOffer = variant.badge;
     state.customSubline = variant.subline;
+    state.customTagSymbol = variant.tagSymbol || '%';
     state.customTheme = variant.theme;
     hookTitleInput.value = variant.eyebrow;
     hookOfferInput.value = variant.badge;
@@ -375,9 +386,10 @@ function safePause() {
 
 function seekVideo(targetSec, shouldPlay = false) {
   const variant = VARIANTS[state.activeVariantId];
-  const dur = Number.isFinite(videoEl.duration) && videoEl.duration > 0
-    ? videoEl.duration
-    : variant.durationSec;
+  const dur =
+    Number.isFinite(videoEl.duration) && videoEl.duration > 0
+      ? videoEl.duration
+      : variant.durationSec;
   const clamped = Math.max(0, Math.min(dur - 0.05, targetSec));
   if (videoEl.readyState >= 1) {
     try {
@@ -430,35 +442,51 @@ function syncActiveControlsUi() {
 }
 
 function syncHookPlaygroundUi() {
-  const pills = hookPillsEl.querySelectorAll('.hook-pill');
-  for (const pill of pills) {
-    pill.classList.toggle('is-active', pill.dataset.hookId === state.activeHookId);
+  const presetBtns = hookPillsEl.querySelectorAll('.kfm-preset-btn');
+  for (const btn of presetBtns) {
+    const active = btn.dataset.presetId === state.activePresetId;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
   }
 
-  const chips = offerQuickChipsEl.querySelectorAll('.quick-chip');
-  for (const chip of chips) {
-    chip.classList.toggle('is-active', chip.dataset.offerChip === state.customOffer.trim());
-  }
-
-  const cleanTitle = (state.customTitle || 'ĐẠI TIỆC CUỐI NĂM').trim();
-  const cleanOffer = (state.customOffer || '-50%').trim();
+  const cleanTitle = (state.customTitle || 'MÂM TIỆC 5 NGƯỜI').trim();
+  const cleanOffer = (state.customOffer || 'GIẢM 50%').trim();
+  const symbol = state.customTagSymbol || '%';
 
   hookPreviewCard.dataset.theme = state.customTheme;
-  hookPreviewTag.textContent = `LIVE PREVIEW · ${state.activeVariantId.toUpperCase()}`;
+  hookPreviewTag.textContent = 'LIVE PREVIEW · 3S HOOK';
   hookPreviewEyebrow.textContent = cleanTitle;
   hookPreviewOffer.textContent = cleanOffer;
+  hookPreviewOffer.dataset.len = cleanOffer.length > 8 ? 'long' : 'short';
   hookPreviewSubline.textContent = state.customSubline;
+  hookTagTl.textContent = symbol;
+  hookTagBr.textContent = symbol;
+  hookTagTl.dataset.compact = symbol.length > 1 ? 'true' : 'false';
+  hookTagBr.dataset.compact = symbol.length > 1 ? 'true' : 'false';
 
   if (briefDrawer.classList.contains('is-open')) {
     updateBriefDrawerText();
   }
 }
 
-function updateBriefDrawerText() {
+function buildHookConfigPayload() {
   const variant = VARIANTS[state.activeVariantId];
-  const title = (state.customTitle || 'ĐẠI TIỆC CUỐI NĂM').trim();
-  const offer = (state.customOffer || '-50%').trim();
-  briefSummaryEl.innerHTML = `Mẫu nền: <strong>${variant.code.toUpperCase()} (${variant.hookLabel})</strong> · Tiêu đề Hook: <strong>${escapeHtml(title)}</strong> · Điểm nhấn giá: <strong>${escapeHtml(offer)}</strong> · Tỷ lệ xuất đồng bộ: <strong>9:16, 4:5, 1:1</strong> · Thời gian dự kiến: <strong>5 – 10 phút</strong>.`;
+  const preset = HOOK_QUICK_PRESETS.find((p) => p.id === state.activePresetId);
+  return {
+    brand: 'KINGFOODMART',
+    preset: preset ? preset.label : 'Tùy chỉnh',
+    baseVariant: variant.code,
+    hookTitle: (state.customTitle || 'MÂM TIỆC 5 NGƯỜI').trim(),
+    offerBadge: (state.customOffer || 'GIẢM 50%').trim(),
+    subline: state.customSubline,
+    aspectRatios: ['9:16', '4:5', '1:1'],
+  };
+}
+
+function updateBriefDrawerText() {
+  const cfg = buildHookConfigPayload();
+  const variant = VARIANTS[state.activeVariantId];
+  briefSummaryEl.innerHTML = `Mẫu nền: <strong>${variant.code.toUpperCase()} (${variant.hookLabel})</strong> · Nhóm Hook: <strong>${escapeHtml(cfg.preset)}</strong> · Tiêu đề: <strong>${escapeHtml(cfg.hookTitle)}</strong> · Điểm nhấn giá: <strong>${escapeHtml(cfg.offerBadge)}</strong> · Tỷ lệ xuất đồng bộ: <strong>9:16, 4:5, 1:1</strong> · Thời gian dự kiến: <strong>5 – 10 phút</strong>.`;
 }
 
 function escapeHtml(str) {
@@ -480,7 +508,6 @@ function updatePlaybackVisuals() {
       : variant.durationSec;
   const now = Number.isFinite(videoEl.currentTime) ? videoEl.currentTime : 0;
 
-  // Enforce optional 3-second Hook loop mode
   if (state.loopHookOnly && !videoEl.paused) {
     const hookEnd = variant.beats[0]?.endSec ?? 3.1;
     if (now >= hookEnd) {
@@ -494,7 +521,6 @@ function updatePlaybackVisuals() {
   scrubberTrack.setAttribute('aria-valuenow', String(Math.round(pct)));
   playerTimecode.textContent = `${formatTime(now)} / ${formatTime(dur)}`;
 
-  // Resolve active beat for TimelineProgressPill
   const beats = variant.beats;
   let activeIdx = beats.length - 1;
   for (let i = 0; i < beats.length; i++) {
@@ -564,7 +590,7 @@ function bindEvents() {
       window.clearTimeout(audioHintTimer);
       audioHintTimer = window.setTimeout(() => {
         audioHintToast.classList.remove('is-visible');
-      }, 3200);
+      }, 3600);
     } else {
       audioHintToast.classList.remove('is-visible');
     }
@@ -612,7 +638,6 @@ function bindEvents() {
     setLoopHookOnly(!state.loopHookOnly);
   });
 
-  // Scrubber click & drag seeking
   const seekFromPointer = (clientX) => {
     const rect = scrubberTrack.getBoundingClientRect();
     if (rect.width <= 0) return;
@@ -648,6 +673,23 @@ function bindEvents() {
     syncHookPlaygroundUi();
   });
 
+  // Copy Hook Config (JSON + 2s "Đã sao chép" feedback)
+  copyHookConfigBtn.addEventListener('click', async () => {
+    const jsonText = JSON.stringify(buildHookConfigPayload(), null, 2);
+    try {
+      await navigator.clipboard.writeText(jsonText);
+    } catch {
+      // Clipboard API may be unavailable on non-HTTPS or headless sessions
+    }
+    copyHookConfigBtn.classList.add('is-copied');
+    copyHookConfigLabel.textContent = 'Đã sao chép';
+    window.clearTimeout(copyHookTimer);
+    copyHookTimer = window.setTimeout(() => {
+      copyHookConfigBtn.classList.remove('is-copied');
+      copyHookConfigLabel.textContent = 'Sao chép cấu hình Hook này';
+    }, 2000);
+  });
+
   runCustomBtn.addEventListener('click', () => {
     updateBriefDrawerText();
     briefDrawer.classList.add('is-open');
@@ -659,17 +701,17 @@ function bindEvents() {
   });
 
   copyBriefBtn.addEventListener('click', async () => {
-    const variant = VARIANTS[state.activeVariantId];
-    const text = `Chạy thử Kingfoodmart Campaign Engine — Mẫu ${variant.code.toUpperCase()} (${variant.hookLabel}) | Tiêu đề Hook: "${(state.customTitle || 'ĐẠI TIỆC CUỐI NĂM').trim()}" | Mức giảm: "${(state.customOffer || '-50%').trim()}" | Tỷ lệ: 9:16, 4:5, 1:1`;
+    const cfg = buildHookConfigPayload();
+    const text = `Yêu cầu test ${cfg.brand} Campaign Engine — Mẫu ${cfg.baseVariant.toUpperCase()} (${cfg.preset}) | Tiêu đề Hook: "${cfg.hookTitle}" | Mức giảm: "${cfg.offerBadge}" | Dòng phụ: "${cfg.subline}" | Tỷ lệ: ${cfg.aspectRatios.join(', ')}`;
     try {
       await navigator.clipboard.writeText(text);
-      copyBriefBtn.textContent = '✓ Đã sao chép tóm tắt';
-      window.setTimeout(() => {
-        copyBriefBtn.textContent = 'Sao chép tóm tắt gửi team';
-      }, 2200);
     } catch {
-      copyBriefBtn.textContent = 'Đã lưu cấu hình chạy thử';
+      // Safe fallback
     }
+    copyBriefBtn.textContent = '✓ Đã sao chép tóm tắt';
+    window.setTimeout(() => {
+      copyBriefBtn.textContent = 'Sao chép tóm tắt gửi team';
+    }, 2000);
   });
 
   copyEmailBtn.addEventListener('click', async () => {
@@ -684,7 +726,6 @@ function bindEvents() {
     }
   });
 
-  // IntersectionObserver (threshold 0.35, respects manual pause)
   if (typeof IntersectionObserver !== 'undefined') {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -710,8 +751,7 @@ function bindEvents() {
    BOOT
    ========================================================================== */
 renderVariantMatrix();
-renderHookPills();
-renderQuickOfferChips();
+renderHookPresetMenu();
 bindEvents();
 loadActiveMedia({ preserveTime: false, seekToZero: true });
 syncHookPlaygroundUi();
