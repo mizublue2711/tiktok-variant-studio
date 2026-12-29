@@ -1,0 +1,120 @@
+{
+  "generatedAt": "2026-12-29T21:00:30.268Z",
+  "r2PublicBase": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo",
+  "videos": {
+    "v03-9x16": {
+      "localSource": "out/kingfoodmart_dai_tiec/9x16/v03.mp4",
+      "r2Key": "kingfoodmart-demo/videos/9x16/v03.mp4",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/videos/9x16/v03.mp4",
+      "bytes": 19518773,
+      "faststart": true
+    },
+    "v03-4x5": {
+      "localSource": "out/kingfoodmart_dai_tiec/4x5/v03.mp4",
+      "r2Key": "kingfoodmart-demo/videos/4x5/v03.mp4",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/videos/4x5/v03.mp4",
+      "bytes": 9455645,
+      "faststart": true
+    },
+    "v03-1x1": {
+      "localSource": "out/kingfoodmart_dai_tiec/1x1/v03.mp4",
+      "r2Key": "kingfoodmart-demo/videos/1x1/v03.mp4",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/videos/1x1/v03.mp4",
+      "bytes": 7373681,
+      "faststart": true
+    },
+    "v01-9x16": {
+      "localSource": "out/kingfoodmart_dai_tiec/9x16/v01.mp4",
+      "r2Key": "kingfoodmart-demo/videos/9x16/v01.mp4",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/videos/9x16/v01.mp4",
+      "bytes": 23073043,
+      "faststart": true
+    },
+    "v05-9x16": {
+      "localSource": "out/kingfoodmart_dai_tiec/9x16/v05.mp4",
+      "r2Key": "kingfoodmart-demo/videos/9x16/v05.mp4",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/videos/9x16/v05.mp4",
+      "bytes": 21780015,
+      "faststart": true
+    },
+    "v06-9x16": {
+      "localSource": "out/kingfoodmart_dai_tiec/9x16/v06.mp4",
+      "r2Key": "kingfoodmart-demo/videos/9x16/v06.mp4",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/videos/9x16/v06.mp4",
+      "bytes": 13877294,
+      "faststart": true
+    },
+    "v08-9x16": {
+      "localSource": "out/kingfoodmart_dai_tiec/9x16/v08.mp4",
+      "r2Key": "kingfoodmart-demo/videos/9x16/v08.mp4",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/videos/9x16/v08.mp4",
+      "bytes": 13350879,
+      "faststart": true
+    },
+    "v11-9x16": {
+      "localSource": "out/kingfoodmart_dai_tiec/9x16/v11.mp4",
+      "r2Key": "kingfoodmart-demo/videos/9x16/v11.mp4",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/videos/9x16/v11.mp4",
+      "bytes": 20204400,
+      "faststart": true
+    }
+  },
+  "posters": {
+    "v03-9x16": {
+      "localPath": "public/demo/kingfoodmart/posters/9x16/v03.jpg",
+      "r2Key": "kingfoodmart-demo/posters/9x16/v03.jpg",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/posters/9x16/v03.jpg",
+      "bytes": 143162
+    },
+    "v03-4x5": {
+      "localPath": "public/demo/kingfoodmart/posters/4x5/v03.jpg",
+      "r2Key": "kingfoodmart-demo/posters/4x5/v03.jpg",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/posters/4x5/v03.jpg",
+      "bytes": 103500
+    },
+    "v03-1x1": {
+      "localPath": "public/demo/kingfoodmart/posters/1x1/v03.jpg",
+      "r2Key": "kingfoodmart-demo/posters/1x1/v03.jpg",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/posters/1x1/v03.jpg",
+      "bytes": 80621
+    },
+    "v01-9x16": {
+      "localPath": "public/demo/kingfoodmart/posters/9x16/v01.jpg",
+      "r2Key": "kingfoodmart-demo/posters/9x16/v01.jpg",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/posters/9x16/v01.jpg",
+      "bytes": 133518
+    },
+    "v05-9x16": {
+      "localPath": "public/demo/kingfoodmart/posters/9x16/v05.jpg",
+      "r2Key": "kingfoodmart-demo/posters/9x16/v05.jpg",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/posters/9x16/v05.jpg",
+      "bytes": 128676
+    },
+    "v06-9x16": {
+      "localPath": "public/demo/kingfoodmart/posters/9x16/v06.jpg",
+      "r2Key": "kingfoodmart-demo/posters/9x16/v06.jpg",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/posters/9x16/v06.jpg",
+      "bytes": 111284
+    },
+    "v08-9x16": {
+      "localPath": "public/demo/kingfoodmart/posters/9x16/v08.jpg",
+      "r2Key": "kingfoodmart-demo/posters/9x16/v08.jpg",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/posters/9x16/v08.jpg",
+      "bytes": 146697
+    },
+    "v11-9x16": {
+      "localPath": "public/demo/kingfoodmart/posters/9x16/v11.jpg",
+      "r2Key": "kingfoodmart-demo/posters/9x16/v11.jpg",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/posters/9x16/v11.jpg",
+      "bytes": 133797
+    }
+  },
+  "assets": {
+    "logoWide": {
+      "localPath": "public/demo/kingfoodmart/assets/kingfoodmart_logo_wide.png",
+      "r2Key": "kingfoodmart-demo/assets/kingfoodmart_logo_wide.png",
+      "r2Url": "https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo/assets/kingfoodmart_logo_wide.png",
+      "bytes": 211478
+    }
+  }
+}

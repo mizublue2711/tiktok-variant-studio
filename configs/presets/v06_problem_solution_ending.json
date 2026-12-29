@@ -1,0 +1,77 @@
+{
+  "variantId": "v06",
+  "name": "Problem Solution Ending",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 540,
+  "jellyTheme": {
+    "primary": "#FBBF24",
+    "secondary": "#F97316",
+    "accent": "#F59E0B",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.22,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v06_problem",
+      "label": "Problem",
+      "beatType": "problem",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "luma_burn",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v06_solution",
+      "label": "Solution",
+      "beatType": "solution",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v06_outcome",
+      "label": "Outcome",
+      "beatType": "outcome",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v06_logo_ending",
+      "label": "Logo + Ending",
+      "beatType": "logo_ending",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}

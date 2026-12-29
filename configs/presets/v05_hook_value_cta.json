@@ -1,0 +1,105 @@
+{
+  "variantId": "v05",
+  "name": "Hook Value CTA",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 780,
+  "jellyTheme": {
+    "primary": "#34D399",
+    "secondary": "#0EA5E9",
+    "accent": "#10B981",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.2,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v05_hook",
+      "label": "Hook",
+      "beatType": "hook",
+      "durationFrames": 90,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v05_value",
+      "label": "Value",
+      "beatType": "value",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v05_features",
+      "label": "Features",
+      "beatType": "features",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v05_use_case_1",
+      "label": "Use Case #1",
+      "beatType": "use_case",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v05_use_case_2",
+      "label": "Use Case #2",
+      "beatType": "use_case",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "luma_burn",
+      "transitionDurationFrames": 14
+    },
+    {
+      "id": "v05_cta",
+      "label": "CTA",
+      "beatType": "cta",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}

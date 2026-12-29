@@ -1,0 +1,82 @@
+
+========================================
+FILE: ./campaigns/_template_campaign/00_brand_audio/captions.json
+========================================
+
+[
+  {
+    "startFrame": 0,
+    "endFrame": 90,
+    "text": "Stop scrolling — build TikTok ads in minutes."
+  },
+  {
+    "startFrame": 90,
+    "endFrame": 210,
+    "text": "Drop in your clips, pick a template, and render."
+  }
+]
+
+========================================
+FILE: ./campaigns/_template_campaign/campaign.config.json
+========================================
+
+{
+  "brandName": "YourBrand",
+  "brandColor": "#00E5FF",
+  "tagline": "Create 11 TikTok variants in one click",
+  "ctaText": "Try it free today",
+  "subtitles": [
+    {
+      "startFrame": 0,
+      "endFrame": 90,
+      "text": "Stop scrolling — build TikTok ads in minutes."
+    },
+    {
+      "startFrame": 90,
+      "endFrame": 210,
+      "text": "Drop in your clips, pick a template, and render."
+    },
+    {
+      "startFrame": 210,
+      "endFrame": 360,
+      "text": "Real results, consistent safe zones, crisp 9:16 quality."
+    },
+    {
+      "startFrame": 360,
+      "endFrame": 540,
+      "text": "Ready to scale? Tap the link below."
+    }
+  ],
+  "beatSubtitles": {
+    "hook": [
+      "Stop scrolling — build TikTok ads in minutes."
+    ],
+    "body": [
+      "Drop in your clips, pick a template, and render."
+    ],
+    "proof": [
+      "Real results, consistent safe zones, crisp 9:16 quality."
+    ],
+    "cta": [
+      "Ready to scale? Tap the link below."
+    ]
+  },
+  "beatOverrides": {
+    "beat_hook": {
+      "headline": "Still editing manually?",
+      "subtext": "Here is the faster way."
+    },
+    "beat_cta": {
+      "ctaText": "Get Started Free"
+    }
+  },
+  "hooksBank": {
+    "hook_fast": {
+      "mediaFile": "hook__fast.mp4",
+      "startFromSec": 0,
+      "headline": "Still editing manually?",
+      "subtext": "Try the 1-click studio.",
+      "subtitle": "Still editing manually? Watch this 1-click flow."
+    }
+  }
+}

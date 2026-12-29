@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Rendered outputs & QA artifacts
+out/
+
+# Raw campaign media (large source assets)
+campaigns/
+
+# macOS & local files
+.DS_Store
+*.log
+.env
+.env.*

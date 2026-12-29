@@ -1,0 +1,266 @@
+{
+  "id": "3d.GiftBox3DStage",
+  "name": "GiftBox3DStage",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "category": "packaging-stage",
+  "componentFile": "./GiftBox3DStage.tsx",
+  "exports": ["GiftBox3DStage", "default"],
+  "description": "Production-ready luxury 3D hinged gift box stage featuring Sandwich Layering (BackAssembly, ProductSlotAnchor, FrontAssembly), non-plastic uncoated art paper and silky satin ribbon PBR materials, deterministic procedural textures, grounded contact shadows for 2D cutout products, and full GPU disposal.",
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "three": ">=0.155.0",
+    "@react-three/fiber": ">=8.0.0"
+  },
+  "defaultDimensions": {
+    "boxWidth": 2.4,
+    "boxHeight": 1.65,
+    "boxDepth": 1.9,
+    "wallThickness": 0.045,
+    "floorThickness": 0.05,
+    "linerThickness": 0.025,
+    "floorY": 0.075,
+    "lidTopThickness": 0.045,
+    "lidOverhang": 0.06,
+    "lidSkirtHeight": 0.34,
+    "ribbonWidth": 0.28,
+    "ribbonThickness": 0.009,
+    "units": "meters"
+  },
+  "boundingBox": {
+    "closed": {
+      "min": [-1.275, 0.0, -0.962],
+      "max": [1.275, 1.955, 1.028],
+      "size": [2.55, 1.955, 1.99],
+      "center": [0.0, 0.9775, 0.033]
+    },
+    "openLid105Deg": {
+      "min": [-1.275, 0.0, -1.615],
+      "max": [1.275, 3.605, 1.028],
+      "size": [2.55, 3.605, 2.643],
+      "center": [0.0, 1.8025, -0.2935]
+    }
+  },
+  "pivots": {
+    "root": {
+      "position": [0.0, 0.0, 0.0],
+      "rotationAxis": [0.0, 1.0, 0.0],
+      "description": "Stage base centered horizontally with outer bottom resting flush on y = 0."
+    },
+    "lidHingePivot": {
+      "position": [0.0, 1.65, -0.95],
+      "rotationAxis": [1.0, 0.0, 0.0],
+      "rotationRangeDeg": [0.0, -105.0],
+      "description": "Rear top edge hinge of the back wall [0, boxHeight, -boxDepth / 2]."
+    },
+    "productSlotPivot": {
+      "position": [0.0, 0.075, 0.0],
+      "rotationAxis": [0.0, 1.0, 0.0],
+      "description": "Centered on top surface of the inner velvet/kraft floor liner."
+    },
+    "frontAssemblyPivot": {
+      "position": [0.0, 0.0, 0.0],
+      "translationAxis": [0.0, 0.0, 1.0],
+      "description": "Front wall, vertical ribbon, and front accent bow offset along +Z via explodeFrontZ."
+    }
+  },
+  "sockets": {
+    "productMountCenter": {
+      "position": [0.0, 0.075, 0.0],
+      "normal": [0.0, 1.0, 0.0],
+      "dynamicFormula": "[0, floorThickness + linerThickness, 0]",
+      "description": "Anchor inside the box cavity for productImages cutouts and custom 3D children; lift offset animates along +Y from progress 0.35 to 1.0."
+    },
+    "lidHingePivot": {
+      "position": [0.0, 1.65, -0.95],
+      "axis": [1.0, 0.0, 0.0],
+      "rangeDeg": [-105.0, 0.0],
+      "dynamicFormula": "[0, boxHeight, -boxDepth / 2]",
+      "description": "Exact hinge pivot driving GiftBox_LidGroup rotation from 0 deg (closed) to -105 deg (fully open)."
+    },
+    "frontWallAnchor": {
+      "position": [0.0, 0.825, 0.95],
+      "normal": [0.0, 0.0, 1.0],
+      "dynamicFormula": "[0, boxHeight / 2, boxDepth / 2]",
+      "description": "Exterior front center anchor on GiftBox_FrontAssembly for optional emblems, foil stamps, or front alignment."
+    }
+  },
+  "assemblies": [
+    {
+      "name": "GiftBox_BackAssembly",
+      "role": "background-and-lid",
+      "nodes": [
+        "GiftBox_BottomPlate",
+        "GiftBox_InnerFloorLiner",
+        "GiftBox_BackWall",
+        "GiftBox_BackInnerLiner",
+        "GiftBox_LeftWall",
+        "GiftBox_LeftInnerLiner",
+        "GiftBox_RightWall",
+        "GiftBox_RightInnerLiner",
+        "GiftBox_RibbonBackVertical",
+        "GiftBox_RibbonLeftVertical",
+        "GiftBox_RibbonRightVertical",
+        "GiftBox_LidGroup"
+      ]
+    },
+    {
+      "name": "GiftBox_ProductSlot",
+      "role": "midground-product-slot",
+      "nodes": [
+        "GiftBox_ProductContactShadow_*",
+        "GiftBox_ProductLiftGroup",
+        "GiftBox_ProductImage_*"
+      ]
+    },
+    {
+      "name": "GiftBox_FrontAssembly",
+      "role": "foreground-occluder",
+      "nodes": [
+        "GiftBox_FrontWall",
+        "GiftBox_FrontInnerLiner",
+        "GiftBox_FrontRibbonVertical",
+        "GiftBox_FrontBow"
+      ]
+    }
+  ],
+  "animation": {
+    "driver": "prop-driven-deterministic",
+    "timeline": {
+      "lidOpen": {
+        "range": [0.0, 0.45],
+        "easing": "easeOutCubic(smoothstep)",
+        "fromDeg": 0.0,
+        "toDeg": 105.0,
+        "overrideProp": "lidOpenProgress"
+      },
+      "productRise": {
+        "range": [0.35, 1.0],
+        "easing": "easeOutCubic(smoothstep)",
+        "property": "GiftBox_ProductLiftGroup.position.y",
+        "maxOffsetProp": "productRiseHeight"
+      }
+    }
+  },
+  "materials": {
+    "paperBody": {
+      "type": "THREE.MeshPhysicalMaterial",
+      "metalness": 0.0,
+      "roughness": 0.84,
+      "clearcoat": 0.0,
+      "sheen": 0.35,
+      "sheenRoughness": 0.75,
+      "bumpScale": 0.004,
+      "albedoSafetyClampMaxLuminance": 0.85,
+      "whiteFallbackHex": "#e6e9ed",
+      "proceduralGrainMap": {
+        "type": "DataTexture",
+        "resolution": [128, 128],
+        "colorSpace": "NoColorSpace",
+        "wrapping": "RepeatWrapping",
+        "repeat": [4, 4],
+        "seed": 20260401
+      }
+    },
+    "innerLiner": {
+      "type": "THREE.MeshPhysicalMaterial",
+      "metalness": 0.0,
+      "roughness": 0.92,
+      "clearcoat": 0.0,
+      "sheen": 0.55,
+      "sheenRoughness": 0.85,
+      "bumpScale": 0.003
+    },
+    "satinRibbon": {
+      "type": "THREE.MeshPhysicalMaterial",
+      "metalness": 0.08,
+      "roughness": 0.36,
+      "clearcoat": 0.0,
+      "sheen": 1.0,
+      "sheenRoughness": 0.32,
+      "sheenBrightnessBoost": 0.2,
+      "polygonOffset": true,
+      "polygonOffsetFactor": -1,
+      "polygonOffsetUnits": -2,
+      "proceduralWeaveMap": {
+        "type": "DataTexture",
+        "resolution": [128, 128],
+        "colorSpace": "NoColorSpace",
+        "wrapping": "RepeatWrapping",
+        "repeat": [6, 2],
+        "seed": 20260409
+      }
+    },
+    "productCutout": {
+      "type": "THREE.MeshStandardMaterial",
+      "colorSpace": "SRGBColorSpace",
+      "transparent": true,
+      "alphaTest": 0.06,
+      "roughness": 0.68,
+      "metalness": 0.02,
+      "side": "DoubleSide"
+    },
+    "contactShadow": {
+      "type": "THREE.MeshBasicMaterial",
+      "proceduralTexture": "radial-gaussian-128x128",
+      "transparent": true,
+      "depthWrite": false,
+      "baseOpacity": 0.45
+    }
+  },
+  "props": {
+    "progress": { "type": "number", "default": 0.0, "range": [0.0, 1.0] },
+    "lidOpenProgress": { "type": "number | undefined", "default": null, "range": [0.0, 1.0] },
+    "boxColor": { "type": "string", "default": "#f4f1ec" },
+    "linerColor": { "type": "string", "default": "#2f2a29" },
+    "ribbonColor": { "type": "string", "default": "#8c2332" },
+    "boxWidth": { "type": "number", "default": 2.4, "min": 0.6 },
+    "boxHeight": { "type": "number", "default": 1.65, "min": 0.5 },
+    "boxDepth": { "type": "number", "default": 1.9, "min": 0.6 },
+    "wallThickness": { "type": "number", "default": 0.045, "min": 0.02 },
+    "lidSkirtHeight": { "type": "number", "default": 0.34, "min": 0.12 },
+    "ribbonWidth": { "type": "number", "default": 0.28, "min": 0.08 },
+    "productRiseHeight": { "type": "number", "default": 0.72 },
+    "productImages": {
+      "type": "Array<{ url: string; position?: [number, number, number]; scale?: number; rotationY?: number }>",
+      "default": []
+    },
+    "children": { "type": "React.ReactNode", "default": null },
+    "frontCutawayOpacity": { "type": "number", "default": 1.0, "range": [0.0, 1.0] },
+    "explodeFrontZ": { "type": "number", "default": 0.0 },
+    "pbr": {
+      "type": "Pbr6Slot",
+      "slots": ["map", "normalMap", "roughnessMap", "metalnessMap", "aoMap", "emissiveMap"],
+      "default": null
+    },
+    "materialOverride": { "type": "THREE.Material | undefined", "default": null },
+    "position": { "type": "[number, number, number]", "default": [0, 0, 0] },
+    "rotation": { "type": "[number, number, number]", "default": [0, 0, 0] },
+    "scale": { "type": "number | [number, number, number]", "default": 1 },
+    "name": { "type": "string", "default": "GiftBox3DStage" }
+  },
+  "compliance": {
+    "zeroCanvas": true,
+    "zeroGsap": true,
+    "zeroBrandIp": true,
+    "zeroThreeClock": true,
+    "zeroMathRandom": true,
+    "autoDisposeAllOwnedResources": true,
+    "preservesCallerOwnedPbrAndOverride": true,
+    "pbrAlbedoSafetyClamp": true,
+    "sandwichLayering": true,
+    "pbr6SlotSupport": true,
+    "materialOverrideSupport": true
+  },
+  "tags": [
+    "gift-box",
+    "packaging",
+    "sandwich-layering",
+    "hinged-lid",
+    "satin-ribbon",
+    "non-plastic-pbr",
+    "product-stage",
+    "tier-1-universal",
+    "capital-resources"
+  ]
+}

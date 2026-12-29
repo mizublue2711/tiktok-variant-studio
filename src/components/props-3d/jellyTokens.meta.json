@@ -1,0 +1,27 @@
+{
+  "id": "themes.jellyTokens",
+  "domain": "themes",
+  "category": "general",
+  "slug": "jellyTokens",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "adapter": "remotion-5tier",
+  "hasProgressProp": true,
+  "entry": "jellyTokens.ts",
+  "description": "Design tokens, 3D glassmorphism rim/shadow presets, 9:16 safe-zone constants, and deterministic analytical underdamped spring evaluator for Jelly UI.",
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroCanvas": true,
+    "zeroBrandIp": true,
+    "deterministicProgressOnly": true
+  },
+  "safeZone": {
+    "canvasWidth": 1080,
+    "canvasHeight": 1920,
+    "minX": 80,
+    "maxX": 960,
+    "maxWidth": 880,
+    "minY": 140,
+    "maxY": 1580
+  }
+}

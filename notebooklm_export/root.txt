@@ -1,0 +1,464 @@
+
+========================================
+FILE: ./.capital-lock.json
+========================================
+
+{
+  "version": "1.0.0",
+  "items": {
+    "motion.safeZones": {
+      "id": "motion.safeZones",
+      "domain": "motion",
+      "slug": "safeZones",
+      "adapter": "tiktok-variant",
+      "file": "src/lego/motion/safeZones.ts",
+      "installedPath": "src/lego/motion/safeZones.ts",
+      "metaFile": "src/lego/motion/safeZones.meta.json",
+      "sha256": null,
+      "updatedAt": "2026-12-29T17:18:00.000Z"
+    },
+    "motion.DynamicSubtitle": {
+      "id": "motion.DynamicSubtitle",
+      "domain": "motion",
+      "slug": "DynamicSubtitle",
+      "adapter": "tiktok-variant",
+      "file": "src/lego/motion/DynamicSubtitle.tsx",
+      "installedPath": "src/lego/motion/DynamicSubtitle.tsx",
+      "metaFile": "src/lego/motion/DynamicSubtitle.meta.json",
+      "sha256": null,
+      "updatedAt": "2026-12-29T17:18:00.000Z"
+    },
+    "motion.TouchRippleButton": {
+      "id": "motion.TouchRippleButton",
+      "domain": "motion",
+      "slug": "TouchRippleButton",
+      "adapter": "tiktok-variant",
+      "file": "src/lego/motion/TouchRippleButton.tsx",
+      "installedPath": "src/lego/motion/TouchRippleButton.tsx",
+      "metaFile": "src/lego/motion/TouchRippleButton.meta.json",
+      "sha256": null,
+      "updatedAt": "2026-12-29T17:18:00.000Z"
+    },
+    "motion.BlurZoomTransition": {
+      "id": "motion.BlurZoomTransition",
+      "domain": "motion",
+      "slug": "BlurZoomTransition",
+      "adapter": "tiktok-variant",
+      "file": "src/lego/motion/BlurZoomTransition.tsx",
+      "installedPath": "src/lego/motion/BlurZoomTransition.tsx",
+      "metaFile": "src/lego/motion/BlurZoomTransition.meta.json",
+      "sha256": null,
+      "updatedAt": "2026-12-29T17:18:00.000Z"
+    },
+    "motion.LumaBurnTransition": {
+      "id": "motion.LumaBurnTransition",
+      "domain": "motion",
+      "slug": "LumaBurnTransition",
+      "adapter": "tiktok-variant",
+      "file": "src/lego/motion/LumaBurnTransition.tsx",
+      "installedPath": "src/lego/motion/LumaBurnTransition.tsx",
+      "metaFile": "src/lego/motion/LumaBurnTransition.meta.json",
+      "sha256": null,
+      "updatedAt": "2026-12-29T17:18:00.000Z"
+    },
+    "motion.ShutterFlash": {
+      "id": "motion.ShutterFlash",
+      "domain": "motion",
+      "slug": "ShutterFlash",
+      "adapter": "tiktok-variant",
+      "file": "src/lego/motion/ShutterFlash.tsx",
+      "installedPath": "src/lego/motion/ShutterFlash.tsx",
+      "metaFile": "src/lego/motion/ShutterFlash.meta.json",
+      "sha256": null,
+      "updatedAt": "2026-12-29T17:18:00.000Z"
+    },
+    "motion.HandheldShake": {
+      "id": "motion.HandheldShake",
+      "domain": "motion",
+      "slug": "HandheldShake",
+      "adapter": "tiktok-variant",
+      "file": "src/lego/motion/HandheldShake.tsx",
+      "installedPath": "src/lego/motion/HandheldShake.tsx",
+      "metaFile": "src/lego/motion/HandheldShake.meta.json",
+      "sha256": null,
+      "updatedAt": "2026-12-29T17:18:00.000Z"
+    },
+    "3d.FrostedGlassMaterial": {
+      "id": "3d.FrostedGlassMaterial",
+      "domain": "3d",
+      "slug": "FrostedGlassMaterial",
+      "adapter": "tiktok-variant",
+      "file": "src/lego/materials/FrostedGlassMaterial.tsx",
+      "installedPath": "src/lego/materials/FrostedGlassMaterial.tsx",
+      "metaFile": "src/lego/materials/FrostedGlassMaterial.meta.json",
+      "sha256": null,
+      "updatedAt": "2026-12-29T17:18:00.000Z"
+    },
+    "themes.jellyTokens": {
+      "id": "themes.jellyTokens",
+      "domain": "themes",
+      "slug": "jellyTokens",
+      "adapter": "remotion-5tier",
+      "file": "src/components/props-3d/jellyTokens.ts",
+      "installedPath": "src/components/props-3d/jellyTokens.ts",
+      "metaFile": "src/components/props-3d/jellyTokens.meta.json",
+      "sha256": "da9cb1101f88f4536aa4f7cdfeb2fc50425b69613a467ed75c137702efc6cb2a",
+      "updatedAt": "2026-12-29T10:45:37.827Z"
+    },
+    "motion.JellyPillBadge": {
+      "id": "motion.JellyPillBadge",
+      "domain": "motion",
+      "slug": "JellyPillBadge",
+      "adapter": "remotion-5tier",
+      "file": "src/components/motion/JellyPillBadge.tsx",
+      "installedPath": "src/components/motion/JellyPillBadge.tsx",
+      "metaFile": "src/components/motion/JellyPillBadge.meta.json",
+      "sha256": "5c8a6a4c322757817358843899c379cb2fc738304b515531fa8ebdcd944b7e77",
+      "updatedAt": "2026-12-29T10:45:41.104Z"
+    },
+    "motion.TimelineProgressPill": {
+      "id": "motion.TimelineProgressPill",
+      "domain": "motion",
+      "slug": "TimelineProgressPill",
+      "adapter": "remotion-5tier",
+      "file": "src/components/motion/TimelineProgressPill.tsx",
+      "installedPath": "src/components/motion/TimelineProgressPill.tsx",
+      "metaFile": "src/components/motion/TimelineProgressPill.meta.json",
+      "sha256": "7e5dc775f676607b25974dc3fb930d003a7fe8643a921b8552e5630708d636f7",
+      "updatedAt": "2026-12-29T10:45:44.112Z"
+    },
+    "motion.JellyGlassCard": {
+      "id": "motion.JellyGlassCard",
+      "domain": "motion",
+      "slug": "JellyGlassCard",
+      "adapter": "remotion-5tier",
+      "file": "src/components/motion/JellyGlassCard.tsx",
+      "installedPath": "src/components/motion/JellyGlassCard.tsx",
+      "metaFile": "src/components/motion/JellyGlassCard.meta.json",
+      "sha256": "9359b77f130157de096426f0776f3d8aa4530672f726441e81250b656a9ecb45",
+      "updatedAt": "2026-12-29T10:45:47.407Z"
+    },
+    "motion.JellySubtitleBar": {
+      "id": "motion.JellySubtitleBar",
+      "domain": "motion",
+      "slug": "JellySubtitleBar",
+      "adapter": "remotion-5tier",
+      "file": "src/components/motion/JellySubtitleBar.tsx",
+      "installedPath": "src/components/motion/JellySubtitleBar.tsx",
+      "metaFile": "src/components/motion/JellySubtitleBar.meta.json",
+      "sha256": "af744823f99ed5ae370f33ca9413268751ebe4426adbb133251918784869c0e1",
+      "updatedAt": "2026-12-29T10:45:50.685Z"
+    },
+    "3d.GiftBox3DStage": {
+      "id": "3d.GiftBox3DStage",
+      "domain": "3d",
+      "slug": "GiftBox3DStage",
+      "adapter": "remotion-5tier",
+      "file": "src/components/props-3d/GiftBox3DStage.tsx",
+      "installedPath": "src/components/props-3d/GiftBox3DStage.tsx",
+      "metaFile": "src/components/props-3d/GiftBox3DStage.meta.json",
+      "sha256": "975d66baec041b590439bde4f16e2da12040ce52edf063d87e849b690c13885d",
+      "updatedAt": "2026-12-29T15:11:04.180Z"
+    },
+    "3d.ShoppingCart3DStage": {
+      "id": "3d.ShoppingCart3DStage",
+      "domain": "3d",
+      "slug": "ShoppingCart3DStage",
+      "adapter": "remotion-5tier",
+      "file": "src/components/props-3d/ShoppingCart3DStage.tsx",
+      "installedPath": "src/components/props-3d/ShoppingCart3DStage.tsx",
+      "metaFile": "src/components/props-3d/ShoppingCart3DStage.meta.json",
+      "sha256": "a503f61e83a1eeb0d67761c9383a68c3b427ad1cfaf68d1a91da448f5afe896c",
+      "updatedAt": "2026-12-29T15:11:08.814Z"
+    },
+    "3d.DigitalCountdownClock3D": {
+      "id": "3d.DigitalCountdownClock3D",
+      "domain": "3d",
+      "slug": "DigitalCountdownClock3D",
+      "adapter": "remotion-5tier",
+      "file": "src/components/props-3d/DigitalCountdownClock3D.tsx",
+      "installedPath": "src/components/props-3d/DigitalCountdownClock3D.tsx",
+      "metaFile": "src/components/props-3d/DigitalCountdownClock3D.meta.json",
+      "sha256": "74a20b6da479eff0494852e11f1196e5bda2599c1c0d2e484b4585fb6d3720c0",
+      "updatedAt": "2026-12-29T19:39:40.971Z"
+    }
+  }
+}
+
+========================================
+FILE: ./README.md
+========================================
+
+# tiktok-variant-studio
+
+Repo Remotion độc lập chuyên sản xuất hàng loạt video TikTok **9:16** (`1080×1920`, `30fps`, `18–30s` / `540–900` frames) cho **11 biến thể template** linh hoạt (`v01`–`v11`).
+
+## Cấu trúc thư mục
+
+```text
+tiktok-variant-studio/
+├── .capital-lock.json                  # Lockfile tương thích Capital Resources
+├── package.json
+├── tsconfig.json                       # Strict mode
+├── remotion.config.ts                  # angle, yuv420p, h264, concurrency: 4
+├── configs/
+│   └── schemas/
+│       └── TikTokVariant.schema.ts     # Zod schema (BeatTypeEnum, VariantPresetSchema)
+├── campaigns/
+│   └── _template_campaign/             # Thư mục mẫu drop-in cho mỗi chiến dịch
+├── public/                             # Asset runtime cho Remotion
+└── src/
+    ├── index.ts                        # Entry point Remotion
+    ├── Root.tsx                        # Composition gốc (placeholder Bước 1)
+    └── lego/
+        ├── motion/                     # Safe zones, subtitle, button, transitions
+        ├── materials/                  # FrostedGlassMaterial (kèm .meta.json)
+        └── ui-jelly/                   # Thư mục chờ pull bộ Lego UI Thạch 3D từ Capital
+```
+
+## Safe Zone chuẩn 9:16
+
+Định nghĩa tại `src/lego/motion/safeZones.ts`:
+
+| Cạnh | Inset (px) | Mục đích |
+| --- | --- | --- |
+| `top` | `140` | Header / status bar |
+| `right` | `120` | Thanh nút like / comment / share |
+| `bottom` | `340` | Caption, tên nhạc, thanh điều hướng |
+| `left` | `80` | Biên trái an toàn |
+
+## Quy trình 3 lệnh (1-click)
+
+### Bước 1: Tạo chiến dịch mới
+```bash
+npm run new-campaign -- my-brand
+```
+Lệnh sẽ clone `campaigns/_template_campaign/` sang `campaigns/my-brand/` và tự cập nhật `brandName` trong `campaign.config.json`.
+
+### Bước 2: Thả media vào 4 ngăn
+Hỗ trợ `.mp4`, `.mov`, `.webm`, `.png`, `.jpg`, `.jpeg`, `.webp`:
+
+- `00_brand_audio/`: `logo.png`, `vo.mp3`, `bgm.mp3`, `captions.json` (tùy chọn).
+- `01_hook/`: `opening`, `hook`, `intro`, `introduction`, `logo_intro`, `prompt`.
+- `02_body/`: `problem`, `solution`, `reveal`, `product`, `key_benefits`, `value`, `features`, `set_up`, `how_it_works`, `templates`, `controls`, `edits`, `build`.
+- `03_proof_usecase/`: `use_case`, `proof`, `outcome`, `scale`.
+- `04_outro_cta/`: `cta`, `call_to_action`, `outro`, `logo_ending`, `publish`, `launch`, `handoff`.
+
+**Quy tắc nhặt file thông minh (2 lớp):**
+1. **Khớp tag tên file (ưu tiên 1):** Đặt tên dạng `hook__scene1.mp4`, `use_case_1__demo.mp4`, `product__hero.png` để ép đúng file cho beat tương ứng.
+2. **Xoay vòng theo ngăn (ưu tiên 2):** Không có tag sẽ tự lấy lần lượt `index % files.length` trong ngăn tương ứng (ngăn trống tự fallback sang `02_body/` hoặc `01_hook/`).
+
+Script `ingest` tự gọi `ffprobe` để chuẩn hóa thời lượng: video ngắn hơn beat tự bật `loop: true`, video dài hơn tự tính `startFromFrame` hợp lý.
+
+### Bước 3: Chạy Ingest → Validate → QA → Render đa tỷ lệ
+```bash
+# Render cả 11 biến thể (mặc định 9:16)
+npm run render:variants -- my-brand --all
+
+# Render đồng bộ cả 3 tỷ lệ 9:16, 4:5, 1:1
+npm run render:variants -- my-brand --variants=v01,v03,v06 --ratios=9:16,4:5,1:1
+
+# Đổi Hook 1-click cho cả 3 tỷ lệ và render luôn
+npm run swap-hook -- my-brand --hook=hook_fast --variants=v01 --ratios=9:16,4:5,1:1 --render
+```
+Thành phẩm MP4 (`h264`, `yuv420p`, `30fps`) được xuất theo thư mục tỷ lệ:
+- `out/my-brand/9x16/<variantId>.mp4` (`1080×1920`)
+- `out/my-brand/4x5/<variantId>.mp4` (`1080×1350`)
+- `out/my-brand/1x1/<variantId>.mp4` (`1080×1080`)
+
+## Lệnh npm
+
+- `npm run dev` — Mở Remotion Studio (tổ chức sẵn `<Folder>` cho `9x16`, `4x5`, `1x1`)
+- `npm run type-check` — Chạy `tsc --noEmit`
+- `npm run new-campaign -- <campaign_name>` — Clone chiến dịch mới từ template
+- `npm run ingest -- <campaign_name> [--variants=v01,v03 | --all] [--copy | --symlink]` — Phân loại tương đối, `ffprobe` rhythm cut, đồng bộ `beatSubtitles`/scale phụ đề, sync `public/` và xuất `.generated/*.json`
+- `npm run validate -- [campaign_name]` — Validate 11 presets (`VariantPresetSchema`) và manifest chiến dịch (`ResolvedTimelineSchema` + kiểm tra file trong `public/`)
+- `npm run qa:layout -- <campaign_name> [--variants=v01,v03 | --all] [--ratios=9:16,4:5,1:1 | --ratios=all] [--render-stills]` — Kiểm tra Safe Zone cả 3 tỷ lệ và xuất `out/<campaign_name>/_qa/safezone_report.json`
+- `npm run swap-hook -- <campaign_name> --hook=<hook_id_or_filename> [--variants=...] [--ratios=9:16,4:5,1:1] [--render]` — Đổi Hook 1-click không ghi đè manifest gốc
+- `npm run render:variants -- <campaign_name> [--variants=v01,v03 | --all] [--ratios=9:16,4:5,1:1 | --ratios=all] [--skip-qa] [--symlink]` — Chạy trọn bộ `ingest` → `validate` → `qa:layout` → batch render MP4 đa tỷ lệ
+
+========================================
+FILE: ./package.json
+========================================
+
+{
+  "name": "tiktok-variant-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone Remotion studio for batch-producing 9:16 TikTok short video variants (1080x1920, 30fps, 18-30s).",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "type-check": "tsc --noEmit",
+    "validate": "tsx scripts/validate_variants.ts",
+    "ingest": "node scripts/ingest_campaign.mjs",
+    "new-campaign": "node scripts/new_campaign.mjs",
+    "qa:layout": "node scripts/qa_safezone_probe.mjs",
+    "qa:overlap": "node scripts/qa_overlap_probe.mjs",
+    "swap-hook": "node scripts/swap_hook.mjs",
+    "render:variants": "node scripts/render_variants.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^8.18.0",
+    "@remotion/cli": "^4.0.260",
+    "@remotion/three": "^4.0.260",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.260",
+    "three": "^0.169.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.169.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.4.5"
+  }
+}
+
+========================================
+FILE: ./remotion.config.ts
+========================================
+
+import { Config } from '@remotion/cli/config';
+
+Config.setChromiumOpenGlRenderer('angle');
+Config.setPixelFormat('yuv420p');
+Config.setCodec('h264');
+Config.setConcurrency(4);
+Config.setPublicDir('./public');
+Config.setVideoImageFormat('jpeg');
+Config.setOverwriteOutput(true);
+
+========================================
+FILE: ./skills-lock.json
+========================================
+
+{
+  "skills": {
+    "after-effects": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "953beac256537280bdcbc082c80d838c2b861bac97168a42e2b821eb78d32567",
+      "skillPath": "skills/after-effects/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "animation-principles": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "23b5620d07754d39c7749f1385f66e65a148cb26f1e3286050774ba45be331cf",
+      "skillPath": "skills/animation-principles/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "beat-sync-editing": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "95879c7495282bb80eadfa27c93f465e0c706f086f118d9a86de5044b8435068",
+      "skillPath": "skills/beat-sync-editing/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "caption-animation": {
+      "commit": "51e1a78c4b9dd268fd2415e83a6db6d1892807e5",
+      "computedHash": "49f3bf6e2e1f90fb9a7e9a9a9c9681717ff60fdcaab36ea548e36a34d6b4361e",
+      "skillPath": "skills/caption-animation/SKILL.md",
+      "source": "iart-ai/tiktok-video-skills",
+      "sourceType": "github"
+    },
+    "color-motion": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "4d914d8c796bec95c0963c22861694659ed1c585558fe8ed4344bdbc03cfde21",
+      "skillPath": "skills/color-motion/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "countdown-video": {
+      "commit": "51e1a78c4b9dd268fd2415e83a6db6d1892807e5",
+      "computedHash": "f330fa52151bacc9084167d7bc8a5868ef25be7db759b7cc026bf314862d0278",
+      "skillPath": "skills/countdown-video/SKILL.md",
+      "source": "iart-ai/tiktok-video-skills",
+      "sourceType": "github"
+    },
+    "kinetic-typography": {
+      "commit": "d87bc83a5f143e6277738d6745b238aae408751d",
+      "computedHash": "700a13702481f1345e29c2c4a918f52826032774aa2036711d4c0ee0fa9a5f2e",
+      "skillPath": "skills/kinetic-typography/SKILL.md",
+      "source": "iart-ai/kinetic-typography-skills",
+      "sourceType": "github"
+    },
+    "logo-animation": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "5b18221b1d6f302bd57e41c9509406cd338eb9d78827a44c69b05a77540e22da",
+      "skillPath": "skills/logo-animation/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "lower-thirds": {
+      "commit": "51e1a78c4b9dd268fd2415e83a6db6d1892807e5",
+      "computedHash": "09689be8ca1018e7cd4386ebdc0850a2d7665b0e43745ae056e26dfe6e72eb09",
+      "skillPath": "skills/lower-thirds/SKILL.md",
+      "source": "iart-ai/tiktok-video-skills",
+      "sourceType": "github"
+    },
+    "motion-art-direction": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "37edb81f8a7384ce2462d2a45578ff582a01bce0c2e171beb841477002d79d57",
+      "skillPath": "skills/motion-art-direction/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "motion-background": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "626dafd2ab81f1a59e950f15628cd3918882053d7b244f12d20155cba159e168",
+      "skillPath": "skills/motion-background/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "remotion-video": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "c484412ffa80974d60f96d6c71a322dd29fecd8227ca2bc4907b3c7698b0c7b7",
+      "skillPath": "skills/remotion-video/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    },
+    "short-form-video": {
+      "commit": "51e1a78c4b9dd268fd2415e83a6db6d1892807e5",
+      "computedHash": "1aa2448b3679932f56bccddfa53ef1249047f0591df133b18db796d731fef575",
+      "skillPath": "skills/short-form-video/SKILL.md",
+      "source": "iart-ai/tiktok-video-skills",
+      "sourceType": "github"
+    },
+    "shot-composition": {
+      "commit": "1af52293e16d104cf95e2f56f8b13b73a1e5d476",
+      "computedHash": "8e0b44bfeabe90c03ed46279a30c9498fde6bbaa9d0c3d4d1346ed7697029534",
+      "skillPath": "skills/shot-composition/SKILL.md",
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
+
+========================================
+FILE: ./tsconfig.json
+========================================
+
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "isolatedModules": true,
+    "noEmit": true
+  },
+  "include": ["src/**/*", "configs/**/*", "remotion.config.ts"],
+  "exclude": ["node_modules", "dist", "out"]
+}

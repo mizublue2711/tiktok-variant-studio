@@ -1,0 +1,1853 @@
+
+========================================
+FILE: ./campaigns/kingfoodmart_dai_tiec/.generated/v01.json
+========================================
+
+{
+  "variantId": "v01",
+  "name": "Opening to CTA",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 660,
+  "jellyTheme": {
+    "primary": "#00E5FF",
+    "secondary": "#7C3AED",
+    "accent": "#22D3EE",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.2,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v01_opening",
+      "label": "Opening",
+      "beatType": "opening",
+      "durationFrames": 90,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 10,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online.mp4",
+      "mediaSrcByRatio": {
+        "9:16": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online_4x5.mp4"
+      },
+      "mediaType": "video",
+      "mediaDurationSec": 3.5,
+      "startFromFrame": 0,
+      "loop": false
+    },
+    {
+      "id": "v01_logo_intro",
+      "label": "Logo + Intro",
+      "beatType": "logo_intro",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_02_flash_sale_30_12.mp4",
+      "mediaType": "video",
+      "mediaDurationSec": 3.5,
+      "startFromFrame": 0,
+      "loop": true
+    },
+    {
+      "id": "v01_key_benefits",
+      "label": "Key Benefits",
+      "beatType": "key_benefits",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/02_body/body_01_tiec_ngon_du_mon.mp4",
+      "mediaType": "video",
+      "mediaDurationSec": 5.5,
+      "startFromFrame": 0,
+      "loop": false
+    },
+    {
+      "id": "v01_features",
+      "label": "Features",
+      "beatType": "features",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 14,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/02_body/body_02_do_nham_tiec.mp4",
+      "mediaType": "video",
+      "mediaDurationSec": 4.5,
+      "startFromFrame": 0,
+      "loop": true
+    },
+    {
+      "id": "v01_cta",
+      "label": "CTA",
+      "beatType": "cta",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "none",
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_01_san_deal_ngay.mp4",
+      "mediaSrcByRatio": {
+        "9:16": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_01_san_deal_ngay.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_01_san_deal_ngay_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_01_san_deal_ngay_4x5.mp4"
+      },
+      "mediaType": "video",
+      "mediaDurationSec": 4.5,
+      "startFromFrame": 0,
+      "loop": true
+    }
+  ],
+  "brandName": "Kingfoodmart",
+  "brandColor": "#FF7600",
+  "tagline": "Đại tiệc cuối năm · Giảm đến 50% · Chỉ từ 9.9K",
+  "ctaText": "Săn deal ngay hôm nay",
+  "uiOverlays": {
+    "showProgressPill": false,
+    "showReadabilityScrim": false,
+    "stageBackgroundColor": "#FFD2BB",
+    "disableBeatCardOverlays": true,
+    "disableSubtitles": true,
+    "defaultTransitionMap": {
+      "luma_burn": "shutter_flash",
+      "blur_zoom": "crossfade"
+    }
+  },
+  "subtitles": [
+    {
+      "startFrame": 0,
+      "endFrame": 30,
+      "text": "Đại tiệc cuối năm Kingfoodmart — Giảm đến 50%, chỉ từ 9.9K!"
+    },
+    {
+      "startFrame": 30,
+      "endFrame": 60,
+      "text": "Cá saba Nauy hấp nướng chỉ 69.000đ, tiết kiệm 46K!"
+    },
+    {
+      "startFrame": 60,
+      "endFrame": 90,
+      "text": "Flash Sale 00:00 ngày 30/12 — Săn deal hời đón năm mới!"
+    },
+    {
+      "startFrame": 90,
+      "endFrame": 130,
+      "text": "Đại tiệc cuối năm Kingfoodmart — Giảm đến 50%, chỉ từ 9.9K!"
+    },
+    {
+      "startFrame": 130,
+      "endFrame": 170,
+      "text": "Cá saba Nauy hấp nướng chỉ 69.000đ, tiết kiệm 46K!"
+    },
+    {
+      "startFrame": 170,
+      "endFrame": 210,
+      "text": "Flash Sale 00:00 ngày 30/12 — Săn deal hời đón năm mới!"
+    },
+    {
+      "startFrame": 210,
+      "endFrame": 248,
+      "text": "Tiệc ngon đủ món: Cá saba 69K, Tôm thẻ 79K, Gà muối 119K."
+    },
+    {
+      "startFrame": 248,
+      "endFrame": 285,
+      "text": "Đồ nhắm tiện lợi: Chả giò hải sản 49K (-40%), Há cảo mực 49K (-38%)."
+    },
+    {
+      "startFrame": 285,
+      "endFrame": 323,
+      "text": "Đủ đầy đón lễ: Sốt dầu dấm 9.750đ (-50%), Nước mắm 33K, Gạo ST25 89K."
+    },
+    {
+      "startFrame": 323,
+      "endFrame": 360,
+      "text": "Tuần lễ JAPFA giảm 10% & Combo Vinamilk giảm ngay 31.900đ."
+    },
+    {
+      "startFrame": 360,
+      "endFrame": 398,
+      "text": "Tiệc ngon đủ món: Cá saba 69K, Tôm thẻ 79K, Gà muối 119K."
+    },
+    {
+      "startFrame": 398,
+      "endFrame": 435,
+      "text": "Đồ nhắm tiện lợi: Chả giò hải sản 49K (-40%), Há cảo mực 49K (-38%)."
+    },
+    {
+      "startFrame": 435,
+      "endFrame": 473,
+      "text": "Đủ đầy đón lễ: Sốt dầu dấm 9.750đ (-50%), Nước mắm 33K, Gạo ST25 89K."
+    },
+    {
+      "startFrame": 473,
+      "endFrame": 510,
+      "text": "Tuần lễ JAPFA giảm 10% & Combo Vinamilk giảm ngay 31.900đ."
+    },
+    {
+      "startFrame": 510,
+      "endFrame": 585,
+      "text": "Săn deal ngay hôm nay tại Kingfoodmart — Freeship Online!"
+    },
+    {
+      "startFrame": 585,
+      "endFrame": 660,
+      "text": "Đại tiệc cuối năm, giao nhanh tận nhà — đặt ngay kẻo lỡ!"
+    }
+  ]
+}
+
+========================================
+FILE: ./campaigns/kingfoodmart_dai_tiec/.generated/v03.json
+========================================
+
+{
+  "variantId": "v03",
+  "name": "Hook Problem CTA",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 660,
+  "jellyTheme": {
+    "primary": "#FB7185",
+    "secondary": "#7C3AED",
+    "accent": "#F43F5E",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.22,
+    "transmission": 0.84
+  },
+  "beats": [
+    {
+      "id": "v03_hook",
+      "label": "Hook",
+      "beatType": "hook",
+      "durationFrames": 90,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 10,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online.mp4",
+      "mediaSrcByRatio": {
+        "9:16": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online_4x5.mp4"
+      },
+      "mediaType": "video",
+      "mediaDurationSec": 3.5,
+      "startFromFrame": 7,
+      "loop": false
+    },
+    {
+      "id": "v03_problem",
+      "label": "Problem",
+      "beatType": "problem",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 14,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/02_body/body_03_du_day_don_le.mp4",
+      "mediaSrcByRatio": {
+        "9:16": "campaigns/kingfoodmart_dai_tiec/02_body/body_03_du_day_don_le.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/02_body/body_03_du_day_don_le_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/02_body/body_03_du_day_don_le_4x5.mp4"
+      },
+      "mediaType": "video",
+      "mediaDurationSec": 5.5,
+      "startFromFrame": 7,
+      "loop": false
+    },
+    {
+      "id": "v03_product",
+      "label": "Product",
+      "beatType": "product",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/02_body/body_04_brand_combo.mp4",
+      "mediaSrcByRatio": {
+        "9:16": "campaigns/kingfoodmart_dai_tiec/02_body/body_04_brand_combo.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/02_body/body_04_brand_combo_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/02_body/body_04_brand_combo_4x5.mp4"
+      },
+      "mediaType": "video",
+      "mediaDurationSec": 5,
+      "startFromFrame": 0,
+      "loop": false
+    },
+    {
+      "id": "v03_proof",
+      "label": "Proof",
+      "beatType": "proof",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/03_proof_usecase/proof_01_tiet_kiem_sau.mp4",
+      "mediaSrcByRatio": {
+        "9:16": "campaigns/kingfoodmart_dai_tiec/03_proof_usecase/proof_01_tiet_kiem_sau.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/03_proof_usecase/proof_01_tiet_kiem_sau_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/03_proof_usecase/proof_01_tiet_kiem_sau_4x5.mp4"
+      },
+      "mediaType": "video",
+      "mediaDurationSec": 4.5,
+      "startFromFrame": 0,
+      "loop": true
+    },
+    {
+      "id": "v03_cta",
+      "label": "CTA",
+      "beatType": "cta",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "none",
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_01_san_deal_ngay.mp4",
+      "mediaSrcByRatio": {
+        "9:16": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_01_san_deal_ngay.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_01_san_deal_ngay_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_01_san_deal_ngay_4x5.mp4"
+      },
+      "mediaType": "video",
+      "mediaDurationSec": 4.5,
+      "startFromFrame": 7,
+      "loop": false
+    }
+  ],
+  "brandName": "Kingfoodmart",
+  "brandColor": "#FF7600",
+  "tagline": "Đại tiệc cuối năm · Giảm đến 50% · Chỉ từ 9.9K",
+  "ctaText": "Săn deal ngay hôm nay",
+  "uiOverlays": {
+    "showProgressPill": false,
+    "showReadabilityScrim": false,
+    "stageBackgroundColor": "#FFD2BB",
+    "disableBeatCardOverlays": true,
+    "disableSubtitles": true,
+    "defaultTransitionMap": {
+      "luma_burn": "shutter_flash",
+      "blur_zoom": "crossfade"
+    }
+  },
+  "subtitles": [
+    {
+      "startFrame": 0,
+      "endFrame": 30,
+      "text": "Đại tiệc cuối năm Kingfoodmart — Giảm đến 50%, chỉ từ 9.9K!"
+    },
+    {
+      "startFrame": 30,
+      "endFrame": 60,
+      "text": "Cá saba Nauy hấp nướng chỉ 69.000đ, tiết kiệm 46K!"
+    },
+    {
+      "startFrame": 60,
+      "endFrame": 90,
+      "text": "Flash Sale 00:00 ngày 30/12 — Săn deal hời đón năm mới!"
+    },
+    {
+      "startFrame": 90,
+      "endFrame": 128,
+      "text": "Tiệc ngon đủ món: Cá saba 69K, Tôm thẻ 79K, Gà muối 119K."
+    },
+    {
+      "startFrame": 128,
+      "endFrame": 165,
+      "text": "Đồ nhắm tiện lợi: Chả giò hải sản 49K (-40%), Há cảo mực 49K (-38%)."
+    },
+    {
+      "startFrame": 165,
+      "endFrame": 203,
+      "text": "Đủ đầy đón lễ: Sốt dầu dấm 9.750đ (-50%), Nước mắm 33K, Gạo ST25 89K."
+    },
+    {
+      "startFrame": 203,
+      "endFrame": 240,
+      "text": "Tuần lễ JAPFA giảm 10% & Combo Vinamilk giảm ngay 31.900đ."
+    },
+    {
+      "startFrame": 240,
+      "endFrame": 278,
+      "text": "Tiệc ngon đủ món: Cá saba 69K, Tôm thẻ 79K, Gà muối 119K."
+    },
+    {
+      "startFrame": 278,
+      "endFrame": 315,
+      "text": "Đồ nhắm tiện lợi: Chả giò hải sản 49K (-40%), Há cảo mực 49K (-38%)."
+    },
+    {
+      "startFrame": 315,
+      "endFrame": 353,
+      "text": "Đủ đầy đón lễ: Sốt dầu dấm 9.750đ (-50%), Nước mắm 33K, Gạo ST25 89K."
+    },
+    {
+      "startFrame": 353,
+      "endFrame": 390,
+      "text": "Tuần lễ JAPFA giảm 10% & Combo Vinamilk giảm ngay 31.900đ."
+    },
+    {
+      "startFrame": 390,
+      "endFrame": 465,
+      "text": "Flash Sale 30/12: Power100 giặt xả 139K (-28%), rửa chén 49K (-34%)."
+    },
+    {
+      "startFrame": 465,
+      "endFrame": 540,
+      "text": "Mua tại siêu thị hoặc giao tận nhà tại 10 Phạm Hùng, 31 Tân Mỹ, 571 Huỳnh Tấn Phát."
+    },
+    {
+      "startFrame": 540,
+      "endFrame": 600,
+      "text": "Săn deal ngay hôm nay tại Kingfoodmart — Freeship Online!"
+    },
+    {
+      "startFrame": 600,
+      "endFrame": 660,
+      "text": "Đại tiệc cuối năm, giao nhanh tận nhà — đặt ngay kẻo lỡ!"
+    }
+  ]
+}
+
+========================================
+FILE: ./campaigns/kingfoodmart_dai_tiec/.generated/v05.json
+========================================
+
+{
+  "variantId": "v05",
+  "name": "Hook Value CTA",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 780,
+  "jellyTheme": {
+    "primary": "#34D399",
+    "secondary": "#0EA5E9",
+    "accent": "#10B981",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.2,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v05_hook",
+      "label": "Hook",
+      "beatType": "hook",
+      "durationFrames": 90,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 10,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online.mp4",
+      "mediaSrcByRatio": {
+        "9:16": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online_4x5.mp4"
+      },
+      "mediaType": "video",
+      "mediaDurationSec": 3.5,
+      "startFromFrame": 15,
+      "loop": false
+    },
+    {
+      "id": "v05_value",
+      "label": "Value",
+      "beatType": "value",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/02_body/body_01_tiec_ngon_du_mon.mp4",
+      "mediaType": "video",
+      "mediaDurationSec": 5.5,
+      "startFromFrame": 45,
+      "loop": false
+    },
+    {
+      "id": "v05_features",
+      "label": "Features",
+      "beatType": "features",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/02_body/body_02_do_nham_tiec.mp4",
+      "mediaType": "video",
+      "mediaDurationSec": 4.5,
+      "startFromFrame": 0,
+      "loop": true
+    },
+    {
+      "id": "v05_use_case_1",
+      "label": "Use Case #1",
+      "beatType": "use_case",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/03_proof_usecase/proof_02_flash_sale_30_12.mp4",
+      "mediaType": "video",
+      "mediaDurationSec": 4.5,
+      "startFromFrame": 0,
+      "loop": true
+    },
+    {
+      "id": "v05_use_case_2",
+      "label": "Use Case #2",
+      "beatType": "use_case",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 14,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/03_proof_usecase/proof_03_o2o_sieu_thi.mp4",
+      "mediaType": "video",
+      "mediaDurationSec": 5,
+      "startFromFrame": 0,
+      "loop": false
+    },
+    {
+      "id": "v05_cta",
+      "label": "CTA",
+      "beatType": "cta",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "none",
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_01_san_deal_ngay.mp4",
+      "mediaSrcByRatio": {
+        "9:16": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_01_san_deal_ngay.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_01_san_deal_ngay_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_01_san_deal_ngay_4x5.mp4"
+      },
+      "mediaType": "video",
+      "mediaDurationSec": 4.5,
+      "startFromFrame": 15,
+      "loop": false
+    }
+  ],
+  "brandName": "Kingfoodmart",
+  "brandColor": "#FF7600",
+  "tagline": "Đại tiệc cuối năm · Giảm đến 50% · Chỉ từ 9.9K",
+  "ctaText": "Săn deal ngay hôm nay",
+  "uiOverlays": {
+    "showProgressPill": false,
+    "showReadabilityScrim": false,
+    "stageBackgroundColor": "#FFD2BB",
+    "disableBeatCardOverlays": true,
+    "disableSubtitles": true,
+    "defaultTransitionMap": {
+      "luma_burn": "shutter_flash",
+      "blur_zoom": "crossfade"
+    }
+  },
+  "subtitles": [
+    {
+      "startFrame": 0,
+      "endFrame": 30,
+      "text": "Đại tiệc cuối năm Kingfoodmart — Giảm đến 50%, chỉ từ 9.9K!"
+    },
+    {
+      "startFrame": 30,
+      "endFrame": 60,
+      "text": "Cá saba Nauy hấp nướng chỉ 69.000đ, tiết kiệm 46K!"
+    },
+    {
+      "startFrame": 60,
+      "endFrame": 90,
+      "text": "Flash Sale 00:00 ngày 30/12 — Săn deal hời đón năm mới!"
+    },
+    {
+      "startFrame": 90,
+      "endFrame": 120,
+      "text": "Tiệc ngon đủ món: Cá saba 69K, Tôm thẻ 79K, Gà muối 119K."
+    },
+    {
+      "startFrame": 120,
+      "endFrame": 150,
+      "text": "Đồ nhắm tiện lợi: Chả giò hải sản 49K (-40%), Há cảo mực 49K (-38%)."
+    },
+    {
+      "startFrame": 150,
+      "endFrame": 180,
+      "text": "Đủ đầy đón lễ: Sốt dầu dấm 9.750đ (-50%), Nước mắm 33K, Gạo ST25 89K."
+    },
+    {
+      "startFrame": 180,
+      "endFrame": 210,
+      "text": "Tuần lễ JAPFA giảm 10% & Combo Vinamilk giảm ngay 31.900đ."
+    },
+    {
+      "startFrame": 210,
+      "endFrame": 248,
+      "text": "Tiệc ngon đủ món: Cá saba 69K, Tôm thẻ 79K, Gà muối 119K."
+    },
+    {
+      "startFrame": 248,
+      "endFrame": 285,
+      "text": "Đồ nhắm tiện lợi: Chả giò hải sản 49K (-40%), Há cảo mực 49K (-38%)."
+    },
+    {
+      "startFrame": 285,
+      "endFrame": 323,
+      "text": "Đủ đầy đón lễ: Sốt dầu dấm 9.750đ (-50%), Nước mắm 33K, Gạo ST25 89K."
+    },
+    {
+      "startFrame": 323,
+      "endFrame": 360,
+      "text": "Tuần lễ JAPFA giảm 10% & Combo Vinamilk giảm ngay 31.900đ."
+    },
+    {
+      "startFrame": 360,
+      "endFrame": 435,
+      "text": "Flash Sale 30/12: Power100 giặt xả 139K (-28%), rửa chén 49K (-34%)."
+    },
+    {
+      "startFrame": 435,
+      "endFrame": 510,
+      "text": "Mua tại siêu thị hoặc giao tận nhà tại 10 Phạm Hùng, 31 Tân Mỹ, 571 Huỳnh Tấn Phát."
+    },
+    {
+      "startFrame": 510,
+      "endFrame": 585,
+      "text": "Flash Sale 30/12: Power100 giặt xả 139K (-28%), rửa chén 49K (-34%)."
+    },
+    {
+      "startFrame": 585,
+      "endFrame": 660,
+      "text": "Mua tại siêu thị hoặc giao tận nhà tại 10 Phạm Hùng, 31 Tân Mỹ, 571 Huỳnh Tấn Phát."
+    },
+    {
+      "startFrame": 660,
+      "endFrame": 720,
+      "text": "Săn deal ngay hôm nay tại Kingfoodmart — Freeship Online!"
+    },
+    {
+      "startFrame": 720,
+      "endFrame": 780,
+      "text": "Đại tiệc cuối năm, giao nhanh tận nhà — đặt ngay kẻo lỡ!"
+    }
+  ]
+}
+
+========================================
+FILE: ./campaigns/kingfoodmart_dai_tiec/.generated/v06.json
+========================================
+
+{
+  "variantId": "v06",
+  "name": "Problem Solution Ending",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 540,
+  "jellyTheme": {
+    "primary": "#FBBF24",
+    "secondary": "#F97316",
+    "accent": "#F59E0B",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.22,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v06_problem",
+      "label": "Problem",
+      "beatType": "problem",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 12,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/02_body/body_02_do_nham_tiec.mp4",
+      "mediaType": "video",
+      "mediaDurationSec": 4.5,
+      "startFromFrame": 0,
+      "loop": false
+    },
+    {
+      "id": "v06_solution",
+      "label": "Solution",
+      "beatType": "solution",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/02_body/body_03_du_day_don_le.mp4",
+      "mediaSrcByRatio": {
+        "9:16": "campaigns/kingfoodmart_dai_tiec/02_body/body_03_du_day_don_le.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/02_body/body_03_du_day_don_le_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/02_body/body_03_du_day_don_le_4x5.mp4"
+      },
+      "mediaType": "video",
+      "mediaDurationSec": 5.5,
+      "startFromFrame": 0,
+      "loop": false
+    },
+    {
+      "id": "v06_outcome",
+      "label": "Outcome",
+      "beatType": "outcome",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/03_proof_usecase/proof_03_o2o_sieu_thi.mp4",
+      "mediaType": "video",
+      "mediaDurationSec": 5,
+      "startFromFrame": 0,
+      "loop": false
+    },
+    {
+      "id": "v06_logo_ending",
+      "label": "Logo + Ending",
+      "beatType": "logo_ending",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "none",
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_02_freeship_sieu_thi.mp4",
+      "mediaType": "video",
+      "mediaDurationSec": 4.5,
+      "startFromFrame": 0,
+      "loop": false
+    }
+  ],
+  "brandName": "Kingfoodmart",
+  "brandColor": "#FF7600",
+  "tagline": "Đại tiệc cuối năm · Giảm đến 50% · Chỉ từ 9.9K",
+  "ctaText": "Săn deal ngay hôm nay",
+  "uiOverlays": {
+    "showProgressPill": false,
+    "showReadabilityScrim": false,
+    "stageBackgroundColor": "#FFD2BB",
+    "disableBeatCardOverlays": true,
+    "disableSubtitles": true,
+    "defaultTransitionMap": {
+      "luma_burn": "shutter_flash",
+      "blur_zoom": "crossfade"
+    }
+  },
+  "subtitles": [
+    {
+      "startFrame": 0,
+      "endFrame": 30,
+      "text": "Tiệc ngon đủ món: Cá saba 69K, Tôm thẻ 79K, Gà muối 119K."
+    },
+    {
+      "startFrame": 30,
+      "endFrame": 60,
+      "text": "Đồ nhắm tiện lợi: Chả giò hải sản 49K (-40%), Há cảo mực 49K (-38%)."
+    },
+    {
+      "startFrame": 60,
+      "endFrame": 90,
+      "text": "Đủ đầy đón lễ: Sốt dầu dấm 9.750đ (-50%), Nước mắm 33K, Gạo ST25 89K."
+    },
+    {
+      "startFrame": 90,
+      "endFrame": 120,
+      "text": "Tuần lễ JAPFA giảm 10% & Combo Vinamilk giảm ngay 31.900đ."
+    },
+    {
+      "startFrame": 120,
+      "endFrame": 158,
+      "text": "Tiệc ngon đủ món: Cá saba 69K, Tôm thẻ 79K, Gà muối 119K."
+    },
+    {
+      "startFrame": 158,
+      "endFrame": 195,
+      "text": "Đồ nhắm tiện lợi: Chả giò hải sản 49K (-40%), Há cảo mực 49K (-38%)."
+    },
+    {
+      "startFrame": 195,
+      "endFrame": 233,
+      "text": "Đủ đầy đón lễ: Sốt dầu dấm 9.750đ (-50%), Nước mắm 33K, Gạo ST25 89K."
+    },
+    {
+      "startFrame": 233,
+      "endFrame": 270,
+      "text": "Tuần lễ JAPFA giảm 10% & Combo Vinamilk giảm ngay 31.900đ."
+    },
+    {
+      "startFrame": 270,
+      "endFrame": 345,
+      "text": "Flash Sale 30/12: Power100 giặt xả 139K (-28%), rửa chén 49K (-34%)."
+    },
+    {
+      "startFrame": 345,
+      "endFrame": 420,
+      "text": "Mua tại siêu thị hoặc giao tận nhà tại 10 Phạm Hùng, 31 Tân Mỹ, 571 Huỳnh Tấn Phát."
+    },
+    {
+      "startFrame": 420,
+      "endFrame": 480,
+      "text": "Săn deal ngay hôm nay tại Kingfoodmart — Freeship Online!"
+    },
+    {
+      "startFrame": 480,
+      "endFrame": 540,
+      "text": "Đại tiệc cuối năm, giao nhanh tận nhà — đặt ngay kẻo lỡ!"
+    }
+  ]
+}
+
+========================================
+FILE: ./campaigns/kingfoodmart_dai_tiec/.generated/v08.json
+========================================
+
+{
+  "variantId": "v08",
+  "name": "Intro Use Cases Outro",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 600,
+  "jellyTheme": {
+    "primary": "#60A5FA",
+    "secondary": "#818CF8",
+    "accent": "#38BDF8",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.2,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v08_intro",
+      "label": "Intro",
+      "beatType": "intro",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_03_giam_40_ca_saba.mp4",
+      "mediaType": "video",
+      "mediaDurationSec": 3.5,
+      "startFromFrame": 0,
+      "loop": true
+    },
+    {
+      "id": "v08_use_case_1",
+      "label": "Use Case #1",
+      "beatType": "use_case",
+      "durationFrames": 180,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/03_proof_usecase/proof_02_flash_sale_30_12.mp4",
+      "mediaType": "video",
+      "mediaDurationSec": 4.5,
+      "startFromFrame": 0,
+      "loop": true
+    },
+    {
+      "id": "v08_use_case_2",
+      "label": "Use Case #2",
+      "beatType": "use_case",
+      "durationFrames": 180,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 14,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/03_proof_usecase/proof_03_o2o_sieu_thi.mp4",
+      "mediaType": "video",
+      "mediaDurationSec": 5,
+      "startFromFrame": 0,
+      "loop": true
+    },
+    {
+      "id": "v08_outro",
+      "label": "Outro",
+      "beatType": "outro",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "none",
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_02_freeship_sieu_thi.mp4",
+      "mediaType": "video",
+      "mediaDurationSec": 4.5,
+      "startFromFrame": 7,
+      "loop": false
+    }
+  ],
+  "brandName": "Kingfoodmart",
+  "brandColor": "#FF7600",
+  "tagline": "Đại tiệc cuối năm · Giảm đến 50% · Chỉ từ 9.9K",
+  "ctaText": "Săn deal ngay hôm nay",
+  "uiOverlays": {
+    "showProgressPill": false,
+    "showReadabilityScrim": false,
+    "stageBackgroundColor": "#FFD2BB",
+    "disableBeatCardOverlays": true,
+    "disableSubtitles": true,
+    "defaultTransitionMap": {
+      "luma_burn": "shutter_flash",
+      "blur_zoom": "crossfade"
+    }
+  },
+  "subtitles": [
+    {
+      "startFrame": 0,
+      "endFrame": 40,
+      "text": "Đại tiệc cuối năm Kingfoodmart — Giảm đến 50%, chỉ từ 9.9K!"
+    },
+    {
+      "startFrame": 40,
+      "endFrame": 80,
+      "text": "Cá saba Nauy hấp nướng chỉ 69.000đ, tiết kiệm 46K!"
+    },
+    {
+      "startFrame": 80,
+      "endFrame": 120,
+      "text": "Flash Sale 00:00 ngày 30/12 — Săn deal hời đón năm mới!"
+    },
+    {
+      "startFrame": 120,
+      "endFrame": 210,
+      "text": "Flash Sale 30/12: Power100 giặt xả 139K (-28%), rửa chén 49K (-34%)."
+    },
+    {
+      "startFrame": 210,
+      "endFrame": 300,
+      "text": "Mua tại siêu thị hoặc giao tận nhà tại 10 Phạm Hùng, 31 Tân Mỹ, 571 Huỳnh Tấn Phát."
+    },
+    {
+      "startFrame": 300,
+      "endFrame": 390,
+      "text": "Flash Sale 30/12: Power100 giặt xả 139K (-28%), rửa chén 49K (-34%)."
+    },
+    {
+      "startFrame": 390,
+      "endFrame": 480,
+      "text": "Mua tại siêu thị hoặc giao tận nhà tại 10 Phạm Hùng, 31 Tân Mỹ, 571 Huỳnh Tấn Phát."
+    },
+    {
+      "startFrame": 480,
+      "endFrame": 540,
+      "text": "Săn deal ngay hôm nay tại Kingfoodmart — Freeship Online!"
+    },
+    {
+      "startFrame": 540,
+      "endFrame": 600,
+      "text": "Đại tiệc cuối năm, giao nhanh tận nhà — đặt ngay kẻo lỡ!"
+    }
+  ]
+}
+
+========================================
+FILE: ./campaigns/kingfoodmart_dai_tiec/.generated/v11.json
+========================================
+
+{
+  "variantId": "v11",
+  "name": "Hook Reveal CTA",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 660,
+  "jellyTheme": {
+    "primary": "#2DD4BF",
+    "secondary": "#8B5CF6",
+    "accent": "#00E5FF",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.2,
+    "transmission": 0.86
+  },
+  "beats": [
+    {
+      "id": "v11_hook",
+      "label": "Hook",
+      "beatType": "hook",
+      "durationFrames": 90,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 10,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online.mp4",
+      "mediaSrcByRatio": {
+        "9:16": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online_4x5.mp4"
+      },
+      "mediaType": "video",
+      "mediaDurationSec": 3.5,
+      "startFromFrame": 0,
+      "loop": false
+    },
+    {
+      "id": "v11_reveal",
+      "label": "Reveal",
+      "beatType": "reveal",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 14,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/02_body/body_03_du_day_don_le.mp4",
+      "mediaSrcByRatio": {
+        "9:16": "campaigns/kingfoodmart_dai_tiec/02_body/body_03_du_day_don_le.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/02_body/body_03_du_day_don_le_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/02_body/body_03_du_day_don_le_4x5.mp4"
+      },
+      "mediaType": "video",
+      "mediaDurationSec": 5.5,
+      "startFromFrame": 0,
+      "loop": false
+    },
+    {
+      "id": "v11_product",
+      "label": "Product",
+      "beatType": "product",
+      "durationFrames": 180,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/02_body/body_04_brand_combo.mp4",
+      "mediaSrcByRatio": {
+        "9:16": "campaigns/kingfoodmart_dai_tiec/02_body/body_04_brand_combo.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/02_body/body_04_brand_combo_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/02_body/body_04_brand_combo_4x5.mp4"
+      },
+      "mediaType": "video",
+      "mediaDurationSec": 5,
+      "startFromFrame": 0,
+      "loop": true
+    },
+    {
+      "id": "v11_proof",
+      "label": "Proof",
+      "beatType": "proof",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12,
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/03_proof_usecase/proof_01_tiet_kiem_sau.mp4",
+      "mediaSrcByRatio": {
+        "9:16": "campaigns/kingfoodmart_dai_tiec/03_proof_usecase/proof_01_tiet_kiem_sau.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/03_proof_usecase/proof_01_tiet_kiem_sau_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/03_proof_usecase/proof_01_tiet_kiem_sau_4x5.mp4"
+      },
+      "mediaType": "video",
+      "mediaDurationSec": 4.5,
+      "startFromFrame": 0,
+      "loop": true
+    },
+    {
+      "id": "v11_cta",
+      "label": "CTA",
+      "beatType": "cta",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": false,
+        "showSubtitle": false,
+        "showCta": false
+      },
+      "transitionOut": "none",
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_01_san_deal_ngay.mp4",
+      "mediaSrcByRatio": {
+        "9:16": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_01_san_deal_ngay.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_01_san_deal_ngay_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/04_outro_cta/cta_01_san_deal_ngay_4x5.mp4"
+      },
+      "mediaType": "video",
+      "mediaDurationSec": 4.5,
+      "startFromFrame": 0,
+      "loop": false
+    }
+  ],
+  "brandName": "Kingfoodmart",
+  "brandColor": "#FF7600",
+  "tagline": "Đại tiệc cuối năm · Giảm đến 50% · Chỉ từ 9.9K",
+  "ctaText": "Săn deal ngay hôm nay",
+  "uiOverlays": {
+    "showProgressPill": false,
+    "showReadabilityScrim": false,
+    "stageBackgroundColor": "#FFD2BB",
+    "disableBeatCardOverlays": true,
+    "disableSubtitles": true,
+    "defaultTransitionMap": {
+      "luma_burn": "shutter_flash",
+      "blur_zoom": "crossfade"
+    }
+  },
+  "subtitles": [
+    {
+      "startFrame": 0,
+      "endFrame": 30,
+      "text": "Đại tiệc cuối năm Kingfoodmart — Giảm đến 50%, chỉ từ 9.9K!"
+    },
+    {
+      "startFrame": 30,
+      "endFrame": 60,
+      "text": "Cá saba Nauy hấp nướng chỉ 69.000đ, tiết kiệm 46K!"
+    },
+    {
+      "startFrame": 60,
+      "endFrame": 90,
+      "text": "Flash Sale 00:00 ngày 30/12 — Săn deal hời đón năm mới!"
+    },
+    {
+      "startFrame": 90,
+      "endFrame": 120,
+      "text": "Tiệc ngon đủ món: Cá saba 69K, Tôm thẻ 79K, Gà muối 119K."
+    },
+    {
+      "startFrame": 120,
+      "endFrame": 150,
+      "text": "Đồ nhắm tiện lợi: Chả giò hải sản 49K (-40%), Há cảo mực 49K (-38%)."
+    },
+    {
+      "startFrame": 150,
+      "endFrame": 180,
+      "text": "Đủ đầy đón lễ: Sốt dầu dấm 9.750đ (-50%), Nước mắm 33K, Gạo ST25 89K."
+    },
+    {
+      "startFrame": 180,
+      "endFrame": 210,
+      "text": "Tuần lễ JAPFA giảm 10% & Combo Vinamilk giảm ngay 31.900đ."
+    },
+    {
+      "startFrame": 210,
+      "endFrame": 255,
+      "text": "Tiệc ngon đủ món: Cá saba 69K, Tôm thẻ 79K, Gà muối 119K."
+    },
+    {
+      "startFrame": 255,
+      "endFrame": 300,
+      "text": "Đồ nhắm tiện lợi: Chả giò hải sản 49K (-40%), Há cảo mực 49K (-38%)."
+    },
+    {
+      "startFrame": 300,
+      "endFrame": 345,
+      "text": "Đủ đầy đón lễ: Sốt dầu dấm 9.750đ (-50%), Nước mắm 33K, Gạo ST25 89K."
+    },
+    {
+      "startFrame": 345,
+      "endFrame": 390,
+      "text": "Tuần lễ JAPFA giảm 10% & Combo Vinamilk giảm ngay 31.900đ."
+    },
+    {
+      "startFrame": 390,
+      "endFrame": 465,
+      "text": "Flash Sale 30/12: Power100 giặt xả 139K (-28%), rửa chén 49K (-34%)."
+    },
+    {
+      "startFrame": 465,
+      "endFrame": 540,
+      "text": "Mua tại siêu thị hoặc giao tận nhà tại 10 Phạm Hùng, 31 Tân Mỹ, 571 Huỳnh Tấn Phát."
+    },
+    {
+      "startFrame": 540,
+      "endFrame": 600,
+      "text": "Săn deal ngay hôm nay tại Kingfoodmart — Freeship Online!"
+    },
+    {
+      "startFrame": 600,
+      "endFrame": 660,
+      "text": "Đại tiệc cuối năm, giao nhanh tận nhà — đặt ngay kẻo lỡ!"
+    }
+  ]
+}
+
+========================================
+FILE: ./campaigns/kingfoodmart_dai_tiec/_scraped/ANALYSIS_REPORT.md
+========================================
+
+# Báo Cáo Khảo Sát Tài Nguyên & DOM/CSS — Kingfoodmart "Đại Tiệc Cuối Năm Deal Hời Hết Ý"
+
+- **URL mục tiêu:** `https://kingfoodmart.com/kingfoodmart/campaigns/dai-tiec-cuoi-nam-deal-hoi-het-y#top`
+- **Thời gian quét:** `2026-12-29`
+- **Viewport đã quét:** Desktop `1440×900` (`deviceScaleFactor: 2`) & Mobile `390×844` (`deviceScaleFactor: 2`)
+- **Dữ liệu gốc có cấu trúc:** [landing_audit.json](file:///Users/macbookpro/PROJECTS/tiktok-variant-studio/campaigns/kingfoodmart_dai_tiec/_scraped/landing_audit.json)
+- **Phát hiện kỹ thuật quan trọng:** Toàn bộ 48 ảnh sản phẩm & ảnh cửa hàng trên trang đi qua **`imgproxy` mã hóa base64 2 lớp** (`https://img.onelife.vn/<sig>/rs:fit:400:400:1/...`). Bộ scraper đã giải mã thành công và tải thẳng **bản gốc độ phân giải đầy đủ** từ `https://storage.googleapis.com/onelife-public/...` về `images_raw/` & `images_usable/`.
+
+---
+
+## 1. Hệ thống nhận diện & CSS của trang
+
+### Bảng màu chính/phụ (trích từ `computedStyle`)
+| Vai trò | Mã màu | Tần suất / Vị trí áp dụng |
+| --- | --- | --- |
+| **Nền chiến dịch (Campaign Background)** | `#ffd2bb` | Nền toàn bộ vùng chiến dịch (hồng đào nhạt/cam pastel) |
+| **Màu thương hiệu Header** | `#ff7600` | Thanh điều hướng đỉnh Kingfoodmart |
+| **Màu giá khuyến mãi / nhấn mạnh** | `#df6c20` / `#dd6b20` | Giá bán chính, nhãn "Ưu đãi giáng sinh!" / "Ưu đãi Online!" |
+| **Màu CTA xanh dương** | `#3280f6` (chữ) trên `#e6f1ff` (nền) | Nút `Mua` và `Nhận thông báo` dạng pill |
+| **Màu badge giảm giá** | `#f4de6a` (nền) / `#000000` (chữ) | Badge `-%` góc trên trái ảnh sản phẩm |
+| **Màu tiết kiệm / mở cửa** | `#39a26a` | Text `Tiết kiệm ...`, trạng thái `Đang mở cửa`, icon cửa hàng |
+| **Màu cảnh báo / Flash Sale** | `#e53e3e` / `#fff5f5` | Giá ngày mai, box Flash Sale sắp mở bán |
+| **Màu chữ chính / phụ** | `#2d3748` / `#4a5568` / `#718096` | Tên sản phẩm, địa chỉ cửa hàng, giá gốc gạch ngang |
+| **Nền thẻ & mặt phẳng** | `#ffffff`, `#f8fafc`, `#fffaf0` | Nền khối section sản phẩm, thẻ phụ |
+| **Chữ gradient** | Không có (`gradients: []`) | Trang dùng màu phẳng kết hợp ảnh banner dựng sẵn |
+
+### Font chữ
+- **Loaded fonts (`document.fonts`):** `Inter (100 900 normal)`, `slick (400 normal)` (icon carousel).
+- **Primary `font-family`:** `Inter, "Inter Fallback"` (áp dụng xuyên suốt 274 text node đo được).
+
+### Cấu trúc Layer: HTML/CSS thuần vs Ảnh phẳng có sẵn chữ
+| Khu vực | Kiểu dựng (`layerType`) | Chi tiết quan sát & `computedStyle` |
+| --- | --- | --- |
+| **Hero Banner** (`sec_02_hero.png`) | **Ảnh phẳng có sẵn chữ** (`flat_image`) | Ảnh `2600×650` (4:1) chứa sẵn toàn bộ chữ (`Độc Quyền Online`, `ĐẠI TIỆC CUỐI NĂM / DEAL HỜI HẾT Ý`, `GIẢM ĐẾN 49%`, `CHỈ TỪ 9.9K`, `Online Freeship`, `Online Voucher`). |
+| **Tiêu đề 4 Section** | **Ảnh phẳng nền trong suốt** (`flat_image`, `alpha=True`) | 4 file WEBP `3125×781` (4:1) có sẵn dải băng đỏ và chữ kem (`TIỆC NGON ĐỦ MÓN`, `ĐỦ ĐẦY ĐÓN LỄ`, `ĐẾN SIÊU THỊ KINGFOODMART`, `CÁC KHUYẾN MÃI KHÁC`). |
+| **Thẻ Sản Phẩm** (`el_product_card_sample_1.png`, `el_product_card_flash_sale.png`) | **Lai (Ảnh dính khung + Layer HTML/CSS)** | Ảnh sản phẩm `1360×1360` bị **dính sẵn khung viền đỏ, nơ đỏ, chữ `ĐẠI TIỆC CUỐI NĂM / SĂN DEAL GIÁ HỜI`, `Ưu đãi độc quyền online`**. Phía trên và dưới là layer HTML/CSS:<br>• Badge `-%`: `bg #f4de6a`, `color #000000`, `border-radius: 8px 0px`, `font-size: 12px`, `font-weight: 600`, `padding: 4px`.<br>• Badge `Sắp mở bán` (Flash Sale): nền vàng kem góc dưới trái ảnh.<br>• Card container: `160×300px`, nền trong suốt trên nền `#ffffff`, không shadow.<br>• Nút CTA `Mua` / `Nhận thông báo`: `160×40px`, `bg #e6f1ff`, `color #3280f6`, `border-radius: pill (9999px)`, `font-size: 14px`, `font-weight: 600`.<br>• *Lưu ý lỗi thị giác nhỏ trên web gốc:* Badge `-%` vàng góc trên trái hơi đè mất chữ `"Đ"` của `"ĐẠI TIỆC CUỐI NĂM"` trong ảnh sản phẩm. |
+| **Thẻ Cửa Hàng** (`el_store_card_sample.png`) | **Layer HTML/CSS + Carousel ảnh** | Bo góc `8px` phía trên ảnh cửa hàng (`16:9` / `4:3`), dấu chấm pagination của slider, tên chi nhánh, giờ mở cửa (`#39a26a`), icon dịch vụ `Mua tại siêu thị · Giao hàng`. |
+| **Khuyến mãi khác** (`sec_06_khuyen_mai_khac.png`) | **Ảnh phẳng có sẵn chữ** | 3 banner ngang tỷ lệ 4:1 (dùng lại Hero + banner JAPFA + banner Vinamilk). |
+
+### Element UI/CSS chụp riêng (`elements_screenshots/`)
+- `el_product_card_sample_1.png` — Mẫu thẻ sản phẩm giảm giá thường (Trứng cút Gia Phát)
+- `el_product_card_sample_2.png` — Mẫu thẻ sản phẩm section 2
+- `el_product_card_flash_sale.png` — Mẫu thẻ Flash Sale (`Sắp mở bán` / `Giá bán ngày mai` / `Nhận thông báo`)
+- `el_store_card_sample.png` — Mẫu thẻ cửa hàng Kingfoodmart (10 Phạm Hùng)
+
+---
+
+## 2. Bảng kiểm kê ảnh dùng được (`images_usable/`)
+
+Tổng cộng quét được **62** tài nguyên ảnh duy nhất (0 lỗi tải). Sau khi nâng cấp từ `imgproxy` lên ảnh gốc và lọc `width >= 500 || height >= 500`:
+- **Đạt chuẩn (`images_usable/`):** **56 ảnh**
+- **Bị loại (nhỏ `<500px`):** **3 ảnh** (2 logo header `360×64` PNG & 1 badge Bộ Công Thương)
+- **Vector SVG:** **3 file** (`Icon-Shipping-Method.svg`, `card-gift.svg`, v.v.)
+- **Ảnh riêng cho Mobile (`mobileOnly`):** **0 ảnh** (Mobile dùng hoàn toàn chung nguồn ảnh với Desktop)
+
+### 2.1. Hero / Banner & Tiêu đề Section (7 ảnh)
+| Nhóm | File / ID | Kích thước (`WxH`) | Tỷ lệ | Định dạng / Alpha | Ghi chú dính chữ |
+| --- | --- | --- | --- | --- | --- |
+| Hero Banner | `img_005` (`...-ldp-deal-hoi-cuoi-na_943b2bcf.webp`) | `2600×650` | 4:1 (ngang) | WEBP / Không | **Dính chữ sẵn** (Tiêu đề chiến dịch, 49%, 9.9K, Freeship, Voucher) |
+| Section Header 1 | `img_006` (`...-tiec_94b79cf4.webp`) | `3125×781` | 4:1 (ngang) | WEBP / **Có** | **Dính chữ sẵn** (`TIỆC NGON ĐỦ MÓN`) |
+| Section Header 2 | `img_021` (`...-du-day_f587d34d.webp`) | `3125×781` | 4:1 (ngang) | WEBP / **Có** | **Dính chữ sẵn** (`ĐỦ ĐẦY ĐÓN LỄ`) |
+| Section Header 3 | `img_036` (`...-kfm_7b81a4bc.webp`) | `3125×781` | 4:1 (ngang) | WEBP / **Có** | **Dính chữ sẵn** (`ĐẾN SIÊU THỊ KINGFOODMART`) |
+| Section Header 4 | `img_057` (`...-kmh_4d977b1e.webp`) | `3125×781` | 4:1 (ngang) | WEBP / **Có** | **Dính chữ sẵn** (`CÁC KHUYẾN MÃI KHÁC`) |
+| Promo Banner (JAPFA) | `img_058` (`...-tuan-le-thuong-h_0643da82.webp`) | `2600×650` | 4:1 (ngang) | WEBP / Không | **Dính chữ sẵn** (Giảm 10%, giá Má Đùi Gà / Ức Gà, 17.12–30.12.2026) |
+| Promo Banner (Vinamilk) | `img_059` (`...-homepage-banner_b9c87682.webp`) | `10833×2708` | 4:1 (ngang) | WEBP / Không | **Dính chữ sẵn** (Combo Healthy, Vinamilk + Granola, Giảm ngay 31.900Đ) |
+
+### 2.2. Sản phẩm / Combo (28 ảnh gốc độ phân giải cao)
+Toàn bộ **28 ảnh** (`img_007`–`img_020` và `img_022`–`img_035`) đều đã được nâng cấp từ proxy `400×400` lên **ảnh gốc `1360×1360` JPEG (vuông 1:1, `alpha=False`, nền trắng)**.
+
+- **Nhóm "TIỆC NGON ĐỦ MÓN" (14 ảnh):** `img_007` → `img_020`
+- **Nhóm "ĐỦ ĐẦY ĐÓN LỄ" (14 ảnh):** `img_022` → `img_035`
+- **Lưu ý chung:** **100% ảnh sản phẩm bị dính sẵn khung đỏ chiến dịch** (nơ đỏ, dòng chữ `ĐẠI TIỆC CUỐI NĂM / SĂN DEAL GIÁ HỜI`, bông tuyết, `Ưu đãi độc quyền online`) và nền trắng đặc (chưa tách nền PNG).
+
+### 2.3. Ảnh Cửa Hàng / Không gian siêu thị (20 ảnh)
+| Cửa hàng | Các ID | Kích thước (`WxH`) | Tỷ lệ | Định dạng | Ghi chú |
+| --- | --- | --- | --- | --- | --- |
+| Kingfoodmart - 10 Phạm Hùng, Xã Bình Hưng, TP.HCM | `img_037`–`img_043` (7 ảnh) | `960×540` đến `1500×842`, `1152×864`, `1131×848` | 16:9 / 4:3 (ngang) | WEBP | Ảnh chụp thực tế, không dính chữ chiến dịch |
+| Kingfoodmart - 31 Tân Mỹ, Phường Tân Mỹ, TP.HCM | `img_044`–`img_049` (6 ảnh) | `960×540`, `1008×756` | 16:9 / 4:3 (ngang) | WEBP | Ảnh chụp thực tế, không dính chữ chiến dịch |
+| Kingfoodmart - 571 Huỳnh Tấn Phát, Phường Tân Thuận, TP.HCM | `img_050`–`img_056` (7 ảnh) | `960×540`, `1500×842` | 16:9 (ngang) | WEBP | Ảnh chụp thực tế, không dính chữ chiến dịch |
+
+### 2.4. Logo / Icon (1 ảnh usable + 2 logo nhỏ bị lọc)
+| File / ID | Kích thước (`WxH`) | Tỷ lệ | Định dạng / Alpha | Ghi chú |
+| --- | --- | --- | --- | --- |
+| `img_060` (`logo-zalo_da6ed01d.webp`) | `960×960` | 1:1 (vuông) | WEBP / **Có** | Icon Zalo nổi bên phải trang |
+| *(Bị loại `<500px`)* `img_001` (`kfm_logo_xmas_ol.png`), `img_002` (`kfm_logo_xmas.png`) | `360×64` | 5.6:1 (ngang) | PNG / Có | Logo Kingfoodmart bản Noel trên header/footer (vẫn giữ tại `images_raw/`) |
+
+---
+
+## 3. Tổng hợp Deal & Nội dung cốt lõi (nguyên văn từ trang)
+
+### Thông điệp Hero & Khuyến mãi khác
+- **Hero:** `Độc Quyền Online` — `ĐẠI TIỆC CUỐI NĂM` / `DEAL HỜI HẾT Ý` — `GIẢM ĐẾN 49%` | `CHỈ TỪ 9.9K` — `Online Freeship Giao Tận Nhà` — `Online Voucher Giảm Sâu`
+- **Banner JAPFA:** `Ưu Đãi Độc Quyền Online` — `GIẢM 10% Toàn Bộ Thịt Heo & Gà Japfa` — `Áp Dụng: 17.12 - 30.12.2026` — `Má Đùi Gà 500g: 59.500đ → 47.000đ` — `Ức Gà 500g: 52.500đ → 39.000đ`
+- **Banner Vinamilk:** `COMBO BEST SELLER DÀNH CHO TEAM HEALTHY` — `Sữa chua Cao Đạm Vinamilk` + `OH SMILE NUTS Granola` — `GIẢM NGAY 31.900Đ`
+
+### Section 1: TIỆC NGON ĐỦ MÓN (14 sản phẩm)
+| # | Tên sản phẩm | Giá giảm | Giá gốc | % / Tiết kiệm | Tag / Điều kiện / CTA |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Trứng cút Gia Phát hộp 30 quả 10-12g | `23.000 đ` | `28.500 đ` | `-19%` (Tiết kiệm 5.5K) | `Mua` |
+| 2 | Tôm thẻ nõn hấp còn đuôi size 31-40 Cochi gói 200g | `79.000 đ` | `109.000 đ` | `-27%` (Tiết kiệm 30K) | `Mua` |
+| 3 | Cá saba Nauy hấp nướng VS vỉ 300g | `69.000 đ` | `115.000 đ` | `-40%` (Tiết kiệm 46K) | `Mua` |
+| 4 | Ba rọi xông khói Nippon Con Heo Vàng gói 200g | `59.000 đ` | `69.000 đ` | `-14%` (Tiết kiệm 10K) | `Mua` |
+| 5 | Chân giò heo muối Ngọc Thơm gói 300g | `79.000 đ` | `106.000 đ` | `-25%` (Tiết kiệm 27K) | `Mua` |
+| 6 | Gà muối Ngọc Thơm gói 500g | `119.000 đ` | `155.000 đ` | `-23%` (Tiết kiệm 36K) | `Mua` |
+| 7 | Khoai tây đông lạnh Trần Gia gói 500g | `39.000 đ` | `49.500 đ` | `-21%` (Tiết kiệm 10.5K) | `Mua` |
+| 8 | Lườn cá ngừ đại dương rã đông vỉ 250g | `59.000 đ` | `75.000 đ` | `-21%` (Tiết kiệm 16K) | `Mua` |
+| 9 | Xúc xích ức gà CJ Cầu Tre Cocktail phô mai gói 200g | `29.900 đ` | `49.900 đ` | `-40%` (Tiết kiệm 20K) | `33,000đ/sản phẩm khi mua 2 cùng loại` · `Mua` |
+| 10 | Chả giò da gạo hải sản Cầu Tre gói 400g | `49.000 đ` | `82.000 đ` | `-40%` (Tiết kiệm 33K) | `Mua` |
+| 11 | Há cảo mực hoàng gia Bamboo gói 275g | `49.000 đ` | `79.900 đ` | `-38%` (Tiết kiệm 30.9K) | `Mua` |
+| 12 | Cá hồi Chile Coho phi lê cắt thỏi rã đông vỉ 100g | `45.000 đ` | — | — | `Mua` |
+| 13 | Cam canh hộp 1Kg | `45.000 đ` | `69.000 đ` | `-34%` (Tiết kiệm 24K) | `Ưu đãi online từ 21/12 - 31/12!` · `Mua` |
+| 14 | Combo 2 hộp cá ngừ ngâm dầu Seaspimex 185g | `49.000 đ` | `68.000 đ` | `-27%` (Tiết kiệm 19K) | `Ưu đãi giáng sinh!` · `Ưu đãi Online!` · `Mua` |
+
+### Section 2: ĐỦ ĐẦY ĐÓN LỄ (14 sản phẩm)
+| # | Tên sản phẩm | Giá giảm | Giá gốc | % / Tiết kiệm | Tag / Điều kiện / CTA |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Sốt dầu dấm trộn salad Nam Dương chai 250g | `9.750 đ` | `19.500 đ` | `-50%` (Tiết kiệm 9.7K) | `Ưu đãi giáng sinh!` · `Mua` |
+| 2 | Nước giặt xả hương nước hoa Pháp quyến rũ Power100 túi 3.2kg | `139.000 đ` | `195.000 đ` | `-28%` | `Sắp mở bán` · `Giá bán ngày mai` · `Ưu đãi giáng sinh!` · `Nhận thông báo (Mở bán 00:00, 30/12)` |
+| 3 | Gạo Nhật Japonica Neptune túi 5kg | `99.000 đ` | `130.000 đ` | `-23%` (Tiết kiệm 31K) | `Ưu đãi giáng sinh!` · `Ưu đãi bạn mới!` · `Mua` |
+| 4 | Sốt mayonnaise hương gạo rang Simply chai 230g | `22.000 đ` | `39.000 đ` | `-43%` (Tiết kiệm 17K) | `Ưu đãi giáng sinh!` · `Mua` |
+| 5 | Sốt mayonnaise chấm trộn Simply chai 230g | `22.000 đ` | `39.000 đ` | `-43%` (Tiết kiệm 17K) | `Ưu đãi giáng sinh!` · `Mua` |
+| 6 | Nước mắm cá cơm 10N Hồng Hạnh chai 900ml | `33.000 đ` | `59.000 đ` | `-44%` (Tiết kiệm 26K) | `Ưu đãi giáng sinh!` · `Mua` |
+| 7 | Nước rửa chén Natural tinh dầu bưởi tây Power100 túi 2kg | `49.000 đ` | `75.000 đ` | `-34%` | `Sắp mở bán` · `Giá bán ngày mai` · `Ưu đãi giáng sinh!` · `Nhận thông báo (Mở bán 00:00, 30/12)` |
+| 8 | Dầu đậu nành Janbee chai 1L | `39.900 đ` | `65.000 đ` | `-38%` (Tiết kiệm 25.1K) | `Ưu đãi giáng sinh!` · `Mua` |
+| 9 | Nước tẩy rửa bồn cầu và nhà tắm VIM chai 880ml | `37.000 đ` | `40.000 đ` | `-7%` (Tiết kiệm 3K) | `Ưu đãi Online!` · `Mua` |
+| 10 | Gạo ST25 đặc sản Hương Nội túi 3kg | `89.000 đ` | `110.000 đ` | `-19%` (Tiết kiệm 21K) | `Ưu đãi Online!` · `Mua` |
+| 11 | Nui gạo lứt Nufami gói 210g | `21.500 đ` | — | — | `Giá 15,000đ/sản phẩm khi mua từ 2 gói!` · `Mua` |
+| 12 | Mì cay 7 cấp độ Koreno hương vị chua cay gói 104g | `13.000 đ` | — | — | `Giá 11,600đ/sản phẩm khi mua từ 3 gói!` · `Mua` |
+| 13 | Mì tương đen Bắc Kinh Ottogi gói 135g | `16.500 đ` | — | — | `Giá 14,800đ/sản phẩm khi mua từ 3 gói!` · `Mua` |
+| 14 | Rong biển giòn trộn gia vị O'food gói 40g | `35.000 đ` | `41.000 đ` | `-14%` (Tiết kiệm 6K) | `Ưu đãi Online!` · `32,000đ/sản phẩm khi mua 2 cùng loại` · `Mua` |
+
+*(Ghi chú dữ liệu: Hero ghi `GIẢM ĐẾN 49%` nhưng sản phẩm `Sốt dầu dấm trộn salad Nam Dương chai 250g` trên lưới đang hiển thị `-50%` — cần lưu ý đồng bộ thông điệp khi làm video.)*
+
+---
+
+## 4. Đánh giá khoảng trống tài nguyên (cho video TikTok 9:16)
+
+1. **Thiếu hoàn toàn ảnh dọc (`portrait` / 9:16):** Kể cả khi quét trên viewport **Mobile `390×844`**, trang vẫn dùng nguyên Hero Banner siêu ngang `2600×650` (**4:1**), không có banner dọc riêng cho mobile. Toàn bộ 56 ảnh usable gồm **27 ảnh ngang** (4:1, 16:9, 4:3) và **29 ảnh vuông** (1:1).
+2. **Toàn bộ ảnh sản phẩm bị dính khung chiến dịch & nền trắng đặc:** 28/28 ảnh sản phẩm `1360×1360` đều đã bị ép sẵn viền đỏ, nơ đỏ, chữ `ĐẠI TIỆC CUỐI NĂM / SĂN DEAL GIÁ HỜI` và `Ưu đãi độc quyền online`. **Chưa có ảnh sản phẩm tách nền (transparent PNG)** hay ảnh chụp lifestyle sạch để ghép tự do lên nền video 9:16.
+3. **Thiếu logo thương hiệu độ phân giải cao:** Logo `kfm_logo_xmas.png` & `kfm_logo_xmas_ol.png` chỉ đạt `360×64` px — khá nhỏ nếu phóng to trong intro/outro 1080×1920. Nên lấy bản SVG/vector gốc nếu có.
+4. **Thông tin giá & badge nằm ở HTML/CSS thay vì ảnh:** Giá bán, giá gốc gạch ngang, % giảm giá, tag `Sắp mở bán` / `Mở bán 00:00, 30/12` đều được render bằng HTML/CSS — **lợi thế lớn** khi đưa vào Remotion (`tiktok-variant-studio`), vì ta có thể dựng lại thẻ giá sắc nét bằng React/CSS theo đúng bảng màu `#ff7600` / `#df6c20` / `#f4de6a` / `#3280f6` / `Inter` mà không bị vỡ chữ.
+5. **Không có video gốc (`.mp4`/`.webm`) trên trang:** Cần tự tạo chuyển động (Ken Burns, card slide-in, price pop-up) từ ảnh gốc `1360×1360` & ảnh cửa hàng `1500×842`.
+
+========================================
+FILE: ./campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/manifest.json
+========================================
+
+{
+  "counts": {
+    "cdn_clean": 25,
+    "pdp_clean": 0,
+    "overlay_cropped": 3
+  },
+  "total": 28,
+  "items": [
+    {
+      "imgId": "img_007",
+      "heroKey": null,
+      "sku": "8938568878002",
+      "alt": "Trứng cút Gia Phát hộp 30 quả 10-12g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8938568878002.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_007_8938568878002.jpg",
+      "width": 1360,
+      "height": 1360
+    },
+    {
+      "imgId": "img_008",
+      "heroKey": "tom_the_non",
+      "sku": "8936136430904",
+      "alt": "Tôm thẻ nõn hấp còn đuôi size 31-40 Cochi gói 200g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8936136430904.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_008_8936136430904.jpg",
+      "width": 1360,
+      "height": 1360
+    },
+    {
+      "imgId": "img_009",
+      "heroKey": "ca_saba",
+      "sku": "8938500810770",
+      "alt": "Cá saba Nauy hấp nướng VS vỉ 300g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8938500810770.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_009_8938500810770.jpg",
+      "width": 680,
+      "height": 680
+    },
+    {
+      "imgId": "img_010",
+      "heroKey": null,
+      "sku": "8936045450130",
+      "alt": "Ba rọi xông khói Nippon Con Heo Vàng gói 200g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8936045450130.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_010_8936045450130.jpg",
+      "width": 680,
+      "height": 680
+    },
+    {
+      "imgId": "img_011",
+      "heroKey": "chan_gio_heo",
+      "sku": "8938529045856",
+      "alt": "Chân giò heo muối Ngọc Thơm gói 300g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8938529045856.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_011_8938529045856.jpg",
+      "width": 680,
+      "height": 680
+    },
+    {
+      "imgId": "img_012",
+      "heroKey": "ga_muoi",
+      "sku": "8938529045924",
+      "alt": "Gà muối Ngọc Thơm gói 500g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8938529045924.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_012_8938529045924.jpg",
+      "width": 680,
+      "height": 680
+    },
+    {
+      "imgId": "img_013",
+      "heroKey": null,
+      "sku": "8936200101563",
+      "alt": "Khoai tây đông lạnh Trần Gia gói 500g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8936200101563.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_013_8936200101563.jpg",
+      "width": 1360,
+      "height": 1360
+    },
+    {
+      "imgId": "img_014",
+      "heroKey": null,
+      "sku": "11647",
+      "alt": "Lườn cá ngừ đại dương rã đông vỉ 250g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/11647.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_014_11647.jpg",
+      "width": 1360,
+      "height": 1360
+    },
+    {
+      "imgId": "img_015",
+      "heroKey": "xuc_xich_uc_ga",
+      "sku": "8934717600784",
+      "alt": "Xúc xích ức gà CJ Cầu Tre Cocktail phô mai gói 200g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8934717600784.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_015_8934717600784.jpg",
+      "width": 1360,
+      "height": 1360
+    },
+    {
+      "imgId": "img_016",
+      "heroKey": "cha_gio_hai_san",
+      "sku": "8934717266713",
+      "alt": "Chả giò da gạo hải sản Cầu Tre gói 400g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8934717266713.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_016_8934717266713.jpg",
+      "width": 1360,
+      "height": 1360
+    },
+    {
+      "imgId": "img_017",
+      "heroKey": "ha_cao_muc",
+      "sku": "8936077114192",
+      "alt": "Há cảo mực hoàng gia Bamboo gói 275g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8936077114192.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_017_8936077114192.jpg",
+      "width": 1360,
+      "height": 1360
+    },
+    {
+      "imgId": "img_018",
+      "heroKey": null,
+      "sku": "10882",
+      "alt": "Cá hồi Chile Coho phi lê cắt thỏi rã đông vỉ 100g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/10882.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_018_10882.jpg",
+      "width": 1360,
+      "height": 1360
+    },
+    {
+      "imgId": "img_019",
+      "heroKey": null,
+      "sku": "10692",
+      "alt": "Cam canh hộp 1Kg",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/10692.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_019_10692.jpg",
+      "width": 680,
+      "height": 680
+    },
+    {
+      "imgId": "img_020",
+      "heroKey": null,
+      "sku": "8935025533023",
+      "alt": "Combo 2 hộp cá ngừ ngâm dầu Seaspimex 185g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8935025533023.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_020_8935025533023.jpg",
+      "width": 680,
+      "height": 680
+    },
+    {
+      "imgId": "img_022",
+      "heroKey": "sot_dau_dam",
+      "sku": "8936134362573",
+      "alt": "Sốt dầu dấm trộn salad Nam Dương chai 250g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8936134362573.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_022_8936134362573.jpg",
+      "width": 680,
+      "height": 680
+    },
+    {
+      "imgId": "img_023",
+      "heroKey": "power100_giat",
+      "sku": "8934988562439",
+      "alt": "Nước giặt xả hương nước hoa Pháp quyến rũ Power100 túi 3.2kg",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8934988562439.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_023_8934988562439.jpg",
+      "width": 1360,
+      "height": 1360
+    },
+    {
+      "imgId": "img_024",
+      "heroKey": null,
+      "sku": "8938516870706",
+      "alt": "Gạo Nhật Japonica Neptune túi 5kg",
+      "sourceType": "overlay_cropped",
+      "sourceUrl": "campaigns/kingfoodmart_dai_tiec/_scraped/images_usable/img_024_ORIG_8938516870706-noel_18d3e7a8.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_024_8938516870706.png",
+      "width": 1250,
+      "height": 950
+    },
+    {
+      "imgId": "img_025",
+      "heroKey": "mayonnaise_simply",
+      "sku": "8936134363648",
+      "alt": "Sốt mayonnaise hương gạo rang Simply chai 230g",
+      "sourceType": "overlay_cropped",
+      "sourceUrl": "campaigns/kingfoodmart_dai_tiec/_scraped/images_usable/img_025_ORIG_8936134363648-noel_fcb52b6a.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_025_8936134363648.png",
+      "width": 1250,
+      "height": 950
+    },
+    {
+      "imgId": "img_026",
+      "heroKey": null,
+      "sku": "8936134363631",
+      "alt": "Sốt mayonnaise chấm trộn Simply chai 230g",
+      "sourceType": "overlay_cropped",
+      "sourceUrl": "campaigns/kingfoodmart_dai_tiec/_scraped/images_usable/img_026_ORIG_8936134363631-noel_dc576257.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_026_8936134363631.png",
+      "width": 1250,
+      "height": 950
+    },
+    {
+      "imgId": "img_027",
+      "heroKey": "nuoc_mam",
+      "sku": "8935126700607",
+      "alt": "Nước mắm cá cơm 10N Hồng Hạnh chai 900ml",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8935126700607.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_027_8935126700607.jpg",
+      "width": 1360,
+      "height": 1360
+    },
+    {
+      "imgId": "img_028",
+      "heroKey": "power100_rua_chen",
+      "sku": "8934988579574",
+      "alt": "Nước rửa chén Natural tinh dầu bưởi tây Power100 túi 2kg",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8934988579574.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_028_8934988579574.jpg",
+      "width": 1360,
+      "height": 1360
+    },
+    {
+      "imgId": "img_029",
+      "heroKey": null,
+      "sku": "8938562406775",
+      "alt": "Dầu đậu nành Janbee chai 1L",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8938562406775.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_029_8938562406775.jpg",
+      "width": 1360,
+      "height": 1360
+    },
+    {
+      "imgId": "img_030",
+      "heroKey": null,
+      "sku": "8934868162353",
+      "alt": "Nước tẩy rửa bồn cầu và nhà tắm VIM chai 880ml",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8934868162353.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_030_8934868162353.jpg",
+      "width": 680,
+      "height": 680
+    },
+    {
+      "imgId": "img_031",
+      "heroKey": "gao_st25",
+      "sku": "8938516870966",
+      "alt": "Gạo ST25 đặc sản Hương Nội túi 3kg",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8938516870966.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_031_8938516870966.jpg",
+      "width": 1360,
+      "height": 1360
+    },
+    {
+      "imgId": "img_032",
+      "heroKey": null,
+      "sku": "8936237810315",
+      "alt": "Nui gạo lứt Nufami gói 210g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8936237810315.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_032_8936237810315.jpg",
+      "width": 1360,
+      "height": 1360
+    },
+    {
+      "imgId": "img_033",
+      "heroKey": null,
+      "sku": "8936028644501",
+      "alt": "Mì cay 7 cấp độ Koreno hương vị chua cay gói 104g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8936028644501.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_033_8936028644501.jpg",
+      "width": 1360,
+      "height": 1360
+    },
+    {
+      "imgId": "img_034",
+      "heroKey": null,
+      "sku": "8936049051166",
+      "alt": "Mì tương đen Bắc Kinh Ottogi gói 135g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8936049051166.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_034_8936049051166.jpg",
+      "width": 680,
+      "height": 680
+    },
+    {
+      "imgId": "img_035",
+      "heroKey": null,
+      "sku": "8935304200240",
+      "alt": "Rong biển giòn trộn gia vị O'food gói 40g",
+      "sourceType": "cdn_clean",
+      "sourceUrl": "https://storage.googleapis.com/onelife-public/8935304200240.jpg",
+      "outputFile": "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/img_035_8935304200240.jpg",
+      "width": 680,
+      "height": 680
+    }
+  ]
+}
+========================================
+FILE: ./campaigns/kingfoodmart_dai_tiec/campaign.config.json
+========================================
+
+{
+  "brandName": "Kingfoodmart",
+  "brandColor": "#FF7600",
+  "tagline": "Đại tiệc cuối năm · Giảm đến 50% · Chỉ từ 9.9K",
+  "ctaText": "Săn deal ngay hôm nay",
+  "uiOverlays": {
+    "showProgressPill": false,
+    "showReadabilityScrim": false,
+    "stageBackgroundColor": "#FFD2BB",
+    "disableBeatCardOverlays": true,
+    "disableSubtitles": true,
+    "defaultTransitionMap": {
+      "luma_burn": "shutter_flash",
+      "blur_zoom": "crossfade"
+    }
+  },
+  "beatSubtitles": {
+    "hook": [
+      "Đại tiệc cuối năm Kingfoodmart — Giảm đến 50%, chỉ từ 9.9K!",
+      "Cá saba Nauy hấp nướng chỉ 69.000đ, tiết kiệm 46K!",
+      "Flash Sale 00:00 ngày 30/12 — Săn deal hời đón năm mới!"
+    ],
+    "body": [
+      "Tiệc ngon đủ món: Cá saba 69K, Tôm thẻ 79K, Gà muối 119K.",
+      "Đồ nhắm tiện lợi: Chả giò hải sản 49K (-40%), Há cảo mực 49K (-38%).",
+      "Đủ đầy đón lễ: Sốt dầu dấm 9.750đ (-50%), Nước mắm 33K, Gạo ST25 89K.",
+      "Tuần lễ JAPFA giảm 10% & Combo Vinamilk giảm ngay 31.900đ."
+    ],
+    "proof": [
+      "Flash Sale 30/12: Power100 giặt xả 139K (-28%), rửa chén 49K (-34%).",
+      "Mua tại siêu thị hoặc giao tận nhà tại 10 Phạm Hùng, 31 Tân Mỹ, 571 Huỳnh Tấn Phát."
+    ],
+    "cta": [
+      "Săn deal ngay hôm nay tại Kingfoodmart — Freeship Online!",
+      "Đại tiệc cuối năm, giao nhanh tận nhà — đặt ngay kẻo lỡ!"
+    ]
+  },
+  "hooksBank": {
+    "hook_01_online": {
+      "mediaFile": "hook_01_dai_tiec_online.mp4",
+      "startFromSec": 0,
+      "headline": "Đại tiệc cuối năm — Giảm đến 50%",
+      "subtext": "Online Freeship giao tận nhà",
+      "subtitle": "Đại tiệc cuối năm Kingfoodmart — Giảm đến 50%, Online Freeship!"
+    },
+    "hook_02_flash_sale": {
+      "mediaFile": "hook_02_flash_sale_30_12.mp4",
+      "startFromSec": 0,
+      "headline": "Flash Sale 00:00 ngày 30/12",
+      "subtext": "Power100 giặt xả 139K · rửa chén 49K",
+      "subtitle": "Đừng bỏ lỡ Flash Sale 00:00 ngày 30/12 — deal hời cực sâu!"
+    },
+    "hook_03_ca_saba": {
+      "mediaFile": "hook_03_giam_40_ca_saba.mp4",
+      "startFromSec": 0,
+      "headline": "Cá saba Nauy giảm 40%",
+      "subtext": "Chỉ còn 69.000đ / vỉ 300g",
+      "subtitle": "Cá saba Nauy hấp nướng giảm 40%, chỉ còn 69.000đ!"
+    },
+    "hook_04_tiet_kiem": {
+      "mediaFile": "hook_04_tiet_kiem_46k.mp4",
+      "startFromSec": 0,
+      "headline": "Tiết kiệm ngay 46K mỗi món",
+      "subtext": "Hải sản & gia vị đón Tết chỉ từ 9.9K",
+      "subtitle": "Sắm tiệc tiết kiệm ngay 46K — chỉ từ 9.9K tại Kingfoodmart!"
+    },
+    "hook_05_combo": {
+      "mediaFile": "hook_05_dai_tiec_combo.mp4",
+      "startFromSec": 0,
+      "headline": "Đại tiệc combo siêu hời",
+      "subtext": "JAPFA -10% · Vinamilk giảm 31.900đ",
+      "subtitle": "Combo đại tiệc JAPFA & Vinamilk siêu hời đón năm mới!"
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "variantId": "v10",
+  "name": "Intro Builds Outro",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 900,
+  "jellyTheme": {
+    "primary": "#22D3EE",
+    "secondary": "#3B82F6",
+    "accent": "#00E5FF",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.2,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v10_intro",
+      "label": "Intro",
+      "beatType": "intro",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v10_build_1",
+      "label": "Build #1",
+      "beatType": "build",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v10_features",
+      "label": "Features",
+      "beatType": "features",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 8
+    },
+    {
+      "id": "v10_build_2",
+      "label": "Build #2",
+      "beatType": "build",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v10_build_3",
+      "label": "Build #3",
+      "beatType": "build",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v10_publish",
+      "label": "Publish",
+      "beatType": "publish",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "luma_burn",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v10_outro",
+      "label": "Outro",
+      "beatType": "outro",
+      "durationFrames": 90,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}

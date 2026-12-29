@@ -1,0 +1,91 @@
+{
+  "variantId": "v01",
+  "name": "Opening to CTA",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 660,
+  "jellyTheme": {
+    "primary": "#00E5FF",
+    "secondary": "#7C3AED",
+    "accent": "#22D3EE",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.2,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v01_opening",
+      "label": "Opening",
+      "beatType": "opening",
+      "durationFrames": 90,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v01_logo_intro",
+      "label": "Logo + Intro",
+      "beatType": "logo_intro",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v01_key_benefits",
+      "label": "Key Benefits",
+      "beatType": "key_benefits",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v01_features",
+      "label": "Features",
+      "beatType": "features",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "luma_burn",
+      "transitionDurationFrames": 14
+    },
+    {
+      "id": "v01_cta",
+      "label": "CTA",
+      "beatType": "cta",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}

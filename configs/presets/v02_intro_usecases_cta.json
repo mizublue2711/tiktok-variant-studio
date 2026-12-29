@@ -1,0 +1,91 @@
+{
+  "variantId": "v02",
+  "name": "Intro to Use Cases CTA",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 750,
+  "jellyTheme": {
+    "primary": "#38BDF8",
+    "secondary": "#6366F1",
+    "accent": "#00E5FF",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.2,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v02_introduction",
+      "label": "Introduction",
+      "beatType": "introduction",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v02_set_up",
+      "label": "Set Up",
+      "beatType": "set_up",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v02_how_it_works",
+      "label": "How It Works",
+      "beatType": "how_it_works",
+      "durationFrames": 180,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v02_use_cases",
+      "label": "Use Cases",
+      "beatType": "use_case",
+      "durationFrames": 180,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "luma_burn",
+      "transitionDurationFrames": 14
+    },
+    {
+      "id": "v02_call_to_action",
+      "label": "Call to Action",
+      "beatType": "call_to_action",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}

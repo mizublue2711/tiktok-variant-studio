@@ -1,0 +1,40 @@
+{
+  "name": "tiktok-variant-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone Remotion studio for batch-producing 9:16 TikTok short video variants (1080x1920, 30fps, 18-30s).",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "type-check": "tsc --noEmit",
+    "validate": "tsx scripts/validate_variants.ts",
+    "ingest": "node scripts/ingest_campaign.mjs",
+    "new-campaign": "node scripts/new_campaign.mjs",
+    "qa:layout": "node scripts/qa_safezone_probe.mjs",
+    "qa:overlap": "node scripts/qa_overlap_probe.mjs",
+    "swap-hook": "node scripts/swap_hook.mjs",
+    "render:variants": "node scripts/render_variants.mjs",
+    "demo:prepare": "node scripts/prepare_demo_media.mjs",
+    "demo:upload-r2": "node scripts/upload_demo_to_r2.mjs",
+    "demo:serve": "node scripts/serve_demo.mjs",
+    "demo:verify": "node scripts/verify_demo_page.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^8.18.0",
+    "@remotion/cli": "^4.0.260",
+    "@remotion/three": "^4.0.260",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.260",
+    "three": "^0.169.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.169.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.4.5"
+  }
+}

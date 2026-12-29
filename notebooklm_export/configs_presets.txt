@@ -1,0 +1,1098 @@
+
+========================================
+FILE: ./configs/presets/v01_opening_cta.json
+========================================
+
+{
+  "variantId": "v01",
+  "name": "Opening to CTA",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 660,
+  "jellyTheme": {
+    "primary": "#00E5FF",
+    "secondary": "#7C3AED",
+    "accent": "#22D3EE",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.2,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v01_opening",
+      "label": "Opening",
+      "beatType": "opening",
+      "durationFrames": 90,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v01_logo_intro",
+      "label": "Logo + Intro",
+      "beatType": "logo_intro",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v01_key_benefits",
+      "label": "Key Benefits",
+      "beatType": "key_benefits",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v01_features",
+      "label": "Features",
+      "beatType": "features",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "luma_burn",
+      "transitionDurationFrames": 14
+    },
+    {
+      "id": "v01_cta",
+      "label": "CTA",
+      "beatType": "cta",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}
+
+========================================
+FILE: ./configs/presets/v02_intro_usecases_cta.json
+========================================
+
+{
+  "variantId": "v02",
+  "name": "Intro to Use Cases CTA",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 750,
+  "jellyTheme": {
+    "primary": "#38BDF8",
+    "secondary": "#6366F1",
+    "accent": "#00E5FF",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.2,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v02_introduction",
+      "label": "Introduction",
+      "beatType": "introduction",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v02_set_up",
+      "label": "Set Up",
+      "beatType": "set_up",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v02_how_it_works",
+      "label": "How It Works",
+      "beatType": "how_it_works",
+      "durationFrames": 180,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v02_use_cases",
+      "label": "Use Cases",
+      "beatType": "use_case",
+      "durationFrames": 180,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "luma_burn",
+      "transitionDurationFrames": 14
+    },
+    {
+      "id": "v02_call_to_action",
+      "label": "Call to Action",
+      "beatType": "call_to_action",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}
+
+========================================
+FILE: ./configs/presets/v03_hook_problem_cta.json
+========================================
+
+{
+  "variantId": "v03",
+  "name": "Hook Problem CTA",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 660,
+  "jellyTheme": {
+    "primary": "#FB7185",
+    "secondary": "#7C3AED",
+    "accent": "#F43F5E",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.22,
+    "transmission": 0.84
+  },
+  "beats": [
+    {
+      "id": "v03_hook",
+      "label": "Hook",
+      "beatType": "hook",
+      "durationFrames": 90,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v03_problem",
+      "label": "Problem",
+      "beatType": "problem",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "luma_burn",
+      "transitionDurationFrames": 14
+    },
+    {
+      "id": "v03_product",
+      "label": "Product",
+      "beatType": "product",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v03_proof",
+      "label": "Proof",
+      "beatType": "proof",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v03_cta",
+      "label": "CTA",
+      "beatType": "cta",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}
+
+========================================
+FILE: ./configs/presets/v04_intro_templates_outro.json
+========================================
+
+{
+  "variantId": "v04",
+  "name": "Intro Templates Outro",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 780,
+  "jellyTheme": {
+    "primary": "#A78BFA",
+    "secondary": "#EC4899",
+    "accent": "#C084FC",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.2,
+    "transmission": 0.86
+  },
+  "beats": [
+    {
+      "id": "v04_intro",
+      "label": "Intro",
+      "beatType": "intro",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v04_use_case",
+      "label": "Use Case",
+      "beatType": "use_case",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v04_templates",
+      "label": "Templates",
+      "beatType": "templates",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v04_edits",
+      "label": "Edits",
+      "beatType": "edits",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v04_launch",
+      "label": "Launch",
+      "beatType": "launch",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "luma_burn",
+      "transitionDurationFrames": 14
+    },
+    {
+      "id": "v04_outro",
+      "label": "Outro",
+      "beatType": "outro",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}
+
+========================================
+FILE: ./configs/presets/v05_hook_value_cta.json
+========================================
+
+{
+  "variantId": "v05",
+  "name": "Hook Value CTA",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 780,
+  "jellyTheme": {
+    "primary": "#34D399",
+    "secondary": "#0EA5E9",
+    "accent": "#10B981",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.2,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v05_hook",
+      "label": "Hook",
+      "beatType": "hook",
+      "durationFrames": 90,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v05_value",
+      "label": "Value",
+      "beatType": "value",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v05_features",
+      "label": "Features",
+      "beatType": "features",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v05_use_case_1",
+      "label": "Use Case #1",
+      "beatType": "use_case",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v05_use_case_2",
+      "label": "Use Case #2",
+      "beatType": "use_case",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "luma_burn",
+      "transitionDurationFrames": 14
+    },
+    {
+      "id": "v05_cta",
+      "label": "CTA",
+      "beatType": "cta",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}
+
+========================================
+FILE: ./configs/presets/v06_problem_solution_ending.json
+========================================
+
+{
+  "variantId": "v06",
+  "name": "Problem Solution Ending",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 540,
+  "jellyTheme": {
+    "primary": "#FBBF24",
+    "secondary": "#F97316",
+    "accent": "#F59E0B",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.22,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v06_problem",
+      "label": "Problem",
+      "beatType": "problem",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "luma_burn",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v06_solution",
+      "label": "Solution",
+      "beatType": "solution",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v06_outcome",
+      "label": "Outcome",
+      "beatType": "outcome",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v06_logo_ending",
+      "label": "Logo + Ending",
+      "beatType": "logo_ending",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}
+
+========================================
+FILE: ./configs/presets/v07_prompt_scale_outro.json
+========================================
+
+{
+  "variantId": "v07",
+  "name": "Prompt to Scale Outro",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 720,
+  "jellyTheme": {
+    "primary": "#00E5FF",
+    "secondary": "#14B8A6",
+    "accent": "#2DD4BF",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.2,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v07_prompt",
+      "label": "Prompt",
+      "beatType": "prompt",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v07_controls",
+      "label": "Controls",
+      "beatType": "controls",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v07_edits",
+      "label": "Edits",
+      "beatType": "edits",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v07_scale",
+      "label": "Scale",
+      "beatType": "scale",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v07_handoff",
+      "label": "Handoff",
+      "beatType": "handoff",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "luma_burn",
+      "transitionDurationFrames": 14
+    },
+    {
+      "id": "v07_outro",
+      "label": "Outro",
+      "beatType": "outro",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}
+
+========================================
+FILE: ./configs/presets/v08_intro_usecases_outro.json
+========================================
+
+{
+  "variantId": "v08",
+  "name": "Intro Use Cases Outro",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 600,
+  "jellyTheme": {
+    "primary": "#60A5FA",
+    "secondary": "#818CF8",
+    "accent": "#38BDF8",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.2,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v08_intro",
+      "label": "Intro",
+      "beatType": "intro",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v08_use_case_1",
+      "label": "Use Case #1",
+      "beatType": "use_case",
+      "durationFrames": 180,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v08_use_case_2",
+      "label": "Use Case #2",
+      "beatType": "use_case",
+      "durationFrames": 180,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "luma_burn",
+      "transitionDurationFrames": 14
+    },
+    {
+      "id": "v08_outro",
+      "label": "Outro",
+      "beatType": "outro",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}
+
+========================================
+FILE: ./configs/presets/v09_intro_usecases_fast.json
+========================================
+
+{
+  "variantId": "v09",
+  "name": "Intro Use Cases Fast Cut",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 600,
+  "jellyTheme": {
+    "primary": "#F472B6",
+    "secondary": "#7C3AED",
+    "accent": "#EC4899",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 18,
+    "roughness": 0.2,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v09_introduction",
+      "label": "Introduction",
+      "beatType": "introduction",
+      "durationFrames": 90,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 6
+    },
+    {
+      "id": "v09_set_up",
+      "label": "Set Up",
+      "beatType": "set_up",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 8
+    },
+    {
+      "id": "v09_how_it_works",
+      "label": "How It Works",
+      "beatType": "how_it_works",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 6
+    },
+    {
+      "id": "v09_use_cases",
+      "label": "Use Cases",
+      "beatType": "use_case",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 8
+    },
+    {
+      "id": "v09_call_to_action",
+      "label": "Call to Action",
+      "beatType": "call_to_action",
+      "durationFrames": 90,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}
+
+========================================
+FILE: ./configs/presets/v10_intro_builds_outro.json
+========================================
+
+{
+  "variantId": "v10",
+  "name": "Intro Builds Outro",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 900,
+  "jellyTheme": {
+    "primary": "#22D3EE",
+    "secondary": "#3B82F6",
+    "accent": "#00E5FF",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.2,
+    "transmission": 0.85
+  },
+  "beats": [
+    {
+      "id": "v10_intro",
+      "label": "Intro",
+      "beatType": "intro",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v10_build_1",
+      "label": "Build #1",
+      "beatType": "build",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v10_features",
+      "label": "Features",
+      "beatType": "features",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 8
+    },
+    {
+      "id": "v10_build_2",
+      "label": "Build #2",
+      "beatType": "build",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v10_build_3",
+      "label": "Build #3",
+      "beatType": "build",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v10_publish",
+      "label": "Publish",
+      "beatType": "publish",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "luma_burn",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v10_outro",
+      "label": "Outro",
+      "beatType": "outro",
+      "durationFrames": 90,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}
+
+========================================
+FILE: ./configs/presets/v11_hook_reveal_cta.json
+========================================
+
+{
+  "variantId": "v11",
+  "name": "Hook Reveal CTA",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 660,
+  "jellyTheme": {
+    "primary": "#2DD4BF",
+    "secondary": "#8B5CF6",
+    "accent": "#00E5FF",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.2,
+    "transmission": 0.86
+  },
+  "beats": [
+    {
+      "id": "v11_hook",
+      "label": "Hook",
+      "beatType": "hook",
+      "durationFrames": 90,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v11_reveal",
+      "label": "Reveal",
+      "beatType": "reveal",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "luma_burn",
+      "transitionDurationFrames": 14
+    },
+    {
+      "id": "v11_product",
+      "label": "Product",
+      "beatType": "product",
+      "durationFrames": 180,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v11_proof",
+      "label": "Proof",
+      "beatType": "proof",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v11_cta",
+      "label": "CTA",
+      "beatType": "cta",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}

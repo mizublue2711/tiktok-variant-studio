@@ -1,0 +1,37 @@
+{
+  "id": "3d.FrostedGlassMaterial",
+  "name": "FrostedGlassMaterial",
+  "version": "1.0.0",
+  "domain": "3d",
+  "category": "general",
+  "tier": "tier-1-universal",
+  "description": "Dual-variant physical material supporting transmissive frosted glass with deterministic GLSL Voronoi/radial fracture propagation (S04 windows, S06 shattering glass floor, S07 glass sphere) and specular black ocean water with analytical surface-gradient micro-ripples driven by progress (S07).",
+  "hasProgressProp": true,
+  "exports": [
+    "FrostedGlassMaterial",
+    "createFrostedGlassMaterial"
+  ],
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroCanvas": true,
+    "zeroBrandIp": true,
+    "deterministicProgressOnly": true,
+    "motionBlockoutReady": true
+  },
+  "propsSchema": {
+    "variant": { "type": "enum", "values": ["frosted-glass", "black-water"], "default": "frosted-glass" },
+    "color": { "type": "string", "optional": true },
+    "transmission": { "type": "number", "default": 0.88 },
+    "roughness": { "type": "number", "default": 0.28 },
+    "metalness": { "type": "number", "default": 0.0 },
+    "ior": { "type": "number", "default": 1.5 },
+    "thickness": { "type": "number", "default": 0.6 },
+    "clearcoat": { "type": "number", "default": 0.8 },
+    "opacity": { "type": "number", "default": 1.0 },
+    "crackProgress": { "type": "number", "min": 0.0, "max": 1.0, "default": 0.0 },
+    "rippleScale": { "type": "number", "default": 3.2 },
+    "rippleStrength": { "type": "number", "default": 0.18 },
+    "rippleCycles": { "type": "number", "default": 2.0 },
+    "progress": { "type": "number", "min": 0.0, "max": 1.0, "default": 0.0 }
+  }
+}

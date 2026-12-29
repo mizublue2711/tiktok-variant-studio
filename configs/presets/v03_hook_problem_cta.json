@@ -1,0 +1,91 @@
+{
+  "variantId": "v03",
+  "name": "Hook Problem CTA",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 660,
+  "jellyTheme": {
+    "primary": "#FB7185",
+    "secondary": "#7C3AED",
+    "accent": "#F43F5E",
+    "surface": "rgba(255, 255, 255, 0.14)",
+    "textPrimary": "#FFFFFF",
+    "textSecondary": "rgba(255, 255, 255, 0.78)",
+    "opacity": 0.9,
+    "blurPx": 20,
+    "roughness": 0.22,
+    "transmission": 0.84
+  },
+  "beats": [
+    {
+      "id": "v03_hook",
+      "label": "Hook",
+      "beatType": "hook",
+      "durationFrames": 90,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "shutter_flash",
+      "transitionDurationFrames": 10
+    },
+    {
+      "id": "v03_problem",
+      "label": "Problem",
+      "beatType": "problem",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "luma_burn",
+      "transitionDurationFrames": 14
+    },
+    {
+      "id": "v03_product",
+      "label": "Product",
+      "beatType": "product",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": false,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "blur_zoom",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v03_proof",
+      "label": "Proof",
+      "beatType": "proof",
+      "durationFrames": 150,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": true,
+        "showSubtitle": true,
+        "showCta": false
+      },
+      "transitionOut": "crossfade",
+      "transitionDurationFrames": 12
+    },
+    {
+      "id": "v03_cta",
+      "label": "CTA",
+      "beatType": "cta",
+      "durationFrames": 120,
+      "zoneConfig": {
+        "showTagline": true,
+        "showCenterCard": false,
+        "showSubtitle": true,
+        "showCta": true
+      },
+      "transitionOut": "none"
+    }
+  ]
+}

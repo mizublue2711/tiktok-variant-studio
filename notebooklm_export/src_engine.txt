@@ -1,0 +1,890 @@
+
+========================================
+FILE: ./src/engine/BeatSlotRenderer.tsx
+========================================
+
+import React from 'react';
+import { useCurrentFrame } from 'remotion';
+import type { ResolvedBeat, UiOverlays } from '../../configs/schemas/ResolvedTimeline.schema';
+import type { JellyTheme } from '../../configs/schemas/TikTokVariant.schema';
+import { JellyGlassCard } from '../components/motion/JellyGlassCard';
+import { JellyPillBadge } from '../components/motion/JellyPillBadge';
+import { TimelineProgressPill } from '../components/motion/TimelineProgressPill';
+import { clamp01 } from '../components/props-3d/jellyTokens';
+import { BlurZoomTransition } from '../lego/motion/BlurZoomTransition';
+import { HandheldShake } from '../lego/motion/HandheldShake';
+import { LumaBurnTransition } from '../lego/motion/LumaBurnTransition';
+import { ShutterFlash } from '../lego/motion/ShutterFlash';
+import { JellyCtaSlot } from './JellyCtaSlot';
+import { MediaPlate } from './MediaPlate';
+import { getRatioZoneLayout, type SupportedRatio } from './ratioLayout';
+
+export interface BeatSlotRendererProps {
+  beat: ResolvedBeat;
+  beats: Array<{ id: string; label: string }>;
+  activeIndex: number;
+  jellyTheme: JellyTheme;
+  brandName: string;
+  brandColor: string;
+  aspectRatio?: SupportedRatio;
+  logoPath?: string;
+  tagline?: string;
+  ctaText?: string;
+  uiOverlays?: UiOverlays;
+}
+
+const DEFAULT_TRANSITION_FRAMES = 12;
+
+export const BeatSlotRenderer: React.FC<BeatSlotRendererProps> = ({
+  beat,
+  beats,
+  activeIndex,
+  jellyTheme,
+  brandName,
+  brandColor,
+  aspectRatio = '9:16',
+  logoPath,
+  tagline,
+  ctaText,
+  uiOverlays,
+}) => {
+  const layout = getRatioZoneLayout(aspectRatio);
+  const localFrame = useCurrentFrame();
+  const duration = Math.max(1, beat.durationFrames);
+  const beatProgress = clamp01(localFrame / duration);
+
+  // Normalized entrance progress for cards/badges (settles over first ~26 frames).
+  const uiEntranceProgress = clamp01(localFrame / 26);
+
+  // Repeating 90-frame tap ripple progress for footer CTA.
+  const ctaCycleProgress = (localFrame % 90) / 90;
+
+  const accentColor = brandColor || jellyTheme.primary;
+  const secondaryColor = jellyTheme.secondary;
+
+  const isShakeBeat =
+    beat.beatType === 'hook' || beat.beatType === 'opening';
+
+  const transitionFrames = Math.min(
+    Math.floor(duration / 2),
+    beat.transitionDurationFrames ?? DEFAULT_TRANSITION_FRAMES
+  );
+  const exitStartFrame = duration - transitionFrames;
+  const isExiting =
+    beat.transitionOut !== 'none' &&
+    transitionFrames > 0 &&
+    localFrame >= exitStartFrame;
+  const exitProgress = isExiting
+    ? clamp01((localFrame - exitStartFrame) / transitionFrames)
+    : 0;
+
+  const overrides = beat.beatOverrides;
+  const resolvedTagline = overrides?.tagline ?? tagline ?? beat.label;
+  const resolvedCta = overrides?.ctaText ?? ctaText ?? 'Get Started';
+  const cardTitle = overrides?.title ?? overrides?.headline ?? beat.label;
+  const cardBullets =
+    overrides?.bullets ?? (overrides?.subtext ? [overrides.subtext] : undefined);
+  const cardVariant = overrides?.metricValue
+    ? 'metric'
+    : cardBullets && cardBullets.length > 0
+      ? 'hero'
+      : 'compact';
+
+  const showProgressPill = uiOverlays?.showProgressPill !== false;
+  const showReadabilityScrim = uiOverlays?.showReadabilityScrim !== false;
+  const stageBgColor = uiOverlays?.stageBackgroundColor ?? '#070910';
+  const disableCardOverlays = uiOverlays?.disableBeatCardOverlays === true;
+  const resolvedMediaSrc =
+    beat.mediaSrcByRatio?.[aspectRatio] ?? beat.mediaSrc;
+
+  const mediaLayer = (
+    <MediaPlate
+      src={resolvedMediaSrc}
+      mediaType={beat.mediaType}
+      mediaDurationSec={beat.mediaDurationSec}
+      startFromFrame={beat.startFromFrame}
+      loop={beat.loop}
+      muted
+      beatProgress={beatProgress}
+      accentColor={accentColor}
+      secondaryColor={secondaryColor}
+    />
+  );
+
+  const stageContent = (
+    <div
+      style={{
+        position: 'relative',
+        width: '100%',
+        height: '100%',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Background Media Layer */}
+      {isShakeBeat ? (
+        <HandheldShake
+          progress={beatProgress}
+          intensity={10}
+          rotationIntensityDeg={0.65}
+          frequency={7}
+          seed={42 + activeIndex * 17}
+        >
+          {mediaLayer}
+        </HandheldShake>
+      ) : (
+        mediaLayer
+      )}
+
+      {/* Subtle readability scrim (optional — disable for bright pre-designed motion graphics) */}
+      {showReadabilityScrim && (
+        <div
+          aria-hidden="true"
+          data-qa-role="readability-scrim"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'linear-gradient(180deg, rgba(6,8,14,0.42) 0%, rgba(6,8,14,0.12) 32%, rgba(6,8,14,0.18) 68%, rgba(6,8,14,0.52) 100%)',
+            pointerEvents: 'none',
+          }}
+        />
+      )}
+
+      {/* Zone 1: Top HUD */}
+      {(showProgressPill || (!disableCardOverlays && beat.zoneConfig.showTagline)) && (
+        <div
+          data-qa-role="top-hud"
+          style={{
+            position: 'absolute',
+            left: layout.minX,
+            top: layout.zones.topHud.minY,
+            width: layout.maxWidth,
+            height: layout.zones.topHud.height,
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'flex-start',
+            gap: layout.topHudGap,
+            zIndex: 10,
+          }}
+        >
+          {showProgressPill && (
+            <TimelineProgressPill
+              beats={beats}
+              activeIndex={activeIndex}
+              beatProgress={beatProgress}
+              accentColor={accentColor}
+              style={{
+                maxWidth: layout.maxWidth,
+                transform: layout.hudScale < 1 ? `scale(${layout.hudScale})` : undefined,
+                transformOrigin: 'top center',
+              }}
+            />
+          )}
+
+          {!disableCardOverlays && beat.zoneConfig.showTagline && (
+            <JellyPillBadge
+              label={resolvedTagline}
+              subLabel={resolvedTagline !== beat.label ? beat.label : undefined}
+              accentColor={accentColor}
+              progress={uiEntranceProgress}
+              maxWidth={layout.maxWidth}
+              style={
+                layout.hudScale < 1
+                  ? {
+                      zoom: layout.hudScale,
+                    }
+                  : undefined
+              }
+            />
+          )}
+        </div>
+      )}
+
+      {/* Zone 2: Center Stage */}
+      {!disableCardOverlays && beat.zoneConfig.showCenterCard && (
+        <div
+          data-qa-role="center-card"
+          style={{
+            position: 'absolute',
+            left: layout.minX,
+            top: layout.zones.centerStage.minY,
+            width: layout.maxWidth,
+            height: layout.zones.centerStage.height,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 8,
+          }}
+        >
+          <div
+            style={{
+              width: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              transform: layout.cardScale < 1 ? `scale(${layout.cardScale})` : undefined,
+              transformOrigin: 'center center',
+            }}
+          >
+            <JellyGlassCard
+              title={cardTitle}
+              metricValue={overrides?.metricValue}
+              bullets={cardBullets}
+              accentColor={accentColor}
+              progress={uiEntranceProgress}
+              variant={cardVariant}
+              style={{ maxWidth: layout.maxWidth }}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Zone 4: Footer CTA */}
+      {!disableCardOverlays && beat.zoneConfig.showCta && (
+        <div
+          data-qa-role="footer-cta"
+          style={{
+            position: 'absolute',
+            left: layout.minX,
+            top: layout.zones.footer.minY,
+            width: layout.maxWidth,
+            height: layout.zones.footer.height,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 12,
+          }}
+        >
+          <JellyCtaSlot
+            ctaText={resolvedCta}
+            logoPath={logoPath}
+            brandName={brandName}
+            accentColor={accentColor}
+            progress={ctaCycleProgress}
+            maxWidth={layout.maxWidth}
+            scale={layout.ctaScale}
+          />
+        </div>
+      )}
+    </div>
+  );
+
+  // Exit transition wrapping
+  if (beat.transitionOut === 'blur_zoom' && isExiting) {
+    return (
+      <BlurZoomTransition progress={exitProgress * 0.5} backgroundColor={stageBgColor}>
+        {stageContent}
+      </BlurZoomTransition>
+    );
+  }
+
+  if (beat.transitionOut === 'luma_burn' && isExiting) {
+    return (
+      <LumaBurnTransition progress={exitProgress} burnColor={accentColor}>
+        {stageContent}
+      </LumaBurnTransition>
+    );
+  }
+
+  if (beat.transitionOut === 'crossfade' && isExiting) {
+    return (
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          height: '100%',
+          opacity: 1 - exitProgress,
+        }}
+      >
+        {stageContent}
+      </div>
+    );
+  }
+
+  if (beat.transitionOut === 'shutter_flash' && isExiting) {
+    return (
+      <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+        {stageContent}
+        <ShutterFlash
+          progress={exitProgress}
+          flashAt={0}
+          flashWidth={0.95}
+          peakOpacity={0.72}
+          flashColor="#FFF8EE"
+        />
+      </div>
+    );
+  }
+
+  return stageContent;
+};
+
+export default BeatSlotRenderer;
+
+========================================
+FILE: ./src/engine/JellyCtaSlot.tsx
+========================================
+
+import React from 'react';
+import { Img } from 'remotion';
+import {
+  JELLY_BACKDROP_FILTER,
+  JELLY_BORDER,
+  JELLY_RADII,
+  JELLY_SAFE_ZONE,
+  JELLY_SHADOWS,
+  JELLY_SURFACE_GRADIENT,
+  clamp01,
+  evaluateJellySpring,
+} from '../components/props-3d/jellyTokens';
+import { TouchRippleButton } from '../lego/motion/TouchRippleButton';
+import { resolveMediaSrc } from './MediaPlate';
+
+export interface JellyCtaSlotProps {
+  ctaText: string;
+  logoPath?: string;
+  brandName?: string;
+  accentColor?: string;
+  progress: number;
+  maxWidth?: number;
+  scale?: number;
+  className?: string;
+  style?: React.CSSProperties;
+}
+
+/**
+ * Footer CTA slot combining TouchRippleButton with 3D Jelly glass tokens.
+ */
+export const JellyCtaSlot: React.FC<JellyCtaSlotProps> = ({
+  ctaText,
+  logoPath,
+  brandName,
+  accentColor = '#00E5FF',
+  progress,
+  maxWidth = JELLY_SAFE_ZONE.maxWidth,
+  scale = 1,
+  className,
+  style,
+}) => {
+  const p = clamp01(progress);
+  const entrance = evaluateJellySpring(Math.min(1, p * 2.2));
+  const translateY = (1 - entrance) * 28;
+  const opacity = clamp01(p * 4.5);
+
+  const logoIcon = logoPath ? (
+    <Img
+      src={resolveMediaSrc(logoPath)}
+      alt={brandName ?? 'Brand logo'}
+      style={{
+        width: 38,
+        height: 38,
+        borderRadius: 999,
+        objectFit: 'cover',
+        border: '1.5px solid rgba(255,255,255,0.65)',
+        boxShadow: '0 2px 10px rgba(0,0,0,0.35)',
+        flexShrink: 0,
+      }}
+    />
+  ) : undefined;
+
+  return (
+    <div
+      className={className}
+      style={{
+        width: '100%',
+        maxWidth,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        opacity,
+        transform: `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale})`,
+        transformOrigin: 'center center',
+        ...style,
+      }}
+    >
+      <div
+        style={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: 10,
+          borderRadius: JELLY_RADII.pill,
+          background: `${JELLY_SURFACE_GRADIENT}, rgba(14, 18, 30, 0.42)`,
+          backdropFilter: JELLY_BACKDROP_FILTER,
+          WebkitBackdropFilter: JELLY_BACKDROP_FILTER,
+          border: JELLY_BORDER,
+          boxShadow: `${JELLY_SHADOWS.combined}, 0 0 28px color-mix(in srgb, ${accentColor} 36%, transparent)`,
+        }}
+      >
+        <TouchRippleButton
+          progress={p}
+          label={ctaText}
+          icon={logoIcon}
+          variant="glass"
+          accentColor={accentColor}
+          surfaceColor="rgba(16, 20, 34, 0.65)"
+          textColor="#FFFFFF"
+          borderRadius={JELLY_RADII.button}
+          style={{
+            fontSize: 28,
+          }}
+        />
+      </div>
+    </div>
+  );
+};
+
+export default JellyCtaSlot;
+
+========================================
+FILE: ./src/engine/MediaPlate.tsx
+========================================
+
+import React from 'react';
+import { Img, Loop, OffthreadVideo, staticFile, useVideoConfig } from 'remotion';
+import { clamp01 } from '../components/props-3d/jellyTokens';
+
+export interface MediaPlateProps {
+  src?: string;
+  mediaType?: 'video' | 'image';
+  mediaDurationSec?: number;
+  startFromFrame?: number;
+  loop?: boolean;
+  muted?: boolean;
+  beatProgress: number;
+  accentColor?: string;
+  secondaryColor?: string;
+}
+
+/**
+ * Resolves a media path for Remotion:
+ * - External URLs, data/blob URIs, and root-absolute paths pass through directly.
+ * - Relative paths inside public/ are wrapped with staticFile().
+ */
+export function resolveMediaSrc(src: string): string {
+  if (
+    src.startsWith('http://') ||
+    src.startsWith('https://') ||
+    src.startsWith('data:') ||
+    src.startsWith('blob:') ||
+    src.startsWith('/')
+  ) {
+    return src;
+  }
+  return staticFile(src);
+}
+
+export const MediaPlate: React.FC<MediaPlateProps> = ({
+  src,
+  mediaType = 'video',
+  mediaDurationSec,
+  startFromFrame = 0,
+  loop = true,
+  muted = true,
+  beatProgress,
+  accentColor = '#00E5FF',
+  secondaryColor = '#7C3AED',
+}) => {
+  const { fps } = useVideoConfig();
+  const p = clamp01(beatProgress);
+
+  if (!src) {
+    // Graceful dark jelly gradient fallback when previewing presets without ingested media.
+    const driftX = 30 + p * 40;
+    const driftY = 25 + Math.sin(p * Math.PI) * 30;
+    return (
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          overflow: 'hidden',
+          background: `radial-gradient(circle at ${driftX.toFixed(1)}% ${driftY.toFixed(1)}%, color-mix(in srgb, ${accentColor} 38%, #0B1020) 0%, #0A0D18 52%, color-mix(in srgb, ${secondaryColor} 28%, #070910) 100%)`,
+        }}
+      >
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background:
+              'linear-gradient(180deg, rgba(5,7,14,0.35) 0%, rgba(5,7,14,0.08) 45%, rgba(5,7,14,0.55) 100%)',
+          }}
+        />
+      </div>
+    );
+  }
+
+  const resolvedSrc = resolveMediaSrc(src);
+
+  if (mediaType === 'image') {
+    // Deterministic Ken Burns pan & zoom driven strictly by beatProgress.
+    const scale = 1.0 + p * 0.12;
+    const panX = (p - 0.5) * -28;
+    const panY = (p - 0.5) * -18;
+
+    return (
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          overflow: 'hidden',
+          backgroundColor: '#070910',
+        }}
+      >
+        <Img
+          src={resolvedSrc}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            transform: `translate3d(${panX.toFixed(2)}px, ${panY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`,
+            transformOrigin: 'center center',
+          }}
+        />
+      </div>
+    );
+  }
+
+  const videoElement = (
+    <OffthreadVideo
+      src={resolvedSrc}
+      startFrom={startFromFrame}
+      muted={muted}
+      style={{
+        width: '100%',
+        height: '100%',
+        objectFit: 'cover',
+      }}
+    />
+  );
+
+  const loopDurationInFrames =
+    loop && mediaDurationSec
+      ? Math.floor(mediaDurationSec * fps) - startFromFrame
+      : 0;
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        overflow: 'hidden',
+        backgroundColor: '#070910',
+      }}
+    >
+      {loopDurationInFrames > 0 ? (
+        <Loop durationInFrames={loopDurationInFrames}>{videoElement}</Loop>
+      ) : (
+        videoElement
+      )}
+    </div>
+  );
+};
+
+export default MediaPlate;
+
+========================================
+FILE: ./src/engine/TikTokBeatEngine.tsx
+========================================
+
+import React, { useMemo } from 'react';
+import { Audio, Series, useCurrentFrame } from 'remotion';
+import type { ResolvedTimeline } from '../../configs/schemas/ResolvedTimeline.schema';
+import { JellySubtitleBar } from '../components/motion/JellySubtitleBar';
+import { clamp01 } from '../components/props-3d/jellyTokens';
+import { BeatSlotRenderer } from './BeatSlotRenderer';
+import { resolveMediaSrc } from './MediaPlate';
+import { getRatioZoneLayout, resolveSupportedRatio } from './ratioLayout';
+
+export const TikTokBeatEngine: React.FC<ResolvedTimeline> = ({
+  aspectRatio,
+  width,
+  height,
+  beats,
+  jellyTheme,
+  voPath,
+  bgmPath,
+  logoPath,
+  brandName,
+  brandColor,
+  tagline,
+  ctaText,
+  subtitles,
+  uiOverlays,
+}) => {
+  const frame = useCurrentFrame();
+  const resolvedRatio = resolveSupportedRatio(aspectRatio, width, height);
+  const layout = useMemo(
+    () => getRatioZoneLayout(resolvedRatio),
+    [resolvedRatio]
+  );
+
+  const timelineMeta = useMemo(
+    () => beats.map((b) => ({ id: b.id, label: b.label })),
+    [beats]
+  );
+
+  // Locate active beat for the global frame so Subtitle Zone respects per-beat toggles.
+  const activeBeat = useMemo(() => {
+    let cursor = 0;
+    for (const beat of beats) {
+      if (frame >= cursor && frame < cursor + beat.durationFrames) {
+        return beat;
+      }
+      cursor += beat.durationFrames;
+    }
+    return beats[beats.length - 1];
+  }, [beats, frame]);
+
+  const activeSubtitle = useMemo(() => {
+    if (!subtitles || subtitles.length === 0) return null;
+    return (
+      subtitles.find(
+        (cue) => frame >= cue.startFrame && frame < cue.endFrame
+      ) ?? null
+    );
+  }, [subtitles, frame]);
+
+  const subtitleProgress = activeSubtitle
+    ? clamp01(
+        (frame - activeSubtitle.startFrame) /
+          Math.max(1, activeSubtitle.endFrame - activeSubtitle.startFrame)
+      )
+    : 0;
+
+  const accentColor = brandColor || jellyTheme.primary;
+  const hasVo = Boolean(voPath);
+  const stageBgColor = uiOverlays?.stageBackgroundColor ?? '#070910';
+  const subtitlesDisabled =
+    uiOverlays?.disableSubtitles === true ||
+    (activeBeat &&
+      Array.isArray(uiOverlays?.disableSubtitlesOnTypes) &&
+      uiOverlays.disableSubtitlesOnTypes.includes(activeBeat.beatType));
+
+  return (
+    <div
+      data-qa-role="timeline-stage"
+      style={{
+        position: 'relative',
+        width: '100%',
+        height: '100%',
+        overflow: 'hidden',
+        backgroundColor: stageBgColor,
+      }}
+    >
+      {/* Sequential Beat Timeline */}
+      <Series>
+        {beats.map((beat, index) => (
+          <Series.Sequence
+            key={beat.id}
+            durationInFrames={beat.durationFrames}
+            name={`${index + 1}. ${beat.label}`}
+          >
+            <BeatSlotRenderer
+              beat={beat}
+              beats={timelineMeta}
+              activeIndex={index}
+              jellyTheme={jellyTheme}
+              brandName={brandName}
+              brandColor={brandColor}
+              aspectRatio={resolvedRatio}
+              logoPath={logoPath}
+              tagline={tagline}
+              ctaText={ctaText}
+              uiOverlays={uiOverlays}
+            />
+          </Series.Sequence>
+        ))}
+      </Series>
+
+      {/* Zone 3: Subtitle Zone */}
+      {!subtitlesDisabled && activeBeat?.zoneConfig.showSubtitle && activeSubtitle && (
+        <div
+          style={{
+            position: 'absolute',
+            left: layout.minX,
+            top: layout.zones.subtitle.minY,
+            width: layout.maxWidth,
+            height: layout.zones.subtitle.height,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 15,
+            pointerEvents: 'none',
+          }}
+        >
+          <JellySubtitleBar
+            text={activeSubtitle.text}
+            progress={subtitleProgress}
+            accentColor={accentColor}
+            fontSize={layout.subtitleFontSize}
+            style={{ maxWidth: layout.maxWidth }}
+          />
+        </div>
+      )}
+
+      {/* Audio Layer */}
+      {voPath && <Audio src={resolveMediaSrc(voPath)} volume={1} />}
+      {bgmPath && (
+        <Audio
+          src={resolveMediaSrc(bgmPath)}
+          loop
+          volume={() => (hasVo ? 0.14 : 0.32)}
+        />
+      )}
+    </div>
+  );
+};
+
+export default TikTokBeatEngine;
+
+========================================
+FILE: ./src/engine/ratioLayout.ts
+========================================
+
+import {
+  RATIO_CANVAS_DIMENSIONS,
+  computeSafeZoneRect,
+  type AspectRatioId,
+} from '../lego/motion/safeZones';
+
+export type SupportedRatio = Extract<AspectRatioId, '9:16' | '4:5' | '1:1'>;
+
+export interface RatioZoneBand {
+  minY: number;
+  maxY: number;
+  height: number;
+}
+
+export interface RatioZoneLayout {
+  aspectRatio: SupportedRatio;
+  canvasWidth: number;
+  canvasHeight: number;
+  minX: number;
+  maxX: number;
+  maxWidth: number;
+  minY: number;
+  maxY: number;
+  subtitleFontSize: number;
+  cardScale: number;
+  hudScale: number;
+  ctaScale: number;
+  topHudGap: number;
+  zones: {
+    topHud: RatioZoneBand;
+    centerStage: RatioZoneBand;
+    subtitle: RatioZoneBand;
+    footer: RatioZoneBand;
+  };
+}
+
+function makeBand(minY: number, maxY: number): RatioZoneBand {
+  return { minY, maxY, height: Math.max(0, maxY - minY) };
+}
+
+export function resolveSupportedRatio(
+  aspectRatio?: string,
+  width?: number,
+  height?: number
+): SupportedRatio {
+  if (aspectRatio === '9:16' || aspectRatio === '4:5' || aspectRatio === '1:1') {
+    return aspectRatio;
+  }
+  if (width && height) {
+    const r = width / height;
+    if (Math.abs(r - 1) < 0.08) return '1:1';
+    if (Math.abs(r - 0.8) < 0.08) return '4:5';
+  }
+  return '9:16';
+}
+
+export function getRatioSlug(ratio: SupportedRatio): '9x16' | '4x5' | '1x1' {
+  if (ratio === '4:5') return '4x5';
+  if (ratio === '1:1') return '1x1';
+  return '9x16';
+}
+
+/**
+ * Computes responsive 4-band Safe Zone coordinates for 9:16, 4:5, and 1:1
+ * using the canonical RATIO_CANVAS_DIMENSIONS and computeSafeZoneRect() helpers.
+ */
+export function getRatioZoneLayout(
+  aspectRatio: SupportedRatio = '9:16'
+): RatioZoneLayout {
+  const dims = RATIO_CANVAS_DIMENSIONS[aspectRatio];
+  const safe = computeSafeZoneRect(aspectRatio);
+
+  if (aspectRatio === '4:5') {
+    // Canvas 1080x1350, safeRect: x=70..1010 (width=940), y=70..1230
+    return {
+      aspectRatio,
+      canvasWidth: dims.width,
+      canvasHeight: dims.height,
+      minX: safe.x,
+      maxX: safe.x + safe.width,
+      maxWidth: safe.width,
+      minY: safe.y,
+      maxY: safe.y + safe.height,
+      subtitleFontSize: 38,
+      cardScale: 0.9,
+      hudScale: 0.94,
+      ctaScale: 0.92,
+      topHudGap: 14,
+      zones: {
+        topHud: makeBand(70, 220),
+        centerStage: makeBand(220, 920),
+        subtitle: makeBand(920, 1070),
+        footer: makeBand(1070, 1230),
+      },
+    };
+  }
+
+  if (aspectRatio === '1:1') {
+    // Canvas 1080x1080, safeRect: x=60..1020 (width=960), y=60..1020
+    return {
+      aspectRatio,
+      canvasWidth: dims.width,
+      canvasHeight: dims.height,
+      minX: safe.x,
+      maxX: safe.x + safe.width,
+      maxWidth: safe.width,
+      minY: safe.y,
+      maxY: safe.y + safe.height,
+      subtitleFontSize: 34,
+      cardScale: 0.82,
+      hudScale: 0.88,
+      ctaScale: 0.86,
+      topHudGap: 10,
+      zones: {
+        topHud: makeBand(60, 190),
+        centerStage: makeBand(190, 730),
+        subtitle: makeBand(730, 870),
+        footer: makeBand(870, 1020),
+      },
+    };
+  }
+
+  // Default: 9:16 (Canvas 1080x1920, safeRect: x=80..960 (width=880), y=140..1580)
+  return {
+    aspectRatio: '9:16',
+    canvasWidth: dims.width,
+    canvasHeight: dims.height,
+    minX: safe.x,
+    maxX: safe.x + safe.width,
+    maxWidth: safe.width,
+    minY: safe.y,
+    maxY: safe.y + safe.height,
+    subtitleFontSize: 44,
+    cardScale: 1,
+    hudScale: 1,
+    ctaScale: 1,
+    topHudGap: 18,
+    zones: {
+      topHud: makeBand(140, 320),
+      centerStage: makeBand(320, 1300),
+      subtitle: makeBand(1300, 1450),
+      footer: makeBand(1450, 1580),
+    },
+  };
+}

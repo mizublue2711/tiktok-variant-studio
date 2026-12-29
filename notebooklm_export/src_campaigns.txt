@@ -1,0 +1,4892 @@
+
+========================================
+FILE: ./src/campaigns/kingfoodmart_dai_tiec/BodyClips.tsx
+========================================
+
+import React from 'react';
+import { Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { KFM_ASSETS, KFM_BRAND, KFM_PRODUCTS_PNG } from './brand';
+import { KFM_SPRING_SNAPPY, KfmShell, ProductCard } from './CampaignPrimitives';
+import {
+  CartPeek3DStage,
+  type CartPeekProductSpec,
+} from './CartPeek3DStage';
+
+const BODY_01_CART_PRODUCTS: CartPeekProductSpec[] = [
+  { assetPath: KFM_PRODUCTS_PNG.caSaba, x: -0.1, z: -0.15, height: 0.42, maxWidth: 0.22, baseY: 0.18, tiltZ: 0.08, rotationY: 0.06 },
+  { assetPath: KFM_PRODUCTS_PNG.tomTheNon, x: 0.09, z: -0.14, height: 0.42, maxWidth: 0.22, baseY: 0.19, tiltZ: -0.07, rotationY: -0.05 },
+  { assetPath: KFM_PRODUCTS_PNG.gaMuoi, x: -0.02, z: 0.01, height: 0.42, maxWidth: 0.22, baseY: 0.21, tiltZ: 0.04 },
+  { assetPath: KFM_PRODUCTS_PNG.chanGioHeo, x: 0.08, z: 0.09, height: 0.38, maxWidth: 0.22, baseY: 0.16, tiltZ: -0.08 },
+];
+
+const BODY_02_CART_PRODUCTS: CartPeekProductSpec[] = [
+  { assetPath: KFM_PRODUCTS_PNG.chaGioHaiSan, x: -0.09, z: -0.14, height: 0.38, maxWidth: 0.22, baseY: 0.19, tiltZ: 0.06, rotationY: 0.05 },
+  { assetPath: KFM_PRODUCTS_PNG.haCaoMuc, x: 0.09, z: -0.13, height: 0.4, maxWidth: 0.22, baseY: 0.2, tiltZ: -0.08, rotationY: -0.05 },
+  { assetPath: KFM_PRODUCTS_PNG.xucXichUcGa, x: -0.02, z: 0.02, height: 0.38, maxWidth: 0.22, baseY: 0.21, tiltZ: 0.04 },
+  { assetPath: KFM_PRODUCTS_PNG.tomTheNon, x: 0.09, z: 0.09, height: 0.34, maxWidth: 0.22, baseY: 0.17, tiltZ: -0.08 },
+];
+
+const BODY_03_CART_PRODUCTS: CartPeekProductSpec[] = [
+  { assetPath: KFM_PRODUCTS_PNG.gaoSt25, x: -0.09, z: -0.15, height: 0.46, maxWidth: 0.22, baseY: 0.19, tiltZ: 0.06, rotationY: 0.05 },
+  { assetPath: KFM_PRODUCTS_PNG.nuocMam, x: 0.1, z: -0.14, height: 0.46, maxWidth: 0.22, baseY: 0.18, tiltZ: -0.07, rotationY: -0.04 },
+  { assetPath: KFM_PRODUCTS_PNG.mayonnaiseSimply, x: -0.01, z: 0.01, height: 0.38, maxWidth: 0.22, baseY: 0.21, tiltZ: 0.04 },
+  { assetPath: KFM_PRODUCTS_PNG.sotDauDam, x: 0.09, z: 0.09, height: 0.38, maxWidth: 0.22, baseY: 0.18, tiltZ: -0.08 },
+];
+
+const BODY_04_CART_PRODUCTS: CartPeekProductSpec[] = [
+  { assetPath: KFM_PRODUCTS_PNG.gaMuoi, x: -0.09, z: -0.15, height: 0.44, maxWidth: 0.22, baseY: 0.19, tiltZ: 0.08, rotationY: 0.06 },
+  { assetPath: KFM_PRODUCTS_PNG.gaoSt25, x: 0.09, z: -0.14, height: 0.46, maxWidth: 0.22, baseY: 0.2, tiltZ: -0.07, rotationY: -0.05 },
+  { assetPath: KFM_PRODUCTS_PNG.chaGioHaiSan, x: -0.02, z: 0.02, height: 0.36, maxWidth: 0.22, baseY: 0.21, tiltZ: 0.04 },
+  { assetPath: KFM_PRODUCTS_PNG.nuocMam, x: 0.1, z: 0.08, height: 0.43, maxWidth: 0.22, baseY: 0.17, tiltZ: -0.09 },
+];
+
+/**
+ * 1. body_01_tiec_ngon_du_mon.mp4 (5.5s = 165f)
+ */
+export const Body01TiecNgonDuMon: React.FC = () => {
+  const { width, height } = useVideoConfig();
+  const isSquare = width / Math.max(1, height) > 0.9;
+  return (
+    <KfmShell
+      eyebrow="Đại tiệc cuối năm"
+      title="Tiệc Ngon Đủ Món"
+      subtitle="Hải sản & món ngon tiệc tại gia"
+      subtitleHighlight="GIẢM ĐẾN 40%"
+      lanternLabel="TIỆC"
+      idPrefix="kfm-body-01"
+      impactFrame={10}
+      showFestiveBg
+      bottomSlot={<CartPeek3DStage products={BODY_01_CART_PRODUCTS} />}
+    >
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
+          gap: isSquare ? 12 : 18,
+        }}
+      >
+        <ProductCard
+          image={KFM_ASSETS.caSaba}
+          name="Cá saba Nauy hấp nướng 300g"
+          salePrice="69.000đ"
+          originalPrice="115.000đ"
+          discount="-40%"
+          savingsText="Tiết kiệm 46K"
+          delayFrames={12}
+          spotlightRange={[48, 74]}
+        />
+        <ProductCard
+          image={KFM_ASSETS.tomTheNon}
+          name="Tôm thẻ nõn hấp Cochi 200g"
+          salePrice="79.000đ"
+          originalPrice="109.000đ"
+          discount="-27%"
+          savingsText="Tiết kiệm 30K"
+          delayFrames={19}
+          spotlightRange={[74, 100]}
+        />
+        <ProductCard
+          image={KFM_ASSETS.gaMuoi}
+          name="Gà muối Ngọc Thơm 500g"
+          salePrice="119.000đ"
+          originalPrice="155.000đ"
+          discount="-23%"
+          savingsText="Tiết kiệm 36K"
+          delayFrames={26}
+          spotlightRange={[100, 126]}
+        />
+        <ProductCard
+          image={KFM_ASSETS.chanGioHeo}
+          name="Chân giò heo muối 300g"
+          salePrice="79.000đ"
+          originalPrice="106.000đ"
+          discount="-25%"
+          savingsText="Tiết kiệm 27K"
+          delayFrames={33}
+          spotlightRange={[126, 152]}
+        />
+      </div>
+    </KfmShell>
+  );
+};
+
+/**
+ * 2. body_02_do_nham_tiec.mp4 (4.5s = 135f)
+ */
+export const Body02DoNhamTiec: React.FC = () => {
+  const { width, height } = useVideoConfig();
+  const isSquare = width / Math.max(1, height) > 0.9;
+  return (
+    <KfmShell
+      eyebrow="Món nhắm sẵn sàng"
+      title="Đồ Nhắm Tiệc Hết Ý"
+      subtitle="Chiên nhanh giòn rụm"
+      subtitleHighlight="ƯU ĐÃI ĐẾN 40%"
+      lanternLabel="DEAL"
+      idPrefix="kfm-body-02"
+      impactFrame={10}
+      showFestiveBg
+      bottomSlot={<CartPeek3DStage products={BODY_02_CART_PRODUCTS} />}
+    >
+      <div style={{ display: 'flex', flexDirection: 'column', gap: isSquare ? 12 : 18 }}>
+        <ProductCard
+          size="wide"
+          image={KFM_ASSETS.chaGioHaiSan}
+          name="Chả giò da gạo hải sản Cầu Tre 400g"
+          salePrice="49.000đ"
+          originalPrice="82.000đ"
+          discount="-40%"
+          savingsText="Tiết kiệm 33K"
+          delayFrames={12}
+          spotlightRange={[40, 68]}
+        />
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 18 }}>
+          <ProductCard
+            image={KFM_ASSETS.haCaoMuc}
+            name="Há cảo mực Bamboo 275g"
+            salePrice="49.000đ"
+            originalPrice="79.900đ"
+            discount="-38%"
+            savingsText="Tiết kiệm 30.9K"
+            delayFrames={21}
+            spotlightRange={[68, 96]}
+          />
+          <ProductCard
+            image={KFM_ASSETS.xucXichUcGa}
+            name="Xúc xích ức gà Cầu Tre 200g"
+            salePrice="29.900đ"
+            originalPrice="49.900đ"
+            discount="-40%"
+            savingsText="Tiết kiệm 20K"
+            delayFrames={30}
+            spotlightRange={[96, 124]}
+          />
+        </div>
+      </div>
+    </KfmShell>
+  );
+};
+
+/**
+ * 3. body_03_du_day_don_le.mp4 (5.5s = 165f)
+ */
+export const Body03DuDayDonLe: React.FC = () => {
+  const { width, height } = useVideoConfig();
+  const isSquare = width / Math.max(1, height) > 0.9;
+  return (
+    <KfmShell
+      eyebrow="Sắm đầy gian bếp"
+      title="Đủ Đầy Đón Lễ"
+      subtitle="GIA VỊ & GẠO NGON GIÁ HỜI ĐẾN -50% · SẮM NHANH ĐÓN TẾT"
+      subtitleMode="ticker"
+      lanternLabel="TẾT"
+      idPrefix="kfm-body-03"
+      impactFrame={10}
+      showFestiveBg
+      bottomSlot={<CartPeek3DStage products={BODY_03_CART_PRODUCTS} />}
+    >
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr 1fr',
+          gap: isSquare ? 12 : 18,
+        }}
+      >
+        <ProductCard
+          image={KFM_ASSETS.sotDauDam}
+          name="Sốt dầu dấm Nam Dương 250g"
+          salePrice="9.750đ"
+          originalPrice="19.500đ"
+          discount="-50%"
+          savingsText="Tiết kiệm 9.7K"
+          delayFrames={12}
+          spotlightRange={[48, 74]}
+        />
+        <ProductCard
+          image={KFM_ASSETS.nuocMam}
+          name="Nước mắm Hồng Hạnh 900ml"
+          salePrice="33.000đ"
+          originalPrice="59.000đ"
+          discount="-44%"
+          savingsText="Tiết kiệm 26K"
+          delayFrames={19}
+          spotlightRange={[74, 100]}
+        />
+        <ProductCard
+          image={KFM_ASSETS.mayonnaiseSimply}
+          name="Sốt mayonnaise Simply 230g"
+          salePrice="22.000đ"
+          originalPrice="39.000đ"
+          discount="-43%"
+          savingsText="Tiết kiệm 17K"
+          delayFrames={26}
+          spotlightRange={[100, 126]}
+        />
+        <ProductCard
+          image={KFM_ASSETS.gaoSt25}
+          name="Gạo ST25 Hương Nội túi 3kg"
+          salePrice="89.000đ"
+          originalPrice="110.000đ"
+          discount="-19%"
+          savingsText="Tiết kiệm 21K"
+          delayFrames={33}
+          spotlightRange={[126, 152]}
+        />
+      </div>
+    </KfmShell>
+  );
+};
+
+interface BannerShowcaseProps {
+  image: string;
+  tag: string;
+  title: string;
+  detail: string;
+  highlight: string;
+  delayFrames: number;
+  spotlightRange: [number, number];
+}
+
+const BannerShowcase: React.FC<BannerShowcaseProps> = ({
+  image,
+  tag,
+  title,
+  detail,
+  highlight,
+  delayFrames,
+  spotlightRange,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const isSquare = width / Math.max(1, height) > 0.9;
+
+  const enter = spring({
+    frame: Math.max(0, frame - delayFrames),
+    fps,
+    config: KFM_SPRING_SNAPPY,
+  });
+
+  const y = interpolate(enter, [0, 1], [44, 0]);
+  const opacity = interpolate(frame, [delayFrames, delayFrames + 8], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  const [sStart, sEnd] = spotlightRange;
+  const sMid = (sStart + sEnd) / 2;
+  const isSpotlit = frame >= sStart && frame <= sEnd;
+  const scale = isSpotlit
+    ? interpolate(frame, [sStart, sMid, sEnd], [1, 1.03, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      })
+    : 1;
+
+  return (
+    <div
+      data-qa-role="content-card"
+      style={{
+        backgroundColor: KFM_BRAND.white,
+        borderRadius: isSquare ? 20 : 28,
+        padding: isSquare ? 14 : 22,
+        border: isSpotlit
+          ? `3px solid ${KFM_BRAND.orangePrimary}`
+          : '2px solid rgba(221, 107, 32, 0.2)',
+        boxShadow: isSpotlit
+          ? '0 9px 0 #DD6B20, 0 20px 36px rgba(255, 118, 0, 0.24)'
+          : '0 7px 0 rgba(221, 107, 32, 0.22), 0 14px 28px rgba(45, 55, 72, 0.14)',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: isSquare ? 8 : 14,
+        opacity,
+        transform: `translateY(${y.toFixed(1)}px) scale(${scale.toFixed(3)})`,
+      }}
+    >
+      {/* Keep full 4:1 banner uncropped */}
+      <div
+        style={{
+          width: '100%',
+          aspectRatio: '4 / 1',
+          maxHeight: isSquare ? 160 : undefined,
+          borderRadius: isSquare ? 12 : 16,
+          overflow: 'hidden',
+          backgroundColor: '#FFF5EE',
+          border: '1px solid rgba(45,55,72,0.08)',
+        }}
+      >
+        <Img
+          src={staticFile(image)}
+          style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+        />
+      </div>
+
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        <span
+          style={{
+            backgroundColor: KFM_BRAND.discountBg,
+            color: KFM_BRAND.discountText,
+            fontSize: isSquare ? 17 : 21,
+            fontWeight: 900,
+            padding: isSquare ? '4px 13px' : '7px 18px',
+            borderRadius: 9999,
+          }}
+        >
+          {tag}
+        </span>
+        <span
+          style={{
+            color: KFM_BRAND.orangePrimary,
+            fontSize: isSquare ? 20 : 25,
+            fontWeight: 900,
+          }}
+        >
+          {highlight}
+        </span>
+      </div>
+
+      <div
+        style={{
+          fontSize: isSquare ? 25 : 32,
+          fontWeight: 900,
+          color: KFM_BRAND.textDark,
+          lineHeight: 1.15,
+        }}
+      >
+        {title}
+      </div>
+
+      <div
+        style={{
+          fontSize: isSquare ? 19 : 23,
+          fontWeight: 600,
+          color: KFM_BRAND.textMuted,
+          lineHeight: 1.25,
+        }}
+      >
+        {detail}
+      </div>
+    </div>
+  );
+};
+
+/**
+ * 4. body_04_brand_combo.mp4 (5.0s = 150f)
+ */
+export const Body04BrandCombo: React.FC = () => {
+  const { width, height } = useVideoConfig();
+  const isSquare = width / Math.max(1, height) > 0.9;
+  return (
+    <KfmShell
+      eyebrow="Ưu đãi thương hiệu"
+      title="Tuần Lễ Brand & Combo"
+      subtitle="Săn quà tặng & combo tiết kiệm"
+      subtitleHighlight="ĐỘC QUYỀN"
+      lanternLabel="HOT"
+      idPrefix="kfm-body-04"
+      impactFrame={10}
+      showFestiveBg
+      bottomSlot={<CartPeek3DStage products={BODY_04_CART_PRODUCTS} />}
+    >
+      <div style={{ display: 'flex', flexDirection: 'column', gap: isSquare ? 12 : 22 }}>
+        <BannerShowcase
+          image={KFM_ASSETS.bannerJapfa}
+          tag="Tuần lễ thương hiệu"
+          highlight="Quà tặng hấp dẫn"
+          title="Japfa Best · Mua thịt ngon nhận quà"
+          detail="Ưu đãi độc quyền các dòng thịt tươi sạch cho bữa tiệc sum vầy"
+          delayFrames={12}
+          spotlightRange={[42, 86]}
+        />
+
+        <BannerShowcase
+          image={KFM_ASSETS.bannerVinamilk}
+          tag="Combo tiết kiệm"
+          highlight="Giá hời hơn hẳn"
+          title="Vinamilk · Sữa ngon đón năm mới"
+          detail="Mua lốc & thùng giá tốt hơn, sẵn sàng tiếp khách dịp lễ Tết"
+          delayFrames={24}
+          spotlightRange={[86, 134]}
+        />
+      </div>
+    </KfmShell>
+  );
+};
+
+========================================
+FILE: ./src/campaigns/kingfoodmart_dai_tiec/CampaignPrimitives.tsx
+========================================
+
+import React from 'react';
+import {
+  AbsoluteFill,
+  Easing,
+  Img,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import {
+  ConfettiRibbon2D,
+  FestiveNewYearBgLayer,
+  FireworkBurst2D,
+  NewYearBadge2D,
+  SparkleStar2D,
+} from '../../lego/motion/festive2d';
+import {
+  PromoKineticBanner,
+  type BannerMotionPreset,
+  type BannerThemeTokens,
+} from '../../lego/banner';
+import { DEFAULT_SAFE_ZONE_INSETS } from '../../lego/motion/safeZones';
+import {
+  KFM_ASSETS,
+  KFM_BANNER_THEME,
+  KFM_BRAND,
+  KFM_FLASH_BANNER_THEME,
+} from './brand';
+
+export const KFM_SAFE_9X16 = DEFAULT_SAFE_ZONE_INSETS['9:16'];
+export const KFM_SPRING_SNAPPY = { damping: 14, stiffness: 180, mass: 0.9 } as const;
+export const KFM_SPRING_STAMP = { damping: 11, stiffness: 220, mass: 0.8 } as const;
+
+export interface KfmMotionBackgroundProps {
+  baseColor?: string;
+  sunburstOpacity?: number;
+  dotOpacity?: number;
+  showConfetti?: boolean;
+  showFestiveBg?: boolean;
+  festiveBgOpacity?: number;
+}
+
+/**
+ * Multi-layer kinetic background on #FFD2BB:
+ * - Layer 0: Seamless looping warm radial mesh drift (sin/cos phase)
+ * - Layer 1: Slow-rotating 16-ray vector sunburst (10-14% opacity)
+ * - Layer 2: Subtle halftone dot grid for crisp product/banner separation
+ * - Layer 3: Optional subtle FestiveNewYearBgLayer (apricot branches, blossoms, envelopes, coins)
+ */
+export const KfmMotionBackground: React.FC<KfmMotionBackgroundProps> = ({
+  baseColor = KFM_BRAND.bgCampaign,
+  sunburstOpacity = 0.13,
+  dotOpacity = 0.08,
+  showConfetti = true,
+  showFestiveBg = true,
+  festiveBgOpacity = 0.56,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  // Seamless 8s loop phase for radial gradient drift
+  const periodFrames = fps * 8;
+  const phase = ((frame % periodFrames) / periodFrames) * Math.PI * 2;
+  const blob1X = 24 + Math.sin(phase) * 14;
+  const blob1Y = 20 + Math.cos(phase) * 9;
+  const blob2X = 78 + Math.cos(phase) * 12;
+  const blob2Y = 74 + Math.sin(phase) * 10;
+
+  // Slow continuous sunburst rotation (~7.5 deg/sec)
+  const sunburstDeg = (frame / fps) * 7.5;
+  const rays = Array.from({ length: 16 }, (_, i) => i);
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: baseColor, overflow: 'hidden' }}>
+      {/* Layer 0: Living radial mesh */}
+      <AbsoluteFill
+        style={{
+          background: `
+            radial-gradient(56% 42% at ${blob1X.toFixed(1)}% ${blob1Y.toFixed(1)}%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 210, 187, 0) 68%),
+            radial-gradient(52% 40% at ${blob2X.toFixed(1)}% ${blob2Y.toFixed(1)}%, rgba(255, 118, 0, 0.19) 0%, rgba(255, 210, 187, 0) 65%),
+            radial-gradient(70% 50% at 50% 45%, rgba(255, 245, 238, 0.42) 0%, rgba(255, 210, 187, 0) 75%)
+          `,
+        }}
+      />
+
+      {/* Layer 1: Slow-rotating vector sunburst */}
+      <AbsoluteFill
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          opacity: sunburstOpacity,
+          pointerEvents: 'none',
+        }}
+      >
+        <svg
+          width="2200"
+          height="2200"
+          viewBox="-1100 -1100 2200 2200"
+          style={{
+            transform: `rotate(${sunburstDeg.toFixed(2)}deg)`,
+            transformOrigin: 'center center',
+            flexShrink: 0,
+          }}
+        >
+          {rays.map((i) => {
+            const a1 = ((i * 22.5) * Math.PI) / 180;
+            const a2 = (((i * 22.5) + 10.5) * Math.PI) / 180;
+            const r = 1100;
+            const x1 = (Math.cos(a1) * r).toFixed(1);
+            const y1 = (Math.sin(a1) * r).toFixed(1);
+            const x2 = (Math.cos(a2) * r).toFixed(1);
+            const y2 = (Math.sin(a2) * r).toFixed(1);
+            return (
+              <polygon
+                key={i}
+                points={`0,0 ${x1},${y1} ${x2},${y2}`}
+                fill={i % 2 === 0 ? '#FFFFFF' : KFM_BRAND.orangePrimary}
+              />
+            );
+          })}
+        </svg>
+      </AbsoluteFill>
+
+      {/* Layer 2: Subtle halftone dot pattern */}
+      <AbsoluteFill
+        style={{
+          opacity: dotOpacity,
+          backgroundImage: `radial-gradient(${KFM_BRAND.orangeAccent} 2.2px, transparent 2.2px)`,
+          backgroundSize: '28px 28px',
+          pointerEvents: 'none',
+        }}
+      />
+
+      {showConfetti ? (
+        <ConfettiRibbon2D
+          count={18}
+          colors={[
+            KFM_BRAND.orangePrimary,
+            KFM_BRAND.discountBg,
+            KFM_BRAND.orangeAccent,
+            '#FFFFFF',
+            KFM_BRAND.flashRed,
+          ]}
+          opacity={0.42}
+        />
+      ) : null}
+
+      {showFestiveBg ? (
+        <FestiveNewYearBgLayer
+          opacity={festiveBgOpacity}
+          accentColors={{
+            orangePrimary: KFM_BRAND.orangePrimary,
+            gold: KFM_BRAND.discountBg,
+            red: KFM_BRAND.flashRed,
+            orangeDeep: KFM_BRAND.orangeAccent,
+            leafGreen: KFM_BRAND.savingsGreen,
+          }}
+        />
+      ) : null}
+    </AbsoluteFill>
+  );
+};
+
+export interface KfmTopBrandHeaderProps {
+  lanternLabel?: string;
+  lanternBgColor?: string;
+  delayFrames?: number;
+  animateWipe?: boolean;
+  compact?: boolean;
+}
+
+/**
+ * Top Brand Header Floating Pill Bar (Safe Zone 9:16 width = 880px):
+ * - Uses cropped horizontal KINGFOODmart PNG (1873x299) on matching #F46E25 bar (zero seam)
+ * - Wordmark spans ~570px (~65% bar width), preserving >= 35px clearspace
+ * - Center-out clipPath wipe + subtle spring settle + hanging NewYearBadge2D on right edge
+ */
+export const KfmTopBrandHeader: React.FC<KfmTopBrandHeaderProps> = ({
+  lanternLabel = '2026',
+  lanternBgColor = KFM_BRAND.flashRed,
+  delayFrames = 0,
+  animateWipe = true,
+  compact = false,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const isSquare = width / Math.max(1, height) > 0.9;
+  const isCompact = compact || isSquare;
+  const localFrame = Math.max(0, frame - delayFrames);
+
+  const wipePct = animateWipe
+    ? interpolate(localFrame, [0, 12], [50, 0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+        easing: Easing.out(Easing.cubic),
+      })
+    : 0;
+
+  const logoPop = animateWipe
+    ? spring({
+        frame: Math.max(0, localFrame - 4),
+        fps,
+        config: KFM_SPRING_SNAPPY,
+      })
+    : 1;
+
+  const logoScale = interpolate(logoPop, [0, 1], [0.9, 1]);
+  const logoOpacity = animateWipe
+    ? interpolate(localFrame, [3, 10], [0, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      })
+    : 1;
+
+  const barH = compact ? 68 : 94;
+  const radius = compact ? 22 : 28;
+
+  return (
+    <div
+      style={{
+        position: 'relative',
+        width: '100%',
+        height: barH,
+        zIndex: 25,
+      }}
+    >
+      {/* Floating Pill Bar */}
+      <div
+        style={{
+          width: '100%',
+          height: barH,
+          backgroundColor: KFM_BRAND.logoBgOrange,
+          borderRadius: radius,
+          border: '3px solid #FFFFFF',
+          boxShadow: compact
+            ? '0 5px 0 #DD6B20, 0 10px 20px rgba(221, 107, 32, 0.24)'
+            : '0 7px 0 #DD6B20, 0 14px 28px rgba(221, 107, 32, 0.28)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          paddingLeft: compact ? 28 : 40,
+          paddingRight: compact ? 86 : 112, // Keep generous clearspace on right for hanging lantern
+          boxSizing: 'border-box',
+          clipPath: `inset(0 ${wipePct.toFixed(2)}% 0 ${wipePct.toFixed(2)}% round ${radius}px)`,
+          overflow: 'hidden',
+        }}
+      >
+        <Img
+          src={staticFile(KFM_ASSETS.logoWide)}
+          style={{
+            width: compact ? 420 : 560,
+            maxWidth: '100%',
+            height: 'auto',
+            objectFit: 'contain',
+            transform: `scale(${logoScale.toFixed(3)})`,
+            opacity: logoOpacity,
+          }}
+        />
+      </div>
+
+      {/* Hanging New Year Lantern on right edge (follow-through after bar wipe) */}
+      <div
+        style={{
+          position: 'absolute',
+          right: compact ? 10 : 14,
+          top: compact ? 6 : 12,
+          zIndex: 30,
+        }}
+      >
+        <NewYearBadge2D
+          label={lanternLabel}
+          width={compact ? 58 : 80}
+          bgColor={lanternBgColor}
+          textColor="#FFFFFF"
+          accentColor={KFM_BRAND.discountBg}
+          delayFrames={delayFrames + (animateWipe ? 10 : 0)}
+          variant="lantern"
+        />
+      </div>
+    </div>
+  );
+};
+
+export interface KineticBannerProps {
+  eyebrow: string;
+  title: string;
+  eyebrowBg?: string;
+  eyebrowColor?: string;
+  bannerBg?: string;
+  bannerTextColor?: string;
+  shadowColor?: string;
+  delayFrames?: number;
+  lightSweepAtFrame?: number;
+}
+
+/**
+ * 2-tier Kinetic Banner replacing flat presentation-slide headers:
+ * - Tier 1: Skewed (-6deg) Eyebrow Pill with Stamp Pop (1.42x -> 1.0x)
+ * - Tier 2: 2.5D hard-shadow Main Banner with Masked Slide-Up + diagonal Light Sweep
+ */
+export const KineticBanner: React.FC<KineticBannerProps> = ({
+  eyebrow,
+  title,
+  eyebrowBg = KFM_BRAND.discountBg,
+  eyebrowColor = KFM_BRAND.discountText,
+  bannerBg = KFM_BRAND.white,
+  bannerTextColor = KFM_BRAND.textDark,
+  shadowColor = KFM_BRAND.orangeAccent,
+  delayFrames = 6,
+  lightSweepAtFrame = 44,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  // Tier 1: Stamp Pop
+  const stampFrame = Math.max(0, frame - delayFrames);
+  const stampSpring = spring({
+    frame: stampFrame,
+    fps,
+    config: KFM_SPRING_STAMP,
+  });
+  const stampScale = interpolate(stampSpring, [0, 1], [1.42, 1]);
+  const stampOpacity = interpolate(frame, [delayFrames, delayFrames + 4], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  // Tier 2: Banner Box Entrance
+  const boxDelay = delayFrames + 2;
+  const boxSpring = spring({
+    frame: Math.max(0, frame - boxDelay),
+    fps,
+    config: KFM_SPRING_SNAPPY,
+  });
+  const boxScale = interpolate(boxSpring, [0, 1], [0.92, 1]);
+  const boxY = interpolate(boxSpring, [0, 1], [18, 0]);
+  const boxOpacity = interpolate(frame, [boxDelay, boxDelay + 6], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  // Split title lines for staggered Masked Slide-Up (4-6f offset)
+  const lines = title.split('\n');
+
+  // Diagonal Light Sweep across banner surface
+  const sweepProgress = interpolate(
+    frame,
+    [lightSweepAtFrame, lightSweepAtFrame + 18],
+    [-30, 130],
+    {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.inOut(Easing.cubic),
+    }
+  );
+  const sweepOpacity = interpolate(
+    frame,
+    [lightSweepAtFrame, lightSweepAtFrame + 4, lightSweepAtFrame + 14, lightSweepAtFrame + 18],
+    [0, 0.48, 0.48, 0],
+    {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    }
+  );
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        width: '100%',
+        position: 'relative',
+      }}
+    >
+      {/* Tier 1: Skewed Eyebrow Stamp */}
+      <div
+        style={{
+          zIndex: 4,
+          marginBottom: -14,
+          opacity: stampOpacity,
+          transform: `skewX(-6deg) scale(${stampScale.toFixed(3)})`,
+          backgroundColor: eyebrowBg,
+          color: eyebrowColor,
+          padding: '8px 26px',
+          borderRadius: 12,
+          border: '3px solid #FFFFFF',
+          boxShadow: '0 4px 0 rgba(45, 55, 72, 0.22)',
+          fontSize: 22,
+          fontWeight: 900,
+          letterSpacing: 1.2,
+          textTransform: 'uppercase',
+        }}
+      >
+        <span style={{ display: 'inline-block', transform: 'skewX(6deg)' }}>{eyebrow}</span>
+      </div>
+
+      {/* Tier 2: 2.5D Hard-Shadow Main Banner */}
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          backgroundColor: bannerBg,
+          borderRadius: 24,
+          padding: '24px 28px 18px',
+          boxSizing: 'border-box',
+          border: `3px solid ${shadowColor}`,
+          boxShadow: `0 8px 0 ${shadowColor}, 0 18px 34px rgba(45, 55, 72, 0.16)`,
+          opacity: boxOpacity,
+          transform: `translateY(${boxY.toFixed(1)}px) scale(${boxScale.toFixed(3)})`,
+          overflow: 'hidden',
+        }}
+      >
+        {/* Masked Slide-Up Lines */}
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 2,
+          }}
+        >
+          {lines.map((line, idx) => {
+            const lineDelay = boxDelay + 2 + idx * 4;
+            const lineProgress = spring({
+              frame: Math.max(0, frame - lineDelay),
+              fps,
+              config: KFM_SPRING_SNAPPY,
+            });
+            const lineY = interpolate(lineProgress, [0, 1], [115, 0]);
+            return (
+              <div key={idx} style={{ overflow: 'hidden', width: '100%' }}>
+                <div
+                  style={{
+                    fontSize: lines.length > 1 ? 46 : 50,
+                    lineHeight: 1.12,
+                    fontWeight: 900,
+                    color: bannerTextColor,
+                    textAlign: 'center',
+                    letterSpacing: -1,
+                    transform: `translateY(${lineY.toFixed(1)}%)`,
+                  }}
+                >
+                  {line}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Light Sweep Overlay */}
+        <div
+          style={{
+            position: 'absolute',
+            top: -30,
+            bottom: -30,
+            left: `${sweepProgress.toFixed(1)}%`,
+            width: 130,
+            background:
+              'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0) 100%)',
+            transform: 'skewX(-22deg)',
+            opacity: sweepOpacity,
+            pointerEvents: 'none',
+          }}
+        />
+      </div>
+    </div>
+  );
+};
+
+export interface HighlightStripProps {
+  text: string;
+  highlight?: string;
+  accentColor?: string;
+  delayFrames?: number;
+  mode?: 'highlight' | 'ticker';
+  compact?: boolean;
+}
+
+/**
+ * Dynamic subtitle strip: either Highlight Pill with rhythmic emphasis pulse
+ * or continuous smooth Marquee Ticker (never static).
+ */
+export const HighlightStrip: React.FC<HighlightStripProps> = ({
+  text,
+  highlight,
+  accentColor = KFM_BRAND.orangeAccent,
+  delayFrames = 14,
+  mode = 'highlight',
+  compact = false,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const isSquare = width / Math.max(1, height) > 0.9;
+  const isCompact = compact || isSquare;
+
+  const enter = spring({
+    frame: Math.max(0, frame - delayFrames),
+    fps,
+    config: KFM_SPRING_SNAPPY,
+  });
+  const opacity = interpolate(frame, [delayFrames, delayFrames + 8], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const y = interpolate(enter, [0, 1], [12, 0]);
+
+  if (mode === 'ticker') {
+    const shift = ((frame * 2.4) % 520);
+    const repeated = `${text}   ★   ${text}   ★   ${text}   ★   `;
+    return (
+      <div
+        style={{
+          width: '100%',
+          overflow: 'hidden',
+          backgroundColor: 'rgba(255, 255, 255, 0.78)',
+          borderRadius: 9999,
+          padding: compact ? '5px 0' : '8px 0',
+          border: '2px solid rgba(221, 107, 32, 0.25)',
+          opacity,
+          transform: `translateY(${y.toFixed(1)}px)`,
+        }}
+      >
+        <div
+          style={{
+            display: 'inline-block',
+            whiteSpace: 'nowrap',
+            fontSize: compact ? 18 : 23,
+            fontWeight: 800,
+            color: accentColor,
+            transform: `translateX(-${shift.toFixed(1)}px)`,
+          }}
+        >
+          {repeated}
+        </div>
+      </div>
+    );
+  }
+
+  // Rhythmic pulse on highlight phrase (~every 1.0s)
+  const beatPulse = 1 + 0.055 * Math.max(0, Math.sin(((frame - delayFrames) / fps) * Math.PI * 2));
+
+  return (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexWrap: 'wrap',
+        gap: compact ? 8 : 10,
+        backgroundColor: 'rgba(255, 255, 255, 0.84)',
+        borderRadius: 9999,
+        padding: compact ? '5px 16px' : '8px 22px',
+        border: '2px solid rgba(221, 107, 32, 0.22)',
+        opacity,
+        transform: `translateY(${y.toFixed(1)}px)`,
+      }}
+    >
+      <span style={{ fontSize: compact ? 18 : 23, fontWeight: 700, color: KFM_BRAND.textDark }}>{text}</span>
+      {highlight ? (
+        <span
+          style={{
+            display: 'inline-block',
+            backgroundColor: accentColor,
+            color: KFM_BRAND.white,
+            fontSize: compact ? 18 : 23,
+            fontWeight: 900,
+            padding: compact ? '2px 12px' : '3px 14px',
+            borderRadius: 9999,
+            transform: `scale(${beatPulse.toFixed(3)})`,
+          }}
+        >
+          {highlight}
+        </span>
+      ) : null}
+    </div>
+  );
+};
+
+export interface KfmShellProps {
+  eyebrow: string;
+  title: string;
+  subtitle?: string;
+  subtitleHighlight?: string;
+  subtitleMode?: 'highlight' | 'ticker';
+  accentColor?: string;
+  bannerTheme?: 'light' | 'dark';
+  bannerThemeTokens?: BannerThemeTokens;
+  bannerPreset?: BannerMotionPreset;
+  bannerMainFontSize?: number;
+  showPercentTags?: boolean;
+  voucherText?: string;
+  idPrefix?: string;
+  lanternLabel?: string;
+  impactFrame?: number;
+  showFestiveBg?: boolean;
+  festiveBgOpacity?: number;
+  /** Optional 9:16-only bottom slot (automatically suppressed on 4:5 and 1:1). */
+  bottomSlot?: React.ReactNode;
+  children: React.ReactNode;
+}
+
+/**
+ * Shared 9:16 (and auto-adapting 4:5 / 1:1) Modern Kinetic Retail Shell:
+ * - Strict Safe Zone 9:16 (left: 80, right: 120, top: 140, bottom: 340 -> 880x1440px)
+ * - Auto-switches `PromoKineticBanner` preset to `compact_feed` on 4:5 or 1:1 ratios
+ * - Layered Motion Background on #FFD2BB (radial mesh + rotating sunburst + dot grid)
+ * - Horizontal KINGFOODmart Top Brand Header Floating Pill
+ * - Compact `PromoKineticBanner` (`retail_pulse` on 9:16) + HighlightStrip/Ticker
+ * - One-shot Impact -> Sparkle FireworkBurst2D synced to banner slam
+ */
+export const KfmShell: React.FC<KfmShellProps> = ({
+  eyebrow,
+  title,
+  subtitle,
+  subtitleHighlight,
+  subtitleMode = 'highlight',
+  accentColor = KFM_BRAND.orangePrimary,
+  bannerThemeTokens,
+  bannerPreset,
+  bannerMainFontSize,
+  showPercentTags = false,
+  voucherText,
+  idPrefix = 'kfm-shell',
+  lanternLabel = '2026',
+  impactFrame = 10,
+  showFestiveBg = true,
+  festiveBgOpacity = 0.56,
+  bottomSlot,
+  children,
+}) => {
+  const { width, height } = useVideoConfig();
+  const isFlash = accentColor === KFM_BRAND.flashRed;
+  const aspect = width / Math.max(1, height);
+  const isSquare = aspect > 0.9;
+  const isFourFive = aspect > 0.7 && !isSquare;
+  const isCompactRatio = isSquare || isFourFive;
+
+  const safeInsets = isSquare
+    ? DEFAULT_SAFE_ZONE_INSETS['1:1']
+    : isFourFive
+      ? DEFAULT_SAFE_ZONE_INSETS['4:5']
+      : KFM_SAFE_9X16;
+  const safeWidth = width - safeInsets.left - safeInsets.right;
+
+  const resolvedPreset: BannerMotionPreset =
+    bannerPreset ?? (isCompactRatio ? 'compact_feed' : 'retail_pulse');
+  const resolvedBannerTheme: BannerThemeTokens =
+    bannerThemeTokens ?? (isFlash ? KFM_FLASH_BANNER_THEME : KFM_BANNER_THEME);
+
+  return (
+    <AbsoluteFill
+      style={{
+        fontFamily: KFM_BRAND.fontFamily,
+        color: KFM_BRAND.textDark,
+        overflow: 'hidden',
+      }}
+    >
+      <KfmMotionBackground
+        showFestiveBg={showFestiveBg}
+        festiveBgOpacity={festiveBgOpacity}
+      />
+
+      {/* Optional 9:16-only bottom ambient/3D layer (strictly hidden on 4:5 and 1:1) */}
+      {!isCompactRatio && bottomSlot ? bottomSlot : null}
+
+      {/* Impact-synced One-Shot Fireworks */}
+      <FireworkBurst2D
+        size={150}
+        color={accentColor}
+        secondaryColor={KFM_BRAND.discountBg}
+        delayFrames={impactFrame}
+        periodFrames={34}
+        loop={false}
+        style={{ position: 'absolute', top: 210, left: 26, zIndex: 15 }}
+      />
+      <FireworkBurst2D
+        size={130}
+        color={KFM_BRAND.flashRed}
+        secondaryColor={KFM_BRAND.discountBg}
+        delayFrames={impactFrame + 14}
+        periodFrames={34}
+        loop={false}
+        style={{ position: 'absolute', top: 250, right: 44, zIndex: 15 }}
+      />
+
+      {/* Accent sparkles near header/stage */}
+      <SparkleStar2D
+        size={38}
+        color={KFM_BRAND.discountBg}
+        delayFrames={impactFrame + 2}
+        style={{ position: 'absolute', top: 268, left: 62, zIndex: 15 }}
+      />
+      <SparkleStar2D
+        size={34}
+        color={accentColor}
+        delayFrames={impactFrame + 16}
+        style={{ position: 'absolute', top: 365, right: 98, zIndex: 15 }}
+      />
+
+      {/* Strict Safe Zone Container (9:16: x: 80..960, y: 140..1580) */}
+      <div
+        style={{
+          position: 'absolute',
+          left: safeInsets.left,
+          right: safeInsets.right,
+          top: safeInsets.top,
+          bottom: safeInsets.bottom,
+          zIndex: 10,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: isSquare ? 6 : isFourFive ? 8 : 12,
+        }}
+      >
+        <KfmTopBrandHeader
+          lanternLabel={lanternLabel}
+          lanternBgColor={isFlash ? KFM_BRAND.flashRed : KFM_BRAND.flashRed}
+          compact={isCompactRatio}
+        />
+
+        <PromoKineticBanner
+          eyebrow={eyebrow}
+          mainText={title}
+          voucherText={isSquare ? undefined : voucherText}
+          showPercentTags={showPercentTags}
+          preset={resolvedPreset}
+          theme={resolvedBannerTheme}
+          maxWidth={safeWidth}
+          pillMinHeight={isSquare ? 96 : isFourFive ? 110 : 142}
+          mainFontSize={bannerMainFontSize ?? (isSquare ? 38 : isFourFive ? 42 : 52)}
+          eyebrowFontSize={isCompactRatio ? 15 : 19}
+          delayFrames={4}
+          idPrefix={idPrefix}
+        />
+
+        {subtitle ? (
+          <HighlightStrip
+            text={subtitle}
+            highlight={subtitleHighlight}
+            accentColor={isFlash ? KFM_BRAND.flashRed : KFM_BRAND.orangeAccent}
+            mode={subtitleMode}
+            delayFrames={14}
+            compact={isCompactRatio}
+          />
+        ) : null}
+
+        {/* Main Content Stage (leaves generous bottom room for DynamicSubtitle / platform chrome) */}
+        <div
+          style={{
+            flex: 1,
+            width: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'flex-start',
+            minHeight: 0,
+            paddingTop: isSquare ? 4 : 8,
+          }}
+        >
+          {children}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export interface ProductCardProps {
+  image: string;
+  name: string;
+  salePrice: string;
+  originalPrice?: string;
+  discount: string;
+  savingsText?: string;
+  delayFrames?: number;
+  size?: 'grid' | 'wide';
+  compact?: boolean;
+  badgeVariant?: 'discount' | 'flash';
+  badgeLabel?: string;
+  /** Optional [startFrame, endFrame] to gently spotlight this card during hold */
+  spotlightRange?: [number, number];
+}
+
+/**
+ * ProductCard (Modern Kinetic Retail):
+ * - Preserves full 1360x1360 framed product image (objectFit: 'contain', NO cover crop)
+ * - Staggered Primary entrance + Secondary badge follow-through pop (+5f)
+ * - Optional rhythmic spotlight pulse during hold so cards never feel frozen
+ */
+export const ProductCard: React.FC<ProductCardProps> = ({
+  image,
+  name,
+  salePrice,
+  originalPrice,
+  discount,
+  savingsText,
+  delayFrames = 0,
+  size = 'grid',
+  compact = false,
+  badgeVariant = 'discount',
+  badgeLabel,
+  spotlightRange,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height } = useVideoConfig();
+  const isSquare = width / Math.max(1, height) > 0.9;
+  const isCompact = compact || isSquare;
+
+  const enter = spring({
+    frame: Math.max(0, frame - delayFrames),
+    fps,
+    config: KFM_SPRING_SNAPPY,
+  });
+
+  // Secondary follow-through pop on discount pill (+5 frames after card lands)
+  const badgePop = spring({
+    frame: Math.max(0, frame - (delayFrames + 5)),
+    fps,
+    config: KFM_SPRING_STAMP,
+  });
+
+  const translateY = interpolate(enter, [0, 1], [38, 0]);
+  const baseScale = interpolate(enter, [0, 1], [0.91, 1]);
+  const opacity = interpolate(frame, [delayFrames, delayFrames + 6], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  let spotlightBoost = 1;
+  let isSpotlit = false;
+  if (spotlightRange) {
+    const [sStart, sEnd] = spotlightRange;
+    const mid = (sStart + sEnd) / 2;
+    if (frame >= sStart && frame <= sEnd) {
+      isSpotlit = true;
+      spotlightBoost = interpolate(frame, [sStart, mid, sEnd], [1, 1.035, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      });
+    }
+  }
+
+  const isWide = size === 'wide';
+  const badgeBg = badgeVariant === 'flash' ? KFM_BRAND.flashRed : KFM_BRAND.discountBg;
+  const badgeFg = badgeVariant === 'flash' ? KFM_BRAND.white : KFM_BRAND.discountText;
+  const finalScale = baseScale * spotlightBoost;
+
+  return (
+    <div
+      data-qa-role="content-card"
+      style={{
+        position: 'relative',
+        backgroundColor: KFM_BRAND.white,
+        borderRadius: isCompact ? 18 : 24,
+        padding: isWide ? (isCompact ? 12 : 18) : isCompact ? 10 : 14,
+        border: isSpotlit
+          ? `3px solid ${KFM_BRAND.orangePrimary}`
+          : '2px solid rgba(221, 107, 32, 0.18)',
+        boxShadow: isSpotlit
+          ? '0 8px 0 #DD6B20, 0 18px 32px rgba(255, 118, 0, 0.25)'
+          : '0 6px 0 rgba(221, 107, 32, 0.22), 0 12px 24px rgba(45, 55, 72, 0.12)',
+        display: 'flex',
+        flexDirection: isWide ? 'row' : 'column',
+        alignItems: isWide ? 'center' : 'stretch',
+        gap: isWide ? (isCompact ? 14 : 20) : isCompact ? 6 : 10,
+        opacity,
+        transform: `translateY(${translateY.toFixed(1)}px) scale(${finalScale.toFixed(3)})`,
+      }}
+    >
+      {/* Full uncropped square product frame */}
+      <div
+        style={{
+          width: isWide ? (isCompact ? 156 : 250) : '100%',
+          maxHeight: isWide ? (isCompact ? 156 : 250) : isCompact ? 168 : 240,
+          aspectRatio: '1 / 1',
+          margin: isWide ? 0 : '0 auto',
+          borderRadius: isCompact ? 12 : 18,
+          overflow: 'hidden',
+          backgroundColor: KFM_BRAND.white,
+          flexShrink: 0,
+          border: '1px solid rgba(45, 55, 72, 0.08)',
+        }}
+      >
+        <Img
+          src={staticFile(image)}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'contain',
+          }}
+        />
+      </div>
+
+      {/* Crisp HTML/CSS Inter info block */}
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          flex: 1,
+          minWidth: 0,
+          gap: isWide ? (isCompact ? 5 : 8) : isCompact ? 3 : 5,
+        }}
+      >
+        {/* Top row: Discount / Flash pill outside image with secondary pop */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            flexWrap: 'wrap',
+            transform: `scale(${interpolate(badgePop, [0, 1], [0.78, 1]).toFixed(3)})`,
+            transformOrigin: 'left center',
+          }}
+        >
+          <span
+            style={{
+              backgroundColor: badgeBg,
+              color: badgeFg,
+              fontSize: isWide ? (isCompact ? 19 : 24) : isCompact ? 16 : 20,
+              fontWeight: 900,
+              padding: isWide ? '4px 12px' : isCompact ? '2px 9px' : '4px 12px',
+              borderRadius: '12px 4px 12px 4px',
+              letterSpacing: 0.2,
+            }}
+          >
+            {badgeLabel ?? discount}
+          </span>
+          {badgeLabel && discount ? (
+            <span
+              style={{
+                backgroundColor: KFM_BRAND.discountBg,
+                color: KFM_BRAND.discountText,
+                fontSize: isWide ? (isCompact ? 18 : 22) : isCompact ? 15 : 18,
+                fontWeight: 900,
+                padding: isCompact ? '2px 9px' : '4px 12px',
+                borderRadius: 10,
+              }}
+            >
+              {discount}
+            </span>
+          ) : null}
+        </div>
+
+        {/* Product name */}
+        <div
+          style={{
+            fontSize: isWide ? (isCompact ? 22 : 27) : isCompact ? 17 : 21,
+            lineHeight: 1.18,
+            fontWeight: 700,
+            color: KFM_BRAND.textDark,
+          }}
+        >
+          {name}
+        </div>
+
+        {/* Price row */}
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: isCompact ? 7 : 10, flexWrap: 'wrap' }}>
+          <span
+            style={{
+              fontSize: isWide ? (isCompact ? 38 : 48) : isCompact ? 28 : 34,
+              fontWeight: 900,
+              color: badgeVariant === 'flash' ? KFM_BRAND.flashRed : KFM_BRAND.orangeAccent,
+              letterSpacing: -0.8,
+              lineHeight: 1.05,
+            }}
+          >
+            {salePrice}
+          </span>
+          {originalPrice ? (
+            <span
+              style={{
+                fontSize: isWide ? (isCompact ? 18 : 23) : isCompact ? 15 : 19,
+                fontWeight: 600,
+                color: KFM_BRAND.textMuted,
+                textDecoration: 'line-through',
+              }}
+            >
+              {originalPrice}
+            </span>
+          ) : null}
+        </div>
+
+        {/* Savings line */}
+        {savingsText ? (
+          <div
+            style={{
+              fontSize: isWide ? (isCompact ? 18 : 22) : isCompact ? 15 : 18,
+              fontWeight: 800,
+              color: KFM_BRAND.savingsGreen,
+            }}
+          >
+            {savingsText}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+};
+
+========================================
+FILE: ./src/campaigns/kingfoodmart_dai_tiec/CartPeek3DStage.tsx
+========================================
+
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { ThreeCanvas } from '@remotion/three';
+import { useThree } from '@react-three/fiber';
+import {
+  continueRender,
+  delayRender,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import * as THREE from 'three';
+import { GiftBox3DStage } from '../../components/props-3d/GiftBox3DStage';
+import { ShoppingCart3DStage } from '../../components/props-3d/ShoppingCart3DStage';
+import { KFM_ASSETS, KFM_BRAND, KFM_PRODUCTS_PNG } from './brand';
+import {
+  loadProductTexture,
+  type CachedProductTexture,
+} from './Hook3DComponents';
+import { RedEnvelope3DStack } from './RedEnvelope3DStack';
+
+/* ========================================================================== */
+/* 1. useCartPeekMotionRig — Deterministic Motion Controller for Body 3D Cart */
+/* ========================================================================== */
+
+export interface CartPeekMotionRigOptions {
+  /** Base yaw angle in radians so the basket reads at a flattering 3/4 view. */
+  baseYawRad?: number;
+  /** Gentle Y-axis sine sweep amplitude in degrees (default 13.5°, inside ±12°..±15°). */
+  yawAmplitudeDeg?: number;
+  /** Vertical bob amplitude in meters (default 0.018m). */
+  floatYAmplitude?: number;
+  /** Base Y offset of the cart root in meters (lowered so only ~45-50% peeks in). */
+  baseCartY?: number;
+}
+
+export interface CartPeekMotionRigResult {
+  cartYaw: number;
+  cartY: number;
+  cartProgress: number;
+  giftLidOpen: number;
+  giftRotY: number;
+}
+
+/**
+ * Deterministic motion controller for the peeking 3D shopping cart in Body clips.
+ * Zero Math.random() / Date.now() / GSAP — driven solely by frame & fps.
+ */
+export function useCartPeekMotionRig(
+  options: CartPeekMotionRigOptions = {}
+): CartPeekMotionRigResult {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+
+  const baseYawRad = options.baseYawRad ?? 0.22;
+  const yawAmpRad = ((options.yawAmplitudeDeg ?? 13.5) * Math.PI) / 180;
+  const floatAmp = options.floatYAmplitude ?? 0.018;
+  const baseCartY = options.baseCartY ?? -1.24;
+
+  const t = frame / Math.max(1, fps);
+  // Smooth continuous oscillation that feels organic over 4.5s - 5.5s clips
+  const swayPhase = t * Math.PI * 0.65;
+  const bobPhase = t * Math.PI * 1.15;
+
+  const cartYaw = baseYawRad + Math.sin(swayPhase) * yawAmpRad;
+  const cartY = baseCartY + Math.sin(bobPhase) * floatAmp;
+  const cartProgress = (frame / Math.max(1, durationInFrames)) * 0.35;
+  const giftLidOpen = 0.86 + Math.sin(t * 2.2) * 0.05;
+  const giftRotY = -0.18 + Math.sin(swayPhase * 1.2 + 0.8) * 0.14;
+
+  return {
+    cartYaw,
+    cartY,
+    cartProgress,
+    giftLidOpen,
+    giftRotY,
+  };
+}
+
+/* ========================================================================== */
+/* 2. CartPeekProductSpec & Default Curated Mix                               */
+/* ========================================================================== */
+
+export interface CartPeekProductSpec {
+  assetPath: string;
+  /** Resting X inside Cart_ProductSlot (meters, strictly clamped inside [-0.10, +0.10]). */
+  x: number;
+  /** Resting Z inside Cart_ProductSlot (meters, roughly -0.22..+0.26). */
+  z: number;
+  /** Target rendered plane height in meters. */
+  height: number;
+  /** Maximum allowed plane width in meters so horizontal packs never poke out of basket (default 0.22). */
+  maxWidth?: number;
+  /** Base elevation above basket floor so rear items peek clearly over the rim. */
+  baseY?: number;
+  /** Organic Z-tilt in radians. */
+  tiltZ?: number;
+  /** Slight Y yaw in radians. */
+  rotationY?: number;
+}
+
+export const DEFAULT_CART_PEEK_PRODUCTS: CartPeekProductSpec[] = [
+  {
+    assetPath: KFM_PRODUCTS_PNG.gaMuoi,
+    x: -0.09,
+    z: -0.16,
+    height: 0.44,
+    maxWidth: 0.22,
+    baseY: 0.18,
+    tiltZ: 0.08,
+    rotationY: 0.06,
+  },
+  {
+    assetPath: KFM_PRODUCTS_PNG.gaoSt25,
+    x: 0.09,
+    z: -0.14,
+    height: 0.46,
+    maxWidth: 0.22,
+    baseY: 0.2,
+    tiltZ: -0.07,
+    rotationY: -0.05,
+  },
+  {
+    assetPath: KFM_PRODUCTS_PNG.chaGioHaiSan,
+    x: -0.02,
+    z: 0.02,
+    height: 0.36,
+    maxWidth: 0.22,
+    baseY: 0.21,
+    tiltZ: 0.04,
+  },
+  {
+    assetPath: KFM_PRODUCTS_PNG.nuocMam,
+    x: 0.1,
+    z: 0.08,
+    height: 0.42,
+    maxWidth: 0.22,
+    baseY: 0.16,
+    tiltZ: -0.09,
+  },
+];
+
+/* ========================================================================== */
+/* 3. Pre-filled PNG Cutout Mesh (always seated inside Cart_ProductSlot)      */
+/* ========================================================================== */
+
+const PreFilledCutout3D: React.FC<{ spec: CartPeekProductSpec }> = ({ spec }) => {
+  const [loaded, setLoaded] = useState<CachedProductTexture | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const handle = delayRender(`Load peek cart product: ${spec.assetPath}`);
+
+    loadProductTexture(spec.assetPath)
+      .then((res) => {
+        if (!cancelled) {
+          setLoaded(res);
+        }
+        continueRender(handle);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setLoaded(null);
+        }
+        continueRender(handle);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [spec.assetPath]);
+
+  if (!loaded) return null;
+
+  const maxW = spec.maxWidth ?? 0.22;
+  let planeW = spec.height * loaded.aspect;
+  let planeH = spec.height;
+  if (planeW > maxW) {
+    planeW = maxW;
+    planeH = planeW / Math.max(0.01, loaded.aspect);
+  }
+  const clampedX = Math.max(-0.1, Math.min(0.1, spec.x));
+  const centerY = (spec.baseY ?? 0.16) + planeH * 0.5;
+
+  return (
+    <group
+      position={[clampedX, centerY, spec.z]}
+      rotation={[0, spec.rotationY ?? 0, spec.tiltZ ?? 0]}
+    >
+      <mesh>
+        <planeGeometry args={[planeW, planeH]} />
+        <meshBasicMaterial
+          map={loaded.texture}
+          transparent
+          alphaTest={0.08}
+          depthWrite
+          depthTest
+          side={THREE.DoubleSide}
+          toneMapped={false}
+        />
+      </mesh>
+    </group>
+  );
+};
+
+/* ========================================================================== */
+/* 4. CartPeek3DStage — Half-peeking 3D Cart (9:16 only, null on 4:5 / 1:1)   */
+/* ========================================================================== */
+
+const PeekCameraRig: React.FC<{ targetY: number }> = ({ targetY }) => {
+  const { camera } = useThree();
+  useLayoutEffect(() => {
+    camera.lookAt(0, targetY, 0);
+    camera.updateProjectionMatrix();
+  }, [camera, targetY]);
+  return null;
+};
+
+export interface CartPeek3DStageProps extends CartPeekMotionRigOptions {
+  /** Pre-filled PNG cutouts matching the Body clip's product category. */
+  products?: CartPeekProductSpec[];
+  /** Cart wire frame finish preset. */
+  frameFinish?: 'chrome' | 'matte-obsidian' | 'champagne-steel';
+  /** Height of the bottom-anchored ThreeCanvas container in px (default 720). */
+  stageHeight?: number;
+  /** Uniform scale of the cart model (default 1.24 for bold bottom peek). */
+  cartScale?: number;
+}
+
+export const CartPeek3DStage: React.FC<CartPeek3DStageProps> = ({
+  products = DEFAULT_CART_PEEK_PRODUCTS,
+  frameFinish = 'chrome',
+  stageHeight = 720,
+  cartScale = 1.48,
+  baseYawRad,
+  yawAmplitudeDeg,
+  floatYAmplitude,
+  baseCartY,
+}) => {
+  const { width, height } = useVideoConfig();
+  const aspect = width / Math.max(1, height);
+  const isCompactRatio = aspect > 0.7; // 4:5 (0.8) and 1:1 (1.0)
+
+  const rig = useCartPeekMotionRig({
+    baseYawRad,
+    yawAmplitudeDeg,
+    floatYAmplitude,
+    baseCartY,
+  });
+
+  const stageStyle = useMemo<React.CSSProperties>(
+    () => ({
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      bottom: 0,
+      width,
+      height: stageHeight,
+      pointerEvents: 'none',
+      zIndex: 8,
+      overflow: 'hidden',
+    }),
+    [width, stageHeight]
+  );
+
+  // Strict Ratio Gate: completely hide on 4:5 and 1:1 crops
+  if (isCompactRatio) {
+    return null;
+  }
+
+  return (
+    <div style={stageStyle}>
+      <ThreeCanvas
+        width={width}
+        height={stageHeight}
+        camera={{ fov: 31, position: [0.24, 0.72, 2.52], near: 0.05, far: 40 }}
+        gl={{ alpha: true, antialias: true }}
+        shadows
+        style={{ width, height: stageHeight }}
+      >
+        <PeekCameraRig targetY={-0.08} />
+
+        {/* Deterministic studio lighting rig (zero external HDRI fetch) */}
+        <ambientLight intensity={0.9} color="#FFF8F2" />
+        <hemisphereLight args={['#FFFFFF', '#FFCAA8', 0.92]} />
+        <directionalLight
+          position={[2.6, 4.2, 3.0]}
+          intensity={2.15}
+          color="#FFFFFF"
+          castShadow
+          shadow-mapSize-width={1024}
+          shadow-mapSize-height={1024}
+        />
+        <directionalLight position={[-2.6, 2.2, -1.6]} intensity={1.15} color="#E6F1FF" />
+        <pointLight position={[0.35, 1.15, 1.5]} intensity={1.1} color="#FFD2BB" />
+        <pointLight position={[0.0, 0.65, -0.7]} intensity={0.85} color="#FF9E44" />
+
+        <ShoppingCart3DStage
+          progress={rig.cartProgress}
+          frameFinish={frameFinish}
+          showFloorShadow={false}
+          position={[0, rig.cartY, 0]}
+          rotation={[0, rig.cartYaw, 0]}
+          scale={cartScale}
+        >
+          {/* Pre-filled PNG product cutouts inside basket sandwich */}
+          {products.map((spec, idx) => (
+            <PreFilledCutout3D key={`${spec.assetPath}-${idx}`} spec={spec} />
+          ))}
+
+          {/* Peeking 3D Gift Box with moving lid logo & fanned -50% red envelopes */}
+          <GiftBox3DStage
+            progress={0.85}
+            productRiseHeight={0.34}
+            lidOpenProgress={rig.giftLidOpen}
+            lidInnerLogoUrl={staticFile(KFM_ASSETS.logoWide)}
+            lidInnerLogoWidthRatio={0.88}
+            boxColor="#FFFFFF"
+            linerColor={KFM_BRAND.logoBgOrange}
+            ribbonColor="#FF7600"
+            position={[0.0, 0.23, 0.21]}
+            rotation={[0, rig.giftRotY, 0]}
+            scale={0.115}
+          >
+            <RedEnvelope3DStack />
+          </GiftBox3DStage>
+        </ShoppingCart3DStage>
+      </ThreeCanvas>
+    </div>
+  );
+};
+
+export default CartPeek3DStage;
+
+========================================
+FILE: ./src/campaigns/kingfoodmart_dai_tiec/CtaClips.tsx
+========================================
+
+import React, { useEffect, useLayoutEffect, useMemo } from 'react';
+import { ThreeCanvas } from '@remotion/three';
+import { useThree } from '@react-three/fiber';
+import {
+  AbsoluteFill,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import * as THREE from 'three';
+import { PhoneDevice3DStage } from '../../components/props-3d/PhoneDevice3DStage';
+import {
+  FestiveNewYearBgLayer,
+  SparkleStar2D,
+} from '../../lego/motion/festive2d';
+import { TouchRippleButton } from '../../lego/motion/TouchRippleButton';
+import {
+  computeSafeZoneRect,
+  type AspectRatioId,
+} from '../../lego/motion/safeZones';
+import { KFM_BRAND } from './brand';
+import { KFM_SPRING_SNAPPY, KFM_SPRING_STAMP, KfmTopBrandHeader } from './CampaignPrimitives';
+
+/* ========================================================================== */
+/* 1. KfmPhoneScreenTexture — Crisp CanvasTexture mapped to ShapeGeometry UVs */
+/* ========================================================================== */
+
+interface PhoneScreenSpec {
+  heroBig: string;
+  heroSub1: string;
+  heroSub2: string;
+  dealsLine: string;
+  ctaLabel: string;
+}
+
+const PHONE_SCREEN_SPECS: Record<'deal' | 'freeship', PhoneScreenSpec> = {
+  deal: {
+    heroBig: '30·12',
+    heroSub1: 'ĐẠI TIỆC',
+    heroSub2: 'CUỐI NĂM',
+    dealsLine: 'Cá saba 69K  ·  Sốt dầu dấm 9.75K  ·  Gạo ST25 89K',
+    ctaLabel: 'MUA NGAY TRÊN APP',
+  },
+  freeship: {
+    heroBig: '0Đ',
+    heroSub1: 'FREESHIP',
+    heroSub2: 'ONLINE',
+    dealsLine: '10 Phạm Hùng  ·  31 Tân Mỹ  ·  571 Huỳnh Tấn Phát',
+    ctaLabel: 'ĐẶT GIAO TẬN NHÀ',
+  },
+};
+
+function createKfmPhoneScreenTexture(variant: 'deal' | 'freeship'): THREE.CanvasTexture {
+  const spec = PHONE_SCREEN_SPECS[variant];
+  const width = 540;
+  const height = 1168;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+
+  if (ctx) {
+    // Festive warm orange-red vertical gradient matching reference mood
+    const bg = ctx.createLinearGradient(0, 0, 0, height);
+    bg.addColorStop(0, '#FF8C42');
+    bg.addColorStop(0.32, '#FF6B1A');
+    bg.addColorStop(0.68, '#EE4D2D');
+    bg.addColorStop(1, '#B82818');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, width, height);
+
+    // Soft celebratory radial bokeh glow inside screen
+    const glow = ctx.createRadialGradient(width / 2, 320, 20, width / 2, 320, 340);
+    glow.addColorStop(0, 'rgba(255, 246, 194, 0.42)');
+    glow.addColorStop(0.6, 'rgba(255, 118, 0, 0.14)');
+    glow.addColorStop(1, 'rgba(255, 118, 0, 0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, width, 700);
+
+    // Subtle top phone notch pill
+    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    ctx.beginPath();
+    ctx.roundRect(width / 2 - 54, 24, 108, 12, 6);
+    ctx.fill();
+
+    // Top 35% of screen holds KINGFOODMART + 30·12 + ĐẠI TIỆC + CUỐI NĂM completely clear above 3-branch menu
+    ctx.fillStyle = '#F4DE6A';
+    ctx.beginPath();
+    ctx.roundRect(width / 2 - 140, 56, 280, 40, 20);
+    ctx.fill();
+    ctx.font = '900 20px "Inter", "Helvetica Neue", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#7C1D00';
+    ctx.fillText('KINGFOODMART', width / 2, 77);
+
+    // Giant cream hero date/number (30·12 / 0Đ)
+    ctx.font = '900 116px "Inter", "Helvetica Neue", Arial, sans-serif';
+    ctx.fillStyle = 'rgba(120, 24, 0, 0.35)';
+    ctx.fillText(spec.heroBig, width / 2, 174);
+    ctx.fillStyle = '#FFF6D8';
+    ctx.fillText(spec.heroBig, width / 2, 168);
+
+    // Hero Subhead 1 & 2
+    ctx.font = '900 58px "Inter", "Helvetica Neue", Arial, sans-serif';
+    ctx.fillStyle = 'rgba(120, 24, 0, 0.3)';
+    ctx.fillText(spec.heroSub1, width / 2, 260);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText(spec.heroSub1, width / 2, 254);
+
+    ctx.font = '900 56px "Inter", "Helvetica Neue", Arial, sans-serif';
+    ctx.fillStyle = 'rgba(120, 24, 0, 0.3)';
+    ctx.fillText(spec.heroSub2, width / 2, 322);
+    ctx.fillStyle = '#FFF6C2';
+    ctx.fillText(spec.heroSub2, width / 2, 316);
+
+    // Lower content zone (leaves 370..860 completely clean for protruding 3-branch menu + ribbon + TouchRippleButton)
+    ctx.font = '700 20px "Inter", "Helvetica Neue", Arial, sans-serif';
+    ctx.fillStyle = '#FFF8E1';
+    ctx.fillText(spec.dealsLine, width / 2, 902);
+
+    // Footer micro disclaimer
+    ctx.font = '600 17px "Inter", "Helvetica Neue", Arial, sans-serif';
+    ctx.fillStyle = 'rgba(255, 246, 216, 0.88)';
+    ctx.fillText('Ưu đãi áp dụng trên website & siêu thị Kingfoodmart', width / 2, 948);
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
+  // Map ShapeGeometry coordinates [-0.47..+0.47] x [-1.05..+1.05] to [0..1] x [0..1]
+  texture.wrapS = THREE.ClampToEdgeWrapping;
+  texture.wrapT = THREE.ClampToEdgeWrapping;
+  texture.repeat.set(1 / 0.94, 1 / 2.1);
+  texture.offset.set(0.5, 0.5);
+  texture.needsUpdate = true;
+  return texture;
+}
+
+const CtaCameraRig: React.FC<{ targetY: number }> = ({ targetY }) => {
+  const { camera } = useThree();
+  useLayoutEffect(() => {
+    camera.lookAt(0, targetY, 0);
+    camera.updateProjectionMatrix();
+  }, [camera, targetY]);
+  return null;
+};
+
+/* ========================================================================== */
+/* 2. KfmCtaShell — Reference-inspired New Year Phone 3D + 3-Branch Menu      */
+/* ========================================================================== */
+
+interface KfmCtaShellProps {
+  variant: 'deal' | 'freeship';
+  lanternLabel: string;
+  ribbonText: string;
+  ctaLabel?: string;
+}
+
+const KfmCtaShell: React.FC<KfmCtaShellProps> = ({
+  variant,
+  lanternLabel,
+  ribbonText,
+  ctaLabel = 'SĂN DEAL NGAY HÔM NAY',
+}) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height, durationInFrames } = useVideoConfig();
+
+  const aspect = width / Math.max(1, height);
+  const ratioId: AspectRatioId =
+    aspect > 0.9 ? '1:1' : aspect > 0.7 ? '4:5' : '9:16';
+  const safeRect = computeSafeZoneRect(ratioId);
+  const isSquare = ratioId === '1:1';
+  const isFourFive = ratioId === '4:5';
+  const isCompact = isSquare || isFourFive;
+
+  // Deterministic timeline progress (0..1)
+  const sceneProgress = frame / Math.max(1, durationInFrames - 1);
+  const timeSec = frame / Math.max(1, fps);
+
+  // Create and cleanly dispose CanvasTexture for PhoneDevice3DStage
+  const screenTexture = useMemo(() => createKfmPhoneScreenTexture(variant), [variant]);
+  useEffect(() => {
+    return () => {
+      screenTexture.dispose();
+    };
+  }, [screenTexture]);
+
+  // Phone entrance & gentle floating tilt
+  const phoneEnter = spring({
+    frame: Math.max(0, frame - 2),
+    fps,
+    config: { damping: 14, stiffness: 120, mass: 0.95 },
+  });
+  const phoneScaleBase = isSquare ? 1.16 : isFourFive ? 1.06 : 1.06;
+  const phoneScale = phoneScaleBase * interpolate(phoneEnter, [0, 1], [0.84, 1]);
+  const phonePosY = (isSquare ? -1.72 : isFourFive ? -1.62 : -1.72) + interpolate(phoneEnter, [0, 1], [-0.45, 0]);
+  const phoneRotY = Math.sin(timeSec * 0.95) * 0.08;
+
+  // 3-branch menu staggered entrance
+  const menuLeftEnter = spring({ frame: Math.max(0, frame - 12), fps, config: KFM_SPRING_SNAPPY });
+  const menuCenterEnter = spring({ frame: Math.max(0, frame - 8), fps, config: KFM_SPRING_STAMP });
+  const menuRightEnter = spring({ frame: Math.max(0, frame - 16), fps, config: KFM_SPRING_SNAPPY });
+
+  // Ribbon entrance
+  const ribbonEnter = spring({ frame: Math.max(0, frame - 20), fps, config: KFM_SPRING_SNAPPY });
+
+  // CTA button entrance + looped tap ripple progress
+  const ctaEnter = spring({ frame: Math.max(0, frame - 26), fps, config: KFM_SPRING_SNAPPY });
+  const rippleLoop = ((Math.max(0, frame - 32) % 72) / 72);
+
+  // Layout anchors relative to Safe Zone so CUỐI NĂM stays 100% clear above 3-branch menu on all ratios
+  const menuCenterTop = isSquare
+    ? safeRect.y + safeRect.height * 0.62
+    : isFourFive
+      ? safeRect.y + safeRect.height * 0.62
+      : safeRect.y + safeRect.height * 0.66;
+  const menuScale = isSquare ? 0.84 : isFourFive ? 0.92 : 1.0;
+
+  return (
+    <AbsoluteFill
+      style={{
+        fontFamily: KFM_BRAND.fontFamily,
+        background:
+          'linear-gradient(180deg, #E25822 0%, #F15A29 38%, #EE4D2D 72%, #C9321F 100%)',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Warm celebratory radial glow */}
+      <AbsoluteFill
+        style={{
+          background:
+            'radial-gradient(64% 48% at 50% 42%, rgba(255, 224, 150, 0.34) 0%, rgba(255, 118, 0, 0) 70%)',
+          pointerEvents: 'none',
+        }}
+      />
+
+      {/* Festive New Year Background Layer (apricot branches, blossoms, envelopes, coins) */}
+      <FestiveNewYearBgLayer
+        opacity={0.78}
+        accentColors={{
+          orangePrimary: '#FF7600',
+          gold: '#F4DE6A',
+          red: '#E53E3E',
+          orangeDeep: '#DD6B20',
+          leafGreen: '#39A26A',
+        }}
+      />
+
+      {/* Center 3D Smartphone Stage */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width,
+          height,
+          pointerEvents: 'none',
+          zIndex: 6,
+        }}
+      >
+        <ThreeCanvas
+          width={width}
+          height={height}
+          camera={{ fov: 32, position: [0, 0.15, isSquare ? 4.65 : isFourFive ? 4.8 : 5.0], near: 0.1, far: 40 }}
+          gl={{ alpha: true, antialias: true }}
+          shadows
+          style={{ width, height }}
+        >
+          <CtaCameraRig targetY={isSquare ? -0.1 : -0.16} />
+
+          <ambientLight intensity={1.15} color="#FFF8F2" />
+          <hemisphereLight args={['#FFFFFF', '#FF9966', 0.95]} />
+          <directionalLight position={[2.8, 3.8, 4.0]} intensity={1.85} color="#FFFFFF" />
+          <directionalLight position={[-2.6, 2.0, 2.5]} intensity={1.15} color="#E6F1FF" />
+          <pointLight position={[0, 1.2, 2.6]} intensity={1.2} color="#FFF2D6" />
+
+          <PhoneDevice3DStage
+            progress={sceneProgress}
+            screenTexture={screenTexture}
+            screenColor="#EE4D2D"
+            bezelColor="#1E242D"
+            floating
+            position={[0, phonePosY, 0]}
+            rotation={[0, phoneRotY, 0]}
+            scale={phoneScale}
+          />
+        </ThreeCanvas>
+      </div>
+
+      {/* Soft warm bottom fade so lower phone blends naturally without darkening */}
+      <div
+        style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          bottom: 0,
+          height: isSquare ? 150 : isFourFive ? 200 : 320,
+          background:
+            'linear-gradient(180deg, rgba(238, 77, 45, 0) 0%, rgba(226, 72, 38, 0.45) 55%, rgba(208, 60, 32, 0.85) 100%)',
+          pointerEvents: 'none',
+          zIndex: 9,
+        }}
+      />
+
+      {/* Top Brand Header inside Safe Zone */}
+      <div
+        style={{
+          position: 'absolute',
+          left: safeRect.x,
+          top: safeRect.y,
+          width: safeRect.width,
+          zIndex: 25,
+        }}
+      >
+        <KfmTopBrandHeader lanternLabel={lanternLabel} lanternBgColor={KFM_BRAND.flashRed} compact={isCompact} />
+      </div>
+
+      {/* Foreground 3-Branch New Year Menu + Emerald Ribbon + TouchRippleButton CTA */}
+      <div
+        style={{
+          position: 'absolute',
+          left: safeRect.x,
+          width: safeRect.width,
+          top: menuCenterTop,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: isCompact ? 14 : 20,
+          zIndex: 30,
+          transform: `scale(${menuScale})`,
+          transformOrigin: 'top center',
+        }}
+      >
+        {/* 3-Branch Protruding Pill Menu (royal blue / navy echoing KINGFOODmart wordmark) */}
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: '100%',
+            position: 'relative',
+          }}
+        >
+          {/* Left Wing */}
+          <div
+            style={{
+              background: 'linear-gradient(180deg, #1E40AF 0%, #123B6D 100%)',
+              border: '3px solid #F4DE6A',
+              borderRight: 'none',
+              borderRadius: '34px 0 0 34px',
+              padding: '14px 26px 14px 24px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 10,
+              boxShadow: '0 10px 24px rgba(18, 59, 109, 0.42)',
+              opacity: interpolate(menuLeftEnter, [0, 1], [0, 1]),
+              transform: `translateX(${interpolate(menuLeftEnter, [0, 1], [34, 0]).toFixed(1)}px)`,
+              marginRight: -10,
+              zIndex: 1,
+            }}
+          >
+            <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.05, textAlign: 'right' }}>
+              <span style={{ fontSize: 16, fontWeight: 800, color: '#FFFFFF' }}>GIẢM</span>
+              <span style={{ fontSize: 16, fontWeight: 800, color: '#FFFFFF' }}>ĐẾN</span>
+            </div>
+            <span style={{ fontSize: 44, fontWeight: 900, color: '#F4DE6A', lineHeight: 1, letterSpacing: -1.5 }}>
+              50%
+            </span>
+          </div>
+
+          {/* Center Hero Branch (taller & more prominent) */}
+          <div
+            style={{
+              background: 'linear-gradient(180deg, #2563EB 0%, #1E40AF 100%)',
+              border: '4px solid #F4DE6A',
+              borderRadius: 28,
+              padding: '16px 30px',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 2,
+              boxShadow:
+                '0 0 0 3px #FFFFFF, 0 14px 30px rgba(18, 59, 109, 0.5)',
+              opacity: interpolate(menuCenterEnter, [0, 1], [0, 1]),
+              transform: `scale(${interpolate(menuCenterEnter, [0, 1], [0.8, 1]).toFixed(3)})`,
+              zIndex: 3,
+              minWidth: 320,
+            }}
+          >
+            <span
+              style={{
+                fontSize: 17,
+                fontWeight: 900,
+                color: '#FFFFFF',
+                letterSpacing: 1.1,
+                textTransform: 'uppercase',
+              }}
+            >
+              ĐẠI TIỆC CUỐI NĂM
+            </span>
+            <span
+              style={{
+                fontSize: 38,
+                fontWeight: 900,
+                color: '#F4DE6A',
+                letterSpacing: -0.8,
+                lineHeight: 1.06,
+                whiteSpace: 'nowrap',
+              }}
+            >
+              CHỈ TỪ 9.9K
+            </span>
+          </div>
+
+          {/* Right Wing */}
+          <div
+            style={{
+              background: 'linear-gradient(180deg, #1E40AF 0%, #123B6D 100%)',
+              border: '3px solid #F4DE6A',
+              borderLeft: 'none',
+              borderRadius: '0 34px 34px 0',
+              padding: '14px 24px 14px 26px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+              boxShadow: '0 10px 24px rgba(18, 59, 109, 0.42)',
+              opacity: interpolate(menuRightEnter, [0, 1], [0, 1]),
+              transform: `translateX(${interpolate(menuRightEnter, [0, 1], [-34, 0]).toFixed(1)}px)`,
+              marginLeft: -10,
+              zIndex: 1,
+            }}
+          >
+            <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.08, textAlign: 'left' }}>
+              <span style={{ fontSize: 17, fontWeight: 900, color: '#FFFFFF' }}>FREESHIP</span>
+              <span style={{ fontSize: 22, fontWeight: 900, color: '#F4DE6A' }}>ONLINE</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Festive Emerald Ribbon Pill */}
+        <div
+          style={{
+            background: 'linear-gradient(90deg, #2D8A57 0%, #39A26A 50%, #2D8A57 100%)',
+            border: '3px solid #F4DE6A',
+            borderRadius: 9999,
+            padding: '11px 38px',
+            color: '#FFFFFF',
+            fontSize: 23,
+            fontWeight: 900,
+            letterSpacing: 1.0,
+            textTransform: 'uppercase',
+            boxShadow: '0 8px 20px rgba(0, 0, 0, 0.25)',
+            opacity: interpolate(ribbonEnter, [0, 1], [0, 1]),
+            transform: `translateY(${interpolate(ribbonEnter, [0, 1], [18, 0]).toFixed(1)}px)`,
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {ribbonText}
+        </div>
+
+        {/* Primary CTA Button (TouchRippleButton + corner sparkles) */}
+        <div
+          style={{
+            position: 'relative',
+            marginTop: isCompact ? 14 : 24,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: interpolate(ctaEnter, [0, 1], [0, 1]),
+            transform: `translateY(${interpolate(ctaEnter, [0, 1], [22, 0]).toFixed(1)}px) scale(${isSquare ? 1.55 : isFourFive ? 1.65 : 1.8})`,
+            transformOrigin: 'center center',
+          }}
+        >
+          <SparkleStar2D
+            size={24}
+            color="#F4DE6A"
+            delayFrames={24}
+            style={{ position: 'absolute', top: -12, left: -16, zIndex: 35 }}
+          />
+          <SparkleStar2D
+            size={22}
+            color="#FFFFFF"
+            delayFrames={32}
+            style={{ position: 'absolute', bottom: -10, right: -14, zIndex: 35 }}
+          />
+
+          <TouchRippleButton
+            progress={rippleLoop}
+            label={ctaLabel}
+            variant="primary"
+            accentColor="#F4DE6A"
+            surfaceColor="#3280F6"
+            textColor="#FFFFFF"
+            borderRadius={9999}
+            showTouchIndicator
+          />
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/* ========================================================================== */
+/* 3. Exported CTA Variants                                                   */
+/* ========================================================================== */
+
+/** cta_01_san_deal_ngay.mp4 (4.5s = 135f) */
+export const Cta01SanDealNgay: React.FC = () => (
+  <KfmCtaShell
+    variant="deal"
+    lanternLabel="50%"
+    ribbonText="MUA TẠI SIÊU THỊ  ★  GIAO TẬN NHÀ"
+    ctaLabel="SĂN DEAL NGAY HÔM NAY"
+  />
+);
+
+/** cta_02_freeship_sieu_thi.mp4 (4.5s = 135f) */
+export const Cta02FreeshipSieuThi: React.FC = () => (
+  <KfmCtaShell
+    variant="freeship"
+    lanternLabel="0Đ"
+    ribbonText="10 PHẠM HÙNG  ★  31 TÂN MỸ  ★  571 H.T.P"
+    ctaLabel="ĐẶT ONLINE · FREESHIP"
+  />
+);
+
+========================================
+FILE: ./src/campaigns/kingfoodmart_dai_tiec/Hook3DComponents.tsx
+========================================
+
+import React, { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { ThreeCanvas } from '@remotion/three';
+import { useThree } from '@react-three/fiber';
+import {
+  AbsoluteFill,
+  Easing,
+  Img,
+  continueRender,
+  delayRender,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import * as THREE from 'three';
+import { DigitalCountdownClock3D } from '../../components/props-3d/DigitalCountdownClock3D';
+import { GiftBox3DStage } from '../../components/props-3d/GiftBox3DStage';
+import { ShoppingBasket3DStage } from '../../components/props-3d/ShoppingBasket3DStage';
+import { ShoppingCart3DStage } from '../../components/props-3d/ShoppingCart3DStage';
+import { KFM_ASSETS, KFM_BRAND, KFM_PRODUCTS_PNG } from './brand';
+import { KFM_SPRING_STAMP } from './CampaignPrimitives';
+import { RedEnvelope3DStack } from './RedEnvelope3DStack';
+
+/* ========================================================================== */
+/* Shared Remotion-safe Texture Loader Cache (prevents blank headless frames) */
+/* ========================================================================== */
+
+export interface CachedProductTexture {
+  texture: THREE.Texture;
+  aspect: number;
+}
+
+const texturePromiseCache = new Map<string, Promise<CachedProductTexture>>();
+
+export function loadProductTexture(assetPath: string): Promise<CachedProductTexture> {
+  const existing = texturePromiseCache.get(assetPath);
+  if (existing) return existing;
+
+  const url = staticFile(assetPath);
+  const promise = new Promise<CachedProductTexture>((resolve, reject) => {
+    const loader = new THREE.TextureLoader();
+    loader.setCrossOrigin('anonymous');
+    loader.load(
+      url,
+      (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 8;
+        tex.needsUpdate = true;
+        const img = tex.image as HTMLImageElement | ImageBitmap | undefined;
+        const w =
+          img && 'naturalWidth' in img
+            ? img.naturalWidth
+            : img && 'width' in img
+              ? img.width
+              : 1;
+        const h =
+          img && 'naturalHeight' in img
+            ? img.naturalHeight
+            : img && 'height' in img
+              ? img.height
+              : 1;
+        resolve({ texture: tex, aspect: h > 0 ? w / h : 1 });
+      },
+      undefined,
+      (err) => {
+        texturePromiseCache.delete(assetPath);
+        reject(err);
+      }
+    );
+  });
+
+  texturePromiseCache.set(assetPath, promise);
+  return promise;
+}
+
+/* ========================================================================== */
+/* 1. Discount3DNumber — Extruded Brand-Orange 3D Number with Sheen Sweep     */
+/* ========================================================================== */
+
+export interface Discount3DNumberProps {
+  text: string;
+  fontSize?: number;
+  delayFrames?: number;
+  sweepAtFrame?: number;
+  accentColor?: string;
+}
+
+export const Discount3DNumber: React.FC<Discount3DNumberProps> = ({
+  text,
+  fontSize = 154,
+  delayFrames = 6,
+  sweepAtFrame = 18,
+  accentColor = KFM_BRAND.orangePrimary,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const localF = Math.max(0, frame - delayFrames);
+  const pop = spring({
+    frame: localF,
+    fps,
+    config: { damping: 10, stiffness: 250, mass: 0.72 },
+  });
+  const scale = interpolate(pop, [0, 1], [1.75, 1]);
+  const rotateZ = interpolate(pop, [0, 1], [-10, -2.5]);
+  const idleFloat = Math.sin((frame / fps) * Math.PI * 2.1) * 3.5;
+
+  // Glossy diagonal light sweep across the orange face
+  const sweepProgress = interpolate(frame, [sweepAtFrame, sweepAtFrame + 16], [-1.2, 2.2], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: Easing.inOut(Easing.cubic),
+  });
+
+  // Layered 3D extrusion shadows (brand orange -> deep burnt orange -> crimson shadow)
+  const extrusionShadow = [
+    '0 3px 0 #E05E00',
+    '0 6px 0 #C84D00',
+    '0 9px 0 #AE3D00',
+    '0 12px 0 #9B2C2C',
+    '0 15px 0 #7C2222',
+    '0 24px 36px rgba(45, 55, 72, 0.36)',
+  ].join(', ');
+
+  return (
+    <div
+      style={{
+        position: 'relative',
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        transform: `translateY(${idleFloat.toFixed(1)}px) scale(${scale.toFixed(3)}) rotate(${rotateZ.toFixed(2)}deg)`,
+        transformOrigin: 'center center',
+        userSelect: 'none',
+      }}
+    >
+      {/* Back thick white/yellow outer sticker outline */}
+      <span
+        aria-hidden
+        style={{
+          position: 'absolute',
+          fontSize,
+          fontWeight: 900,
+          letterSpacing: -6,
+          lineHeight: 0.92,
+          color: '#FFFFFF',
+          WebkitTextStroke: '18px #FFFFFF',
+          textShadow: extrusionShadow,
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {text}
+      </span>
+
+      {/* Mid golden highlight bevel */}
+      <span
+        aria-hidden
+        style={{
+          position: 'absolute',
+          fontSize,
+          fontWeight: 900,
+          letterSpacing: -6,
+          lineHeight: 0.92,
+          color: KFM_BRAND.discountBg,
+          WebkitTextStroke: '7px #F4DE6A',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {text}
+      </span>
+
+      {/* Front glossy brand-orange 3D face */}
+      <span
+        style={{
+          position: 'relative',
+          fontSize,
+          fontWeight: 900,
+          letterSpacing: -6,
+          lineHeight: 0.92,
+          backgroundImage: `linear-gradient(180deg, #FFA236 0%, ${accentColor} 52%, ${KFM_BRAND.orangeAccent} 100%)`,
+          WebkitBackgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          filter: 'drop-shadow(0 2px 0 rgba(255,255,255,0.45))',
+          whiteSpace: 'nowrap',
+          overflow: 'hidden',
+        }}
+      >
+        {text}
+      </span>
+
+      {/* Specular diagonal sheen sweep clipped softly over the number */}
+      <span
+        aria-hidden
+        style={{
+          position: 'absolute',
+          inset: '-8px -20px',
+          pointerEvents: 'none',
+          background: `linear-gradient(115deg, transparent ${(sweepProgress * 100 - 18).toFixed(1)}%, rgba(255,255,255,0.68) ${(sweepProgress * 100).toFixed(1)}%, transparent ${(sweepProgress * 100 + 18).toFixed(1)}%)`,
+          mixBlendMode: 'overlay',
+          opacity: sweepProgress > -1 && sweepProgress < 2 ? 0.95 : 0,
+        }}
+      />
+    </div>
+  );
+};
+
+/* ========================================================================== */
+/* 2. SingleHookBanner — Exactly 1 unified banner (eyebrow + headline + 3D #) */
+/* ========================================================================== */
+
+export interface SingleHookBannerProps {
+  eyebrow: string;
+  headline: string;
+  discountNumber: string;
+  numberFontSize?: number;
+  accentColor?: string;
+  delayFrames?: number;
+}
+
+export const SingleHookBanner: React.FC<SingleHookBannerProps> = ({
+  eyebrow,
+  headline,
+  discountNumber,
+  numberFontSize = 152,
+  accentColor = KFM_BRAND.orangePrimary,
+  delayFrames = 2,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const enter = spring({
+    frame: Math.max(0, frame - delayFrames),
+    fps,
+    config: KFM_SPRING_STAMP,
+  });
+  const translateY = interpolate(enter, [0, 1], [-46, 0]);
+  const opacity = interpolate(enter, [0, 0.35, 1], [0, 1, 1]);
+
+  return (
+    <div
+      style={{
+        position: 'relative',
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        transform: `translateY(${translateY.toFixed(1)}px)`,
+        opacity,
+        zIndex: 25,
+      }}
+    >
+      {/* ONE unified banner container */}
+      <div
+        style={{
+          width: '100%',
+          backgroundColor: KFM_BRAND.white,
+          borderRadius: 34,
+          border: `5px solid ${accentColor}`,
+          boxShadow: `0 12px 0 ${KFM_BRAND.orangeAccent}, 0 24px 44px rgba(45, 55, 72, 0.18)`,
+          padding: '16px 28px 34px',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: 8,
+          position: 'relative',
+        }}
+      >
+        {/* 1 short eyebrow line */}
+        <div
+          style={{
+            backgroundColor: KFM_BRAND.textDark,
+            color: KFM_BRAND.discountBg,
+            fontSize: 23,
+            fontWeight: 900,
+            letterSpacing: 1.4,
+            padding: '5px 20px',
+            borderRadius: 9999,
+            textTransform: 'uppercase',
+            lineHeight: 1.15,
+          }}
+        >
+          {eyebrow}
+        </div>
+
+        {/* 1 crisp main headline line */}
+        <div
+          style={{
+            fontSize: 44,
+            fontWeight: 900,
+            letterSpacing: -1.1,
+            color: KFM_BRAND.textDark,
+            lineHeight: 1.08,
+            textAlign: 'center',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          {headline}
+        </div>
+      </div>
+
+      {/* Big extruded orange 3D discount number overlapping cleanly below headline */}
+      <div style={{ marginTop: -22, zIndex: 28 }}>
+        <Discount3DNumber
+          text={discountNumber}
+          fontSize={numberFontSize}
+          delayFrames={delayFrames + 5}
+          sweepAtFrame={delayFrames + 16}
+          accentColor={accentColor}
+        />
+      </div>
+    </div>
+  );
+};
+
+/* ========================================================================== */
+/* 3. CartProductCutout3D — Deterministic delayRender-safe cutout inside slot */
+/* ========================================================================== */
+
+export interface HookCartProductSpec {
+  assetPath: string;
+  /** Resting X inside Cart_ProductSlot (meters, clamped inside [-0.10, +0.10]). */
+  x: number;
+  /** Resting Z inside Cart_ProductSlot (meters, roughly -0.22..+0.26, behind front grille z=+0.42). */
+  z: number;
+  /** Target rendered plane height (meters). */
+  height: number;
+  /** Maximum allowed plane width (meters, default 0.22) so wide packs stay inside basket walls. */
+  maxWidth?: number;
+  /** Base elevation above basket floor so rear items peek clearly. */
+  baseY?: number;
+  /** Slight tilt around Z axis in radians for organic grocery pile feel. */
+  tiltZ?: number;
+  /** Slight yaw around Y axis in radians. */
+  rotationY?: number;
+  /** Frame when the item starts dropping from above the basket. */
+  dropStartFrame: number;
+}
+
+const CartProductCutout3D: React.FC<{
+  spec: HookCartProductSpec;
+  xClamp?: number;
+  zClamp?: number;
+  dropFromY?: number;
+}> = ({ spec, xClamp = 0.1, zClamp, dropFromY = 1.42 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const [loaded, setLoaded] = useState<CachedProductTexture | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const handle = delayRender(`Load cart product cutout: ${spec.assetPath}`);
+
+    loadProductTexture(spec.assetPath)
+      .then((res) => {
+        if (!cancelled) {
+          setLoaded(res);
+        }
+        continueRender(handle);
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setLoaded(null);
+        }
+        continueRender(handle);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [spec.assetPath]);
+
+  const localF = frame - spec.dropStartFrame;
+  const visible = localF >= 0 && loaded !== null;
+
+  // Elastic spring drop from high above basket rim -> resting floor slot
+  const dropProgress = spring({
+    frame: Math.max(0, localF),
+    fps,
+    config: { damping: 11, stiffness: 210, mass: 0.78 },
+  });
+
+  const maxW = spec.maxWidth ?? 0.22;
+  let planeH = spec.height;
+  let planeW = loaded ? planeH * loaded.aspect : planeH;
+  if (loaded && planeW > maxW) {
+    planeW = maxW;
+    planeH = planeW / Math.max(0.01, loaded.aspect);
+  }
+  const clampedX = Math.max(-xClamp, Math.min(xClamp, spec.x));
+  const clampedZ =
+    zClamp !== undefined ? Math.max(-zClamp, Math.min(zClamp, spec.z)) : spec.z;
+  const restCenterY = (spec.baseY ?? 0.03) + planeH * 0.5;
+  const curY = interpolate(dropProgress, [0, 1], [dropFromY + planeH * 0.35, restCenterY]);
+  const curTiltZ =
+    (spec.tiltZ ?? 0) + interpolate(dropProgress, [0, 1], [0.28, 0]);
+  const squashY = interpolate(
+    localF,
+    [0, 6, 10, 14, 20],
+    [1.06, 1.04, 0.92, 1.03, 1.0],
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
+  );
+  const squashX = 1 / Math.sqrt(squashY);
+
+  if (!visible || !loaded) return null;
+
+  return (
+    <group
+      position={[clampedX, curY, clampedZ]}
+      rotation={[0, spec.rotationY ?? 0, curTiltZ]}
+      scale={[squashX, squashY, 1]}
+    >
+      <mesh>
+        <planeGeometry args={[planeW, planeH]} />
+        <meshBasicMaterial
+          map={loaded.texture}
+          transparent
+          alphaTest={0.08}
+          depthWrite
+          depthTest
+          side={THREE.DoubleSide}
+          toneMapped={false}
+        />
+      </mesh>
+    </group>
+  );
+};
+
+/* ========================================================================== */
+/* 4. HookCart3DStage — ThreeCanvas + ShoppingCart3DStage + GiftBox3DStage    */
+/* ========================================================================== */
+
+const CameraRig: React.FC<{ targetY: number }> = ({ targetY }) => {
+  const { camera } = useThree();
+  useLayoutEffect(() => {
+    camera.lookAt(0, targetY, 0);
+    camera.updateProjectionMatrix();
+  }, [camera, targetY]);
+  return null;
+};
+
+export interface HookCart3DStageProps {
+  products: HookCartProductSpec[];
+  giftBoxDropFrame?: number;
+  giftBoxOpenStartFrame?: number;
+  giftBoxOpenEndFrame?: number;
+  frameFinish?: 'chrome' | 'matte-obsidian' | 'champagne-steel';
+}
+
+export const HookCart3DStage: React.FC<HookCart3DStageProps> = ({
+  products,
+  giftBoxDropFrame = 44,
+  giftBoxOpenStartFrame = 60,
+  giftBoxOpenEndFrame = 82,
+  frameFinish = 'chrome',
+}) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height, durationInFrames } = useVideoConfig();
+  const aspect = width / Math.max(1, height);
+  const isSquare = aspect > 0.9;
+  const isFourFive = aspect > 0.7 && !isSquare;
+  const isCompact = isSquare || isFourFive;
+
+  // Gentle cart roll-in & continuous subtle 3D orbit so chrome wires shimmer
+  const rollIn = spring({
+    frame,
+    fps,
+    config: { damping: 16, stiffness: 110, mass: 1.0 },
+  });
+  const cartX = interpolate(rollIn, [0, 1], [-0.45, 0]);
+  const cartYaw =
+    interpolate(rollIn, [0, 1], [-0.32, 0.24]) +
+    Math.sin((frame / durationInFrames) * Math.PI * 1.5) * 0.08;
+  const cartProgress = interpolate(frame, [0, durationInFrames], [0, 0.65], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  // GiftBox3DStage drop + bounce + lid reveal
+  const giftLocalF = frame - giftBoxDropFrame;
+  const giftDrop = spring({
+    frame: Math.max(0, giftLocalF),
+    fps,
+    config: { damping: 10, stiffness: 190, mass: 0.85 },
+  });
+  const giftY = interpolate(giftDrop, [0, 1], [1.45, 0.08]);
+  const giftRotY = interpolate(giftDrop, [0, 1], [-0.45, -0.14]);
+  const baseLidOpen = interpolate(
+    frame,
+    [giftBoxOpenStartFrame, giftBoxOpenEndFrame],
+    [0, 0.86],
+    {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.back(1.35)),
+    }
+  );
+  // Subtle alive breathing oscillation once lid has finished opening
+  const lidBreath =
+    frame >= giftBoxOpenEndFrame
+      ? Math.sin(((frame - giftBoxOpenEndFrame) / fps) * 2.2) * 0.05
+      : 0;
+  const lidOpen = Math.min(1, Math.max(0, baseLidOpen + lidBreath));
+  // Rise the -50% red envelope stack smoothly as the lid opens
+  const giftRiseProgress = interpolate(
+    frame,
+    [giftBoxOpenStartFrame, giftBoxOpenEndFrame],
+    [0.2, 1.0],
+    {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    }
+  );
+
+  const stageStyle = useMemo<React.CSSProperties>(
+    () => ({
+      position: 'absolute',
+      inset: 0,
+      width,
+      height,
+      pointerEvents: 'none',
+    }),
+    [width, height]
+  );
+
+  const resolvedCartScale = isSquare ? 0.78 : isFourFive ? 0.9 : 1.08;
+  const resolvedCartY = isSquare ? -0.92 : isFourFive ? -0.88 : -0.78;
+  const resolvedCamZ = isSquare ? 3.5 : isFourFive ? 3.25 : 3.05;
+
+  return (
+    <div style={stageStyle}>
+      <ThreeCanvas
+        width={width}
+        height={height}
+        camera={{ fov: 32, position: [0.42, isCompact ? 1.08 : 1.24, resolvedCamZ], near: 0.05, far: 40 }}
+        gl={{ alpha: true, antialias: true }}
+        shadows
+        style={{ width, height }}
+      >
+        <CameraRig targetY={isSquare ? -0.22 : isFourFive ? -0.18 : -0.12} />
+
+        {/* Deterministic studio lighting rig (zero external HDRI fetch) */}
+        <ambientLight intensity={0.85} color="#FFF8F2" />
+        <hemisphereLight args={['#FFFFFF', '#FFCAA8', 0.9]} />
+        <directionalLight
+          position={[2.8, 4.4, 3.2]}
+          intensity={2.2}
+          color="#FFFFFF"
+          castShadow
+          shadow-mapSize-width={1024}
+          shadow-mapSize-height={1024}
+        />
+        <directionalLight position={[-2.6, 2.4, -1.8]} intensity={1.15} color="#E6F1FF" />
+        <pointLight position={[0.4, 1.4, 1.6]} intensity={1.1} color="#FFD2BB" />
+        <pointLight position={[0.0, 0.9, -0.8]} intensity={0.9} color="#FF9E44" />
+
+        {/* Primary 3D Shopping Cart Stage framed below SingleHookBanner */}
+        <ShoppingCart3DStage
+          progress={cartProgress}
+          frameFinish={frameFinish}
+          showFloorShadow
+          position={[cartX, resolvedCartY, 0]}
+          rotation={[0, cartYaw, 0]}
+          scale={resolvedCartScale}
+        >
+          {/* Layer 2: Staggered PNG product cutouts strictly inside basket sandwich */}
+          {products.map((spec, idx) => (
+            <CartProductCutout3D key={`${spec.assetPath}-${idx}`} spec={spec} />
+          ))}
+
+          {/* Layer 2: 3D Gift Box with moving inner lid logo & rising -50% red envelopes */}
+          {giftLocalF >= 0 ? (
+            <GiftBox3DStage
+              progress={giftRiseProgress}
+              productRiseHeight={0.48}
+              lidOpenProgress={lidOpen}
+              lidInnerLogoUrl={staticFile(KFM_ASSETS.logoWide)}
+              lidInnerLogoWidthRatio={0.88}
+              boxColor="#FFFFFF"
+              linerColor={KFM_BRAND.logoBgOrange}
+              ribbonColor="#FF7600"
+              position={[0.01, giftY, 0.20]}
+              rotation={[0, giftRotY, 0]}
+              scale={0.115}
+            >
+              <RedEnvelope3DStack />
+            </GiftBox3DStage>
+          ) : null}
+        </ShoppingCart3DStage>
+      </ThreeCanvas>
+    </div>
+  );
+};
+
+/* ========================================================================== */
+/* 5. ReceiptBillOverlay — Thermal paper receipt gliding over cart upper rim  */
+/* ========================================================================== */
+
+export interface ReceiptLineItem {
+  label: string;
+  price: string;
+}
+
+export interface ReceiptBillOverlayProps {
+  title?: string;
+  items: ReceiptLineItem[];
+  highlightLabel: string;
+  highlightValue: string;
+  delayFrames?: number;
+  tiltDeg?: number;
+  rightOffset?: number;
+  topOffset?: number;
+}
+
+export const ReceiptBillOverlay: React.FC<ReceiptBillOverlayProps> = ({
+  title = 'KINGFOODMART · ĐẠI TIỆC',
+  items,
+  highlightLabel,
+  highlightValue,
+  delayFrames = 64,
+  tiltDeg = -4.2,
+  rightOffset = 34,
+  topOffset = 800,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const localF = Math.max(0, frame - delayFrames);
+  if (frame < delayFrames) return null;
+
+  const glide = spring({
+    frame: localF,
+    fps,
+    config: { damping: 14, stiffness: 165, mass: 0.85 },
+  });
+  const translateX = interpolate(glide, [0, 1], [320, 0]);
+  const translateY = interpolate(glide, [0, 1], [-52, 0]);
+  const rotate = interpolate(glide, [0, 1], [tiltDeg + 9, tiltDeg]);
+  const opacity = interpolate(glide, [0, 0.25, 1], [0, 1, 1]);
+
+  // Subtle breathing float once settled
+  const breathY = Math.sin((localF / fps) * Math.PI * 1.6) * 2.5;
+
+  // Build crisp serrated thermal paper bottom edge SVG
+  const width = 448;
+  const tooth = 16;
+  const teethCount = Math.floor(width / tooth);
+  const zigPoints = Array.from({ length: teethCount + 1 }, (_, i) => {
+    const x = (i * width) / teethCount;
+    const y = i % 2 === 0 ? 0 : 12;
+    return `${x.toFixed(1)},${y}`;
+  }).join(' ');
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        right: rightOffset,
+        top: topOffset,
+        width,
+        zIndex: 32,
+        opacity,
+        transform: `translate(${translateX.toFixed(1)}px, ${(translateY + breathY).toFixed(1)}px) rotate(${rotate.toFixed(2)}deg)`,
+        transformOrigin: 'top right',
+        filter: 'drop-shadow(0 20px 30px rgba(45, 55, 72, 0.28))',
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: '#FFFDF7',
+          borderTopLeftRadius: 10,
+          borderTopRightRadius: 10,
+          padding: '18px 22px 14px',
+          border: '1.5px solid rgba(45, 55, 72, 0.08)',
+          borderBottom: 'none',
+          fontFamily: KFM_BRAND.fontFamily,
+          color: KFM_BRAND.textDark,
+        }}
+      >
+        {/* Receipt header */}
+        <div
+          style={{
+            fontSize: 17,
+            fontWeight: 900,
+            letterSpacing: 1.2,
+            color: KFM_BRAND.orangeAccent,
+            textAlign: 'center',
+            paddingBottom: 8,
+            borderBottom: '2px dashed rgba(45, 55, 72, 0.22)',
+          }}
+        >
+          {title}
+        </div>
+
+        {/* 2-3 compact deal lines */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, padding: '10px 0' }}>
+          {items.map((item, idx) => (
+            <div
+              key={idx}
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'baseline',
+                fontSize: 19,
+                fontWeight: 700,
+                color: KFM_BRAND.textDark,
+                gap: 8,
+              }}
+            >
+              <span
+                style={{
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {item.label}
+              </span>
+              <span
+                style={{
+                  fontVariantNumeric: 'tabular-nums',
+                  fontWeight: 800,
+                  color: KFM_BRAND.textMuted,
+                  flexShrink: 0,
+                }}
+              >
+                {item.price}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {/* Highlighted Giant Orange Discount Total */}
+        <div
+          style={{
+            borderTop: '2px dashed rgba(45, 55, 72, 0.22)',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            backgroundColor: '#FFF5EB',
+            margin: '0 -10px',
+            padding: '10px 12px',
+            borderRadius: 10,
+          }}
+        >
+          <div
+            style={{
+              fontSize: 17,
+              fontWeight: 900,
+              letterSpacing: 1.1,
+              color: KFM_BRAND.orangeAccent,
+              textTransform: 'uppercase',
+            }}
+          >
+            {highlightLabel}
+          </div>
+          <div
+            style={{
+              fontSize: 48,
+              fontWeight: 900,
+              letterSpacing: -1.5,
+              color: KFM_BRAND.orangePrimary,
+              lineHeight: 1.05,
+              fontVariantNumeric: 'tabular-nums',
+            }}
+          >
+            {highlightValue}
+          </div>
+        </div>
+      </div>
+
+      {/* Serrated thermal paper bottom edge */}
+      <svg
+        width={width}
+        height={13}
+        viewBox={`0 0 ${width} 13`}
+        style={{ display: 'block', marginTop: -1 }}
+      >
+        <polygon points={`0,0 ${width},0 ${zigPoints.split(' ').reverse().join(' ')}`} fill="#FFFDF7" />
+      </svg>
+    </div>
+  );
+};
+
+/* ========================================================================== */
+/* 6. HookCountdownClock3DStage — DigitalCountdownClock3D + Flash Sale PNGs   */
+/* ========================================================================== */
+
+export const HookCountdownClock3DStage: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps, width, height, durationInFrames } = useVideoConfig();
+  const aspect = width / Math.max(1, height);
+  const isSquare = aspect > 0.9;
+  const isFourFive = aspect > 0.7 && !isSquare;
+  const isCompact = isSquare || isFourFive;
+
+  const progress = interpolate(frame, [0, durationInFrames], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const initialSeconds = 15;
+  const countdownSpanSeconds = 12;
+  const urgentThresholdSec = 10;
+  const remainingSec = Math.max(0, Math.ceil(initialSeconds - progress * countdownSpanSeconds));
+  const isUrgent = remainingSec <= urgentThresholdSec;
+  const urgentPulse = isUrgent ? 0.5 + 0.5 * Math.sin(progress * countdownSpanSeconds * Math.PI * 3.5) : 0;
+
+  // Dramatic clock slam-in on frame 0..16
+  const enter = spring({
+    frame,
+    fps,
+    config: { damping: 12, stiffness: 170, mass: 0.9 },
+  });
+  const clockScaleBase = isSquare ? 0.28 : isFourFive ? 0.31 : 0.36;
+  const clockScale = clockScaleBase * interpolate(enter, [0, 1], [0.72, 1]) * (1 + urgentPulse * 0.03);
+  const clockY = isSquare ? -0.10 : isFourFive ? -0.12 : -0.02;
+  const clockYaw = interpolate(enter, [0, 1], [-0.28, -0.06]) + Math.sin(progress * Math.PI * 2) * 0.1;
+  const camZ = isSquare ? 4.2 : isFourFive ? 4.1 : 4.35;
+
+  const floatItems: Array<{
+    src: string;
+    alt: string;
+    style: React.CSSProperties;
+    delay: number;
+    baseRot: number;
+    ampY: number;
+  }> = [
+    {
+      src: KFM_PRODUCTS_PNG.power100Giat,
+      alt: 'Power100 Giặt',
+      delay: 10,
+      baseRot: -8,
+      ampY: 10,
+      style: isCompact
+        ? { left: 48, bottom: 54, width: 190 }
+        : { left: 46, bottom: 205, width: 235 },
+    },
+    {
+      src: KFM_PRODUCTS_PNG.power100RuaChen,
+      alt: 'Power100 Rửa Chén',
+      delay: 16,
+      baseRot: 9,
+      ampY: 10,
+      style: isCompact
+        ? { right: 48, bottom: 50, width: 175 }
+        : { right: 46, bottom: 200, width: 220 },
+    },
+    {
+      src: KFM_PRODUCTS_PNG.sotDauDam,
+      alt: 'Sốt dầu dấm',
+      delay: 22,
+      baseRot: -3,
+      ampY: 8,
+      style: isCompact
+        ? { left: '50%', bottom: 32, width: 140, marginLeft: -70 }
+        : { left: '50%', bottom: 165, width: 165, marginLeft: -82 },
+    },
+  ];
+
+  return (
+    <AbsoluteFill style={{ pointerEvents: 'none' }}>
+      {/* Central 3D Digital Countdown Clock */}
+      <ThreeCanvas
+        width={width}
+        height={height}
+        camera={{ fov: 32, position: [0.18, 0.22, camZ], near: 0.1, far: 40 }}
+        gl={{ alpha: true, antialias: true }}
+        shadows
+        style={{ position: 'absolute', inset: 0, width, height }}
+      >
+        <CameraRig targetY={0.18} />
+        <ambientLight intensity={0.7} color="#FFE8DF" />
+        <hemisphereLight args={['#FFFFFF', '#4A1818', 0.8]} />
+        <directionalLight
+          position={[3.2, 4.5, 4.0]}
+          intensity={2.4}
+          color="#FFF7F0"
+          castShadow
+          shadow-mapSize-width={1024}
+          shadow-mapSize-height={1024}
+        />
+        <directionalLight position={[-3.0, 2.0, -2.0]} intensity={1.4} color="#FF9E44" />
+        <pointLight
+          position={[0, 0.1, 2.2]}
+          intensity={isUrgent ? 2.4 + urgentPulse * 1.4 : 1.5}
+          color={isUrgent ? '#FF7600' : '#E53E3E'}
+        />
+
+        <DigitalCountdownClock3D
+          progress={progress}
+          initialSeconds={initialSeconds}
+          countdownSpanSeconds={countdownSpanSeconds}
+          format="MM:SS"
+          urgentThresholdSec={urgentThresholdSec}
+          accentColor="#E53E3E"
+          urgentColor="#FF7600"
+          ledIntensity={2.6}
+          chassisFinish="matte-obsidian"
+          badgeText="FLASH SALE 30/12"
+          floatAmplitude={0.045}
+          position={[0, clockY, 0]}
+          rotation={[0.08, clockYaw, 0]}
+          scale={clockScale}
+        />
+      </ThreeCanvas>
+
+      {/* Badge pill positioned cleanly BELOW the clock, zero overlap with bill or LED digits */}
+      <div
+        style={{
+          position: 'absolute',
+          left: '50%',
+          top: isSquare ? 428 : isFourFive ? 500 : 1298,
+          transform: `translateX(-50%) scale(${(1 + urgentPulse * 0.04).toFixed(3)})`,
+          backgroundColor: isUrgent ? KFM_BRAND.orangePrimary : KFM_BRAND.flashRed,
+          color: '#FFFFFF',
+          fontFamily: KFM_BRAND.fontFamily,
+          fontWeight: 900,
+          fontSize: isCompact ? 20 : 23,
+          letterSpacing: 1.6,
+          padding: '8px 24px',
+          borderRadius: 9999,
+          border: '3px solid #F4DE6A',
+          boxShadow: '0 8px 22px rgba(0, 0, 0, 0.35)',
+          zIndex: 19,
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {isUrgent ? 'SẮP HẾT GIỜ · FLASH SALE 30/12' : 'FLASH SALE 30/12 · 00:00'}
+      </div>
+
+      {/* Floating Flash Sale Product Cutouts pulsing with urgent rhythm */}
+      {floatItems.map((item) => {
+        const localF = Math.max(0, frame - item.delay);
+        const pop = spring({
+          frame: localF,
+          fps,
+          config: { damping: 11, stiffness: 190, mass: 0.78 },
+        });
+        const floatY = Math.sin((frame / fps) * Math.PI * 2.2 + item.delay) * item.ampY;
+        const scale = interpolate(pop, [0, 1], [0.4, 1]) * (1 + urgentPulse * 0.06);
+        const opacity = interpolate(frame, [item.delay, item.delay + 6], [0, 1], {
+          extrapolateLeft: 'clamp',
+          extrapolateRight: 'clamp',
+        });
+
+        return (
+          <div
+            key={item.alt}
+            style={{
+              position: 'absolute',
+              ...item.style,
+              zIndex: 18,
+              opacity,
+              transform: `translateY(${floatY.toFixed(1)}px) rotate(${item.baseRot}deg) scale(${scale.toFixed(3)})`,
+              filter: isUrgent
+                ? 'drop-shadow(0 18px 28px rgba(255, 118, 0, 0.48))'
+                : 'drop-shadow(0 18px 24px rgba(0, 0, 0, 0.45))',
+            }}
+          >
+            <Img
+              src={staticFile(item.src)}
+              style={{
+                width: '100%',
+                height: 'auto',
+                display: 'block',
+                objectFit: 'contain',
+              }}
+            />
+          </div>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/* ========================================================================== */
+/* 7. HookBasket3DStage — Orange ShoppingBasket3DStage (strictly bounded)     */
+/* ========================================================================== */
+
+export interface HookBasket3DStageProps {
+  products: HookCartProductSpec[];
+}
+
+export const HookBasket3DStage: React.FC<HookBasket3DStageProps> = ({ products }) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height, durationInFrames } = useVideoConfig();
+  const aspect = width / Math.max(1, height);
+  const isSquare = aspect > 0.9;
+  const isFourFive = aspect > 0.7 && !isSquare;
+  const isCompact = isSquare || isFourFive;
+
+  // Soft feathered radial contact shadow texture so basket sits grounded with no hard edge
+  const shadowTex = useMemo(() => {
+    const size = 256;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      const c = size / 2;
+      const grad = ctx.createRadialGradient(c, c, size * 0.08, c, c, c);
+      grad.addColorStop(0.0, 'rgba(6, 10, 32, 0.72)');
+      grad.addColorStop(0.42, 'rgba(6, 10, 32, 0.42)');
+      grad.addColorStop(0.76, 'rgba(6, 10, 32, 0.14)');
+      grad.addColorStop(1.0, 'rgba(6, 10, 32, 0.0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+    }
+    const tex = new THREE.CanvasTexture(canvas);
+    tex.colorSpace = THREE.NoColorSpace;
+    tex.needsUpdate = true;
+    return tex;
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      shadowTex.dispose();
+    };
+  }, [shadowTex]);
+
+  const enter = spring({
+    frame,
+    fps,
+    config: { damping: 14, stiffness: 120, mass: 0.95 },
+  });
+  const basketX = interpolate(enter, [0, 1], [-0.28, 0]);
+  const basketYaw =
+    interpolate(enter, [0, 1], [-0.4, 0.24]) +
+    Math.sin((frame / durationInFrames) * Math.PI * 1.6) * 0.1;
+
+  // Handles lift and gently bounce with the rhythm
+  const handleOpen = Math.min(
+    1,
+    Math.max(
+      0.2,
+      interpolate(frame, [0, 26, 52, 78, durationInFrames], [0.28, 0.9, 0.72, 0.92, 0.84], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      })
+    )
+  );
+  const basketProgress = interpolate(frame, [0, durationInFrames], [0.1, 0.85], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  const resolvedScale = isSquare ? 0.72 : isFourFive ? 0.8 : 0.92;
+  const resolvedY = isSquare ? -0.18 : isFourFive ? -0.16 : -0.14;
+  const resolvedCamZ = isSquare ? 1.95 : isFourFive ? 1.85 : 1.72;
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        width,
+        height,
+        pointerEvents: 'none',
+      }}
+    >
+      <ThreeCanvas
+        width={width}
+        height={height}
+        camera={{
+          fov: 32,
+          position: [0.2, isCompact ? 0.62 : 0.74, resolvedCamZ],
+          near: 0.05,
+          far: 20,
+        }}
+        gl={{ alpha: true, antialias: true }}
+        shadows
+        style={{ width, height }}
+      >
+        <CameraRig targetY={isCompact ? 0.12 : 0.18} />
+
+        {/* Warm daylight retail lighting to make orange basket pop against store photo */}
+        <ambientLight intensity={0.95} color="#FFF8F2" />
+        <hemisphereLight args={['#FFFFFF', '#FFCAA8', 0.95]} />
+        <directionalLight
+          position={[2.2, 3.6, 2.8]}
+          intensity={2.2}
+          color="#FFFFFF"
+          castShadow
+          shadow-mapSize-width={1024}
+          shadow-mapSize-height={1024}
+          shadow-camera-near={0.5}
+          shadow-camera-far={12}
+          shadow-camera-left={-1.0}
+          shadow-camera-right={1.0}
+          shadow-camera-top={1.0}
+          shadow-camera-bottom={-1.0}
+          shadow-radius={4}
+        />
+        <directionalLight position={[-2.0, 1.8, -1.6]} intensity={1.1} color="#E6F1FF" />
+        <pointLight position={[0.2, 0.9, 1.1]} intensity={1.0} color="#FFE4CC" />
+
+        {/* Real directional shadow catcher plane anchored beneath the basket */}
+        <mesh
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[basketX, resolvedY - 0.002, 0]}
+          receiveShadow
+        >
+          <planeGeometry args={[1.6, 1.6]} />
+          <shadowMaterial transparent opacity={0.42} color="#090D24" />
+        </mesh>
+
+        {/* Soft feathered ambient contact shadow anchored directly under basket base */}
+        <mesh
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[basketX, resolvedY - 0.001, 0.02]}
+          scale={[0.56 * resolvedScale, 0.40 * resolvedScale, 1]}
+        >
+          <planeGeometry args={[1.25, 1.25]} />
+          <meshBasicMaterial
+            map={shadowTex}
+            transparent
+            opacity={0.85}
+            depthWrite={false}
+          />
+        </mesh>
+
+        <ShoppingBasket3DStage
+          basketColor={KFM_BRAND.orangePrimary}
+          accentColor="#FFFFFF"
+          handleFinish="tpe-matte"
+          progress={basketProgress}
+          handleOpenProgress={handleOpen}
+          rotateXDeg={18}
+          position={[basketX, resolvedY, 0]}
+          rotation={[0, basketYaw, 0]}
+          scale={resolvedScale}
+        >
+          {products.map((spec, idx) => (
+            <CartProductCutout3D
+              key={`basket-${spec.assetPath}-${idx}`}
+              spec={{ ...spec, maxWidth: Math.min(spec.maxWidth ?? 0.14, 0.14) }}
+              xClamp={0.08}
+              zClamp={0.06}
+              dropFromY={0.72}
+            />
+          ))}
+        </ShoppingBasket3DStage>
+      </ThreeCanvas>
+    </div>
+  );
+};
+
+/* ========================================================================== */
+/* 8. HookGiftHero3DStage — Giant GiftBox3DStage + RedEnvelope3DStack         */
+/* ========================================================================== */
+
+export interface HookGiftHero3DStageProps {
+  openStartFrame?: number;
+  openEndFrame?: number;
+}
+
+export const HookGiftHero3DStage: React.FC<HookGiftHero3DStageProps> = ({
+  openStartFrame = 22,
+  openEndFrame = 48,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps, width, height, durationInFrames } = useVideoConfig();
+  const aspect = width / Math.max(1, height);
+  const isSquare = aspect > 0.9;
+  const isFourFive = aspect > 0.7 && !isSquare;
+  const isCompact = isSquare || isFourFive;
+
+  // Closed anticipation shake during f0..openStartFrame
+  const isAnticipating = frame < openStartFrame;
+  const shakeRamp = interpolate(frame, [0, openStartFrame], [0.2, 1.0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const wobbleZ = isAnticipating ? Math.sin(frame * 1.45) * 0.055 * shakeRamp : 0;
+  const wobbleY = isAnticipating ? Math.abs(Math.sin(frame * 1.9)) * 0.03 * shakeRamp : 0;
+
+  // Dramatic spring lid burst (0 -> 0.92)
+  const baseLidOpen = interpolate(
+    frame,
+    [openStartFrame, openEndFrame],
+    [0, 0.92],
+    {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.back(1.4)),
+    }
+  );
+  const lidBreath =
+    frame >= openEndFrame
+      ? Math.sin(((frame - openEndFrame) / fps) * 2.4) * 0.035
+      : 0;
+  const lidOpenProgress = Math.min(1, Math.max(0, baseLidOpen + lidBreath));
+
+  // Push the -50% red envelope stack high above the box rim
+  const envelopeProgress = interpolate(
+    frame,
+    [openStartFrame, openEndFrame + 10],
+    [0.08, 1.0],
+    {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.cubic),
+    }
+  );
+
+  // Subtle hero rotation
+  const boxYaw =
+    interpolate(frame, [0, durationInFrames], [-0.28, 0.2], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+
+  const resolvedScale = isSquare ? 0.34 : isFourFive ? 0.38 : 0.42;
+  const resolvedY = isSquare ? -0.46 : isFourFive ? -0.42 : -0.58;
+  const camZ = isSquare ? 4.35 : isFourFive ? 4.25 : 4.45;
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        inset: 0,
+        width,
+        height,
+        pointerEvents: 'none',
+      }}
+    >
+      <ThreeCanvas
+        width={width}
+        height={height}
+        camera={{
+          fov: 32,
+          position: [0.35, isCompact ? 1.2 : 1.38, camZ],
+          near: 0.1,
+          far: 40,
+        }}
+        gl={{ alpha: true, antialias: true }}
+        shadows
+        style={{ width, height }}
+      >
+        <CameraRig targetY={isCompact ? 0.34 : 0.46} />
+
+        <ambientLight intensity={0.9} color="#FFF8F0" />
+        <hemisphereLight args={['#FFFFFF', '#FFCAA8', 0.9]} />
+        <directionalLight
+          position={[3.0, 4.8, 3.6]}
+          intensity={2.3}
+          color="#FFFFFF"
+          castShadow
+          shadow-mapSize-width={1024}
+          shadow-mapSize-height={1024}
+        />
+        <directionalLight position={[-2.6, 2.2, -1.8]} intensity={1.2} color="#FFE8B5" />
+        <pointLight position={[0, 1.0, 1.8]} intensity={1.2} color="#FF9E44" />
+
+        <GiftBox3DStage
+          progress={envelopeProgress}
+          productRiseHeight={0.72}
+          lidOpenProgress={lidOpenProgress}
+          lidInnerLogoUrl={staticFile(KFM_ASSETS.logoWide)}
+          lidInnerLogoWidthRatio={0.86}
+          boxColor="#FFFFFF"
+          linerColor={KFM_BRAND.logoBgOrange}
+          ribbonColor={KFM_BRAND.orangePrimary}
+          position={[0, resolvedY + wobbleY, 0]}
+          rotation={[0, boxYaw, wobbleZ]}
+          scale={resolvedScale}
+        >
+          <RedEnvelope3DStack yOffset={0.1} scale={1.08} />
+        </GiftBox3DStage>
+      </ThreeCanvas>
+    </div>
+  );
+};
+
+========================================
+FILE: ./src/campaigns/kingfoodmart_dai_tiec/HookClips.tsx
+========================================
+
+import React from 'react';
+import {
+  AbsoluteFill,
+  Easing,
+  Img,
+  interpolate,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import { BlurZoomTransition } from '../../lego/motion/BlurZoomTransition';
+import { HandheldShake } from '../../lego/motion/HandheldShake';
+import { ShutterFlash } from '../../lego/motion/ShutterFlash';
+import {
+  ConfettiRibbon2D,
+  FireworkBurst2D,
+  SparkleStar2D,
+} from '../../lego/motion/festive2d';
+import { PromoKineticBanner, type BannerThemeTokens } from '../../lego/banner';
+import { DEFAULT_SAFE_ZONE_INSETS } from '../../lego/motion/safeZones';
+import {
+  KFM_ASSETS,
+  KFM_BANNER_THEME,
+  KFM_BRAND,
+  KFM_FLASH_BANNER_THEME,
+  KFM_PRODUCTS_PNG,
+} from './brand';
+import {
+  KFM_SAFE_9X16,
+  KfmMotionBackground,
+  KfmTopBrandHeader,
+} from './CampaignPrimitives';
+import {
+  HookBasket3DStage,
+  HookCart3DStage,
+  HookCountdownClock3DStage,
+  HookGiftHero3DStage,
+  ReceiptBillOverlay,
+  type HookCartProductSpec,
+  type ReceiptLineItem,
+} from './Hook3DComponents';
+
+/* ========================================================================== */
+/* Shared 7-item PNG Cart Layouts (strictly behind front wire grille z=+0.42) */
+/* ========================================================================== */
+
+const CART_LAYOUT_A: HookCartProductSpec[] = [
+  { assetPath: KFM_PRODUCTS_PNG.gaoSt25, x: -0.09, z: -0.22, height: 0.44, maxWidth: 0.22, baseY: 0.08, tiltZ: -0.06, rotationY: 0.06, dropStartFrame: 12 },
+  { assetPath: KFM_PRODUCTS_PNG.power100Giat, x: 0.09, z: -0.20, height: 0.42, maxWidth: 0.22, baseY: 0.08, tiltZ: 0.07, rotationY: -0.08, dropStartFrame: 16 },
+  { assetPath: KFM_PRODUCTS_PNG.chaGioHaiSan, x: -0.02, z: -0.12, height: 0.29, maxWidth: 0.22, baseY: 0.14, tiltZ: -0.04, rotationY: 0.04, dropStartFrame: 20 },
+  { assetPath: KFM_PRODUCTS_PNG.tomTheNon, x: 0.09, z: -0.06, height: 0.27, maxWidth: 0.22, baseY: 0.10, tiltZ: 0.07, rotationY: -0.05, dropStartFrame: 24 },
+  { assetPath: KFM_PRODUCTS_PNG.caSaba, x: -0.10, z: -0.08, height: 0.36, maxWidth: 0.22, baseY: 0.06, tiltZ: -0.08, rotationY: 0.08, dropStartFrame: 28 },
+  { assetPath: KFM_PRODUCTS_PNG.nuocMam, x: 0.10, z: 0.18, height: 0.38, maxWidth: 0.22, baseY: 0.04, tiltZ: 0.06, rotationY: -0.06, dropStartFrame: 32 },
+  { assetPath: KFM_PRODUCTS_PNG.sotDauDam, x: -0.08, z: 0.22, height: 0.31, maxWidth: 0.22, baseY: 0.05, tiltZ: -0.06, rotationY: 0.05, dropStartFrame: 36 },
+];
+
+const CART_LAYOUT_B: HookCartProductSpec[] = [
+  { assetPath: KFM_PRODUCTS_PNG.power100RuaChen, x: -0.09, z: -0.22, height: 0.42, maxWidth: 0.22, baseY: 0.08, tiltZ: -0.06, rotationY: 0.05, dropStartFrame: 12 },
+  { assetPath: KFM_PRODUCTS_PNG.haCaoMuc, x: 0.09, z: -0.20, height: 0.40, maxWidth: 0.22, baseY: 0.09, tiltZ: 0.05, rotationY: -0.06, dropStartFrame: 16 },
+  { assetPath: KFM_PRODUCTS_PNG.xucXichUcGa, x: -0.01, z: -0.12, height: 0.36, maxWidth: 0.22, baseY: 0.12, tiltZ: 0.04, rotationY: 0.02, dropStartFrame: 20 },
+  { assetPath: KFM_PRODUCTS_PNG.gaMuoi, x: 0.09, z: -0.06, height: 0.34, maxWidth: 0.22, baseY: 0.08, tiltZ: 0.07, rotationY: -0.05, dropStartFrame: 24 },
+  { assetPath: KFM_PRODUCTS_PNG.chanGioHeo, x: -0.10, z: -0.08, height: 0.33, maxWidth: 0.22, baseY: 0.08, tiltZ: -0.08, rotationY: 0.07, dropStartFrame: 28 },
+  { assetPath: KFM_PRODUCTS_PNG.mayonnaiseSimply, x: 0.10, z: 0.18, height: 0.32, maxWidth: 0.22, baseY: 0.05, tiltZ: 0.06, rotationY: -0.04, dropStartFrame: 32 },
+  { assetPath: KFM_PRODUCTS_PNG.sotDauDam, x: -0.09, z: 0.22, height: 0.31, maxWidth: 0.22, baseY: 0.05, tiltZ: -0.06, rotationY: 0.06, dropStartFrame: 36 },
+];
+
+/**
+ * Compact layout for ShoppingBasket3DStage (`Basket_ProductSlot`).
+ * Strictly bounded: maxWidth <= 0.14m, x ∈ [-0.08, +0.08], z ∈ [-0.06, +0.06]
+ * so zero items ever clip or pierce the flared orange basket walls.
+ */
+const BASKET_LAYOUT_C: HookCartProductSpec[] = [
+  { assetPath: KFM_PRODUCTS_PNG.gaoSt25, x: 0.06, z: -0.06, height: 0.23, maxWidth: 0.13, baseY: 0.02, tiltZ: 0.05, rotationY: -0.05, dropStartFrame: 12 },
+  { assetPath: KFM_PRODUCTS_PNG.haCaoMuc, x: -0.06, z: -0.05, height: 0.22, maxWidth: 0.13, baseY: 0.03, tiltZ: -0.05, rotationY: 0.05, dropStartFrame: 16 },
+  { assetPath: KFM_PRODUCTS_PNG.caSaba, x: -0.01, z: -0.01, height: 0.21, maxWidth: 0.135, baseY: 0.04, tiltZ: -0.04, rotationY: 0.03, dropStartFrame: 20 },
+  { assetPath: KFM_PRODUCTS_PNG.tomTheNon, x: 0.07, z: 0.02, height: 0.18, maxWidth: 0.125, baseY: 0.03, tiltZ: 0.06, rotationY: -0.04, dropStartFrame: 24 },
+  { assetPath: KFM_PRODUCTS_PNG.chaGioHaiSan, x: -0.07, z: 0.03, height: 0.18, maxWidth: 0.125, baseY: 0.03, tiltZ: -0.06, rotationY: 0.05, dropStartFrame: 28 },
+  { assetPath: KFM_PRODUCTS_PNG.nuocMam, x: 0.02, z: 0.055, height: 0.21, maxWidth: 0.115, baseY: 0.015, tiltZ: 0.04, rotationY: -0.04, dropStartFrame: 32 },
+];
+
+export type HookStageMode = 'cart' | 'clock' | 'basket' | 'gift-hero';
+export type HookBgMode = 'cream' | 'flash-crimson' | 'store-soft' | 'festive-mai' | 'store-warm';
+
+const StorePhotoBackground: React.FC<{
+  zoomEnd: number;
+  variant: 'soft' | 'warm';
+}> = ({ zoomEnd, variant }) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const scale = interpolate(frame, [0, durationInFrames], [1.0, zoomEnd], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
+  const scrimGradient =
+    variant === 'soft'
+      ? 'linear-gradient(180deg, rgba(255, 210, 187, 0.08) 0%, rgba(255, 210, 187, 0.14) 55%, rgba(255, 210, 187, 0.22) 100%)'
+      : 'linear-gradient(180deg, rgba(255, 232, 210, 0.12) 0%, rgba(255, 210, 187, 0.18) 55%, rgba(255, 210, 187, 0.26) 100%)';
+
+  return (
+    <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: KFM_BRAND.bgCampaign }}>
+      {/* Same warm cream/orange animated campaign background as Hook 01 */}
+      <KfmMotionBackground showConfetti={false} sunburstOpacity={0.14} dotOpacity={0.08} />
+      {/* Transparent-sky Kingfoodmart storefront PNG cutout layered above the warm BG */}
+      <Img
+        src={staticFile(KFM_ASSETS.storeCutoutPng)}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          objectPosition: 'center bottom',
+          transform: `scale(${scale.toFixed(4)})`,
+          transformOrigin: 'center bottom',
+        }}
+      />
+      <AbsoluteFill style={{ background: scrimGradient, pointerEvents: 'none' }} />
+    </AbsoluteFill>
+  );
+};
+
+const FlashCrimsonBackground: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const progress = frame / Math.max(1, durationInFrames);
+  const pulse = 0.5 + 0.5 * Math.sin(progress * Math.PI * 8);
+
+  return (
+    <AbsoluteFill
+      style={{
+        background: `radial-gradient(circle at 50% 60%, #E53E3E 0%, #B82818 46%, #2D3748 100%)`,
+        overflow: 'hidden',
+      }}
+    >
+      {/* Subtle urgent energy halo behind the 3D LED clock */}
+      <AbsoluteFill
+        style={{
+          background: `radial-gradient(circle at 50% 58%, rgba(255, 118, 0, ${(0.22 + pulse * 0.22).toFixed(3)}) 0%, rgba(229, 62, 62, 0.12) 38%, rgba(0, 0, 0, 0) 68%)`,
+        }}
+      />
+      {/* Diagonal racing stripes accent */}
+      <AbsoluteFill
+        style={{
+          opacity: 0.08,
+          backgroundImage:
+            'repeating-linear-gradient(-45deg, #FFFFFF 0px, #FFFFFF 12px, transparent 12px, transparent 36px)',
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
+
+export interface KfmHookConfig {
+  idPrefix: string;
+  lanternLabel: string;
+  eyebrow: string;
+  mainText: string;
+  voucherText: string;
+  numberFontSize?: number;
+  accentColor: string;
+  bannerTheme?: BannerThemeTokens;
+  frameFinish?: 'chrome' | 'matte-obsidian' | 'champagne-steel';
+  stageMode?: HookStageMode;
+  bgMode?: HookBgMode;
+  products: HookCartProductSpec[];
+  billTitle: string;
+  billItems: ReceiptLineItem[];
+  billHighlightLabel: string;
+  billHighlightValue: string;
+  billDelayFrames?: number;
+  billTopOffset?: number;
+  burstStartFrame?: number;
+  shakeSeed?: number;
+}
+
+const KfmHook3DTemplate: React.FC<KfmHookConfig> = ({
+  idPrefix,
+  lanternLabel,
+  eyebrow,
+  mainText,
+  voucherText,
+  numberFontSize,
+  accentColor,
+  bannerTheme = KFM_BANNER_THEME,
+  frameFinish = 'chrome',
+  stageMode = 'cart',
+  bgMode = 'cream',
+  products,
+  billTitle,
+  billItems,
+  billHighlightLabel,
+  billHighlightValue,
+  billDelayFrames = 64,
+  billTopOffset,
+  burstStartFrame = 62,
+  shakeSeed = 2026,
+}) => {
+  const frame = useCurrentFrame();
+  const { width, height, durationInFrames } = useVideoConfig();
+  const aspect = width / Math.max(1, height);
+  const isSquare = aspect > 0.9;
+  const isFourFive = aspect > 0.7 && !isSquare;
+  const isCompact = isSquare || isFourFive;
+  const safeInsets = isSquare
+    ? DEFAULT_SAFE_ZONE_INSETS['1:1']
+    : isFourFive
+      ? DEFAULT_SAFE_ZONE_INSETS['4:5']
+      : KFM_SAFE_9X16;
+  const safeWidth = width - safeInsets.left - safeInsets.right;
+
+  // Subtle camera punch triggered by 3D number slam (f7..f16) & hero reveal (burstStartFrame)
+  const shakeSlam = interpolate(frame, [6, 7, 17], [0, 12, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const shakeReveal = interpolate(
+    frame,
+    [burstStartFrame - 2, burstStartFrame, burstStartFrame + 10],
+    [0, stageMode === 'gift-hero' ? 11 : 7, 0],
+    {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    }
+  );
+  const shakeIntensity = Math.max(shakeSlam, shakeReveal);
+  const shakeRotation = shakeIntensity * 0.06;
+
+  // Exit BlurZoomTransition handoff over last 12 frames (f93..f105)
+  const exitBlurProgress = interpolate(frame, [durationInFrames - 12, durationInFrames], [0, 0.46], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: Easing.in(Easing.cubic),
+  });
+
+  const resolvedBillTop =
+    billTopOffset ?? (isSquare ? 430 : isFourFive ? 500 : 640);
+
+  const stageContent = (
+    <AbsoluteFill
+      style={{
+        fontFamily: KFM_BRAND.fontFamily,
+        color: KFM_BRAND.textDark,
+        overflow: 'hidden',
+      }}
+    >
+      {/* Distinct per-hook background layer */}
+      {bgMode === 'flash-crimson' ? (
+        <FlashCrimsonBackground />
+      ) : bgMode === 'store-soft' ? (
+        <StorePhotoBackground zoomEnd={1.07} variant="soft" />
+      ) : bgMode === 'store-warm' ? (
+        <StorePhotoBackground zoomEnd={1.06} variant="warm" />
+      ) : bgMode === 'festive-mai' ? (
+        <KfmMotionBackground
+          showConfetti={false}
+          showFestiveBg
+          festiveBgOpacity={0.86}
+          sunburstOpacity={0.16}
+          dotOpacity={0.06}
+        />
+      ) : (
+        <KfmMotionBackground showConfetti={false} sunburstOpacity={0.14} dotOpacity={0.08} />
+      )}
+
+      {/* Distinct 3D Hero Stage */}
+      {stageMode === 'clock' ? (
+        <HookCountdownClock3DStage />
+      ) : stageMode === 'basket' ? (
+        <HookBasket3DStage products={products} />
+      ) : stageMode === 'gift-hero' ? (
+        <HookGiftHero3DStage openStartFrame={22} openEndFrame={48} />
+      ) : (
+        <HookCart3DStage
+          products={products}
+          giftBoxDropFrame={44}
+          giftBoxOpenStartFrame={60}
+          giftBoxOpenEndFrame={82}
+          frameFinish={frameFinish}
+        />
+      )}
+
+      {/* Festive 2D Sparkles & Fireworks bursting on reveal */}
+      <FireworkBurst2D
+        size={stageMode === 'gift-hero' ? 300 : 250}
+        color={bgMode === 'flash-crimson' ? KFM_BRAND.discountBg : KFM_BRAND.orangePrimary}
+        secondaryColor={bgMode === 'flash-crimson' ? '#FFFFFF' : KFM_BRAND.discountBg}
+        delayFrames={burstStartFrame}
+        periodFrames={30}
+        loop={false}
+        style={{ position: 'absolute', top: stageMode === 'gift-hero' ? 760 : 820, left: 100, zIndex: 24 }}
+      />
+      <FireworkBurst2D
+        size={stageMode === 'gift-hero' ? 280 : 230}
+        color={KFM_BRAND.flashRed}
+        secondaryColor={KFM_BRAND.discountBg}
+        delayFrames={burstStartFrame + 4}
+        periodFrames={30}
+        loop={false}
+        style={{ position: 'absolute', top: stageMode === 'gift-hero' ? 720 : 780, right: 120, zIndex: 24 }}
+      />
+      <SparkleStar2D
+        size={62}
+        color={KFM_BRAND.discountBg}
+        delayFrames={burstStartFrame - 2}
+        style={{ position: 'absolute', top: 860, left: 320, zIndex: 26 }}
+      />
+      <SparkleStar2D
+        size={50}
+        color="#FFFFFF"
+        delayFrames={burstStartFrame + 3}
+        style={{ position: 'absolute', top: 920, left: 540, zIndex: 26 }}
+      />
+      <SparkleStar2D
+        size={58}
+        color={KFM_BRAND.orangePrimary}
+        delayFrames={burstStartFrame + 6}
+        style={{ position: 'absolute', top: 800, left: 430, zIndex: 26 }}
+      />
+
+      {/* Confetti burst synced to reveal */}
+      {frame >= burstStartFrame - 2 ? (
+        <ConfettiRibbon2D
+          count={stageMode === 'gift-hero' ? 32 : 26}
+          colors={[KFM_BRAND.orangePrimary, KFM_BRAND.discountBg, '#FFFFFF', KFM_BRAND.flashRed]}
+          opacity={0.74}
+        />
+      ) : null}
+
+      {/* Strict Safe Zone Header + Single Hook Banner */}
+      <div
+        style={{
+          position: 'absolute',
+          left: safeInsets.left,
+          right: safeInsets.right,
+          top: safeInsets.top,
+          zIndex: 20,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: isCompact ? 10 : 14,
+        }}
+      >
+        {/* Horizontal KINGFOODmart top brand bar */}
+        <KfmTopBrandHeader
+          lanternLabel={lanternLabel}
+          lanternBgColor={accentColor}
+          delayFrames={0}
+          animateWipe
+        />
+
+        {/* Multi-layer PromoKineticBanner (explosive_slam on 9:16, compact_feed on 4:5/1:1) */}
+        <PromoKineticBanner
+          eyebrow={eyebrow}
+          mainText={mainText}
+          voucherText={voucherText}
+          mainFontSize={isSquare ? 56 : isFourFive ? 68 : numberFontSize}
+          preset={isCompact ? 'compact_feed' : 'explosive_slam'}
+          theme={bannerTheme}
+          maxWidth={safeWidth}
+          delayFrames={2}
+          exitStartFrame={durationInFrames - 12}
+          exitDurationFrames={12}
+          idPrefix={idPrefix}
+        />
+      </div>
+
+      {/* Tilted Thermal Receipt Bill gliding lightly over the upper rim */}
+      <ReceiptBillOverlay
+        title={billTitle}
+        items={billItems}
+        highlightLabel={billHighlightLabel}
+        highlightValue={billHighlightValue}
+        delayFrames={billDelayFrames}
+        tiltDeg={-4.2}
+        rightOffset={isCompact ? 28 : 40}
+        topOffset={resolvedBillTop}
+      />
+
+      {/* Opening ShutterFlash & subtle reveal flash */}
+      <ShutterFlash
+        progress={frame / durationInFrames}
+        flashAt={0}
+        flashWidth={0.06}
+        peakOpacity={0.62}
+        flashColor="#FFFFFF"
+      />
+      <ShutterFlash
+        progress={frame / durationInFrames}
+        flashAt={burstStartFrame / durationInFrames}
+        flashWidth={0.04}
+        peakOpacity={0.36}
+        flashColor="#FFF3E0"
+      />
+    </AbsoluteFill>
+  );
+
+  return (
+    <BlurZoomTransition
+      progress={exitBlurProgress}
+      backgroundColor={bgMode === 'flash-crimson' ? '#2D3748' : KFM_BRAND.bgCampaign}
+    >
+      <HandheldShake
+        progress={frame / durationInFrames}
+        intensity={shakeIntensity}
+        rotationIntensityDeg={shakeRotation}
+        frequency={18}
+        seed={shakeSeed}
+      >
+        {stageContent}
+      </HandheldShake>
+    </BlurZoomTransition>
+  );
+};
+
+/* ========================================================================== */
+/* 5 Exported Hook Variants (105 frames = 3.5s @ 30fps)                       */
+/* ========================================================================== */
+
+/** Variant 01: hook_01_dai_tiec_online.mp4 — Standard 3D Shopping Cart + #FFD2BB */
+export const Hook01OnlineFreeship: React.FC = () => (
+  <KfmHook3DTemplate
+    idPrefix="kfm-hook-01"
+    lanternLabel="-50%"
+    eyebrow="ĐẠI TIỆC CUỐI NĂM"
+    mainText="-50%"
+    voucherText="GIẢM ĐẾN 50% · FREESHIP"
+    accentColor={KFM_BRAND.orangePrimary}
+    bannerTheme={KFM_BANNER_THEME}
+    stageMode="cart"
+    bgMode="cream"
+    products={CART_LAYOUT_A}
+    billTitle="KINGFOODMART · ĐẠI TIỆC"
+    billItems={[
+      { label: 'Sốt dầu dấm 250g', price: '9.750đ' },
+      { label: 'Cá saba Nauy 300g', price: '69.000đ' },
+      { label: 'Chả giò hải sản', price: '49.000đ' },
+    ]}
+    billHighlightLabel="GIẢM ĐẾN"
+    billHighlightValue="50%"
+    shakeSeed={2026}
+  />
+);
+
+/** Variant 02: hook_02_flash_sale_30_12.mp4 — 3D LED Countdown Clock + Crimson Bg */
+export const Hook02FlashSale3012: React.FC = () => (
+  <KfmHook3DTemplate
+    idPrefix="kfm-hook-02"
+    lanternLabel="30/12"
+    eyebrow="FLASH SALE 00:00 · 30/12"
+    mainText="9.9K"
+    voucherText="SĂN DEAL HỜI · SỐ LƯỢNG CÓ HẠN"
+    accentColor={KFM_BRAND.flashRed}
+    bannerTheme={KFM_FLASH_BANNER_THEME}
+    stageMode="clock"
+    bgMode="flash-crimson"
+    products={CART_LAYOUT_B}
+    billTitle="FLASH SALE 30/12"
+    billItems={[
+      { label: 'Sốt dầu dấm 250g', price: '9.750đ' },
+      { label: 'Power100 giặt 3.2kg', price: '139.000đ' },
+      { label: 'Gà muối 500g', price: '119.000đ' },
+    ]}
+    billHighlightLabel="MỞ BÁN TỪ"
+    billHighlightValue="9.750Đ"
+    billDelayFrames={56}
+    billTopOffset={610}
+    burstStartFrame={44}
+    shakeSeed={3012}
+  />
+);
+
+/** Variant 03: hook_03_giam_40_ca_saba.mp4 — Orange Shopping Basket + kingfood.jpeg */
+export const Hook03Giam40CaSaba: React.FC = () => (
+  <KfmHook3DTemplate
+    idPrefix="kfm-hook-03"
+    lanternLabel="-40%"
+    eyebrow="MÓN NGON BÀN TIỆC · CÁ SABA"
+    mainText="-40%"
+    voucherText="TIẾT KIỆM 46.000Đ · GIÁ SỐC"
+    accentColor={KFM_BRAND.orangePrimary}
+    bannerTheme={KFM_BANNER_THEME}
+    stageMode="basket"
+    bgMode="store-soft"
+    products={BASKET_LAYOUT_C}
+    billTitle="ƯU ĐÃI MÓN TIỆC"
+    billItems={[
+      { label: 'Cá saba Nauy 300g', price: '69.000đ' },
+      { label: 'Tôm thẻ nõn 200g', price: '79.000đ' },
+      { label: 'Há cảo mực 275g', price: '49.000đ' },
+    ]}
+    billHighlightLabel="TIẾT KIỆM"
+    billHighlightValue="46.000Đ"
+    billDelayFrames={58}
+    billTopOffset={640}
+    burstStartFrame={52}
+    shakeSeed={4040}
+  />
+);
+
+/** Variant 04: hook_04_tiet_kiem_46k.mp4 — Giant 3D Gift Box + Festive Mai Bg */
+export const Hook04TietKiem46K: React.FC = () => (
+  <KfmHook3DTemplate
+    idPrefix="kfm-hook-04"
+    lanternLabel="46K"
+    eyebrow="MUA CÀNG NHIỀU · LỜI CÀNG SÂU"
+    mainText="46K"
+    voucherText="TIẾT KIỆM NGAY ĐẾN 46.000Đ"
+    numberFontSize={118}
+    accentColor={KFM_BRAND.orangeAccent}
+    bannerTheme={KFM_BANNER_THEME}
+    frameFinish="champagne-steel"
+    stageMode="gift-hero"
+    bgMode="festive-mai"
+    products={CART_LAYOUT_A}
+    billTitle="HÓA ĐƠN TIẾT KIỆM"
+    billItems={[
+      { label: 'Cá saba Nauy (-40%)', price: '-46K' },
+      { label: 'Gà muối Ngọc Thơm', price: '-36K' },
+      { label: 'Chả giò hải sản', price: '-33K' },
+    ]}
+    billHighlightLabel="TIẾT KIỆM"
+    billHighlightValue="46.000Đ"
+    billDelayFrames={50}
+    billTopOffset={610}
+    burstStartFrame={24}
+    shakeSeed={4600}
+  />
+);
+
+/** Variant 05: hook_05_dai_tiec_combo.mp4 — 3D Shopping Cart + kingfood.jpeg */
+export const Hook05DaiTiecCombo: React.FC = () => (
+  <KfmHook3DTemplate
+    idPrefix="kfm-hook-05"
+    lanternLabel="DEAL"
+    eyebrow="GIỎ HÀNG ĐẠI TIỆC"
+    mainText="-50%"
+    voucherText="CHỐT ĐƠN HÔM NAY · ĐỦ ĐẦY MÓN"
+    accentColor={KFM_BRAND.orangePrimary}
+    bannerTheme={KFM_BANNER_THEME}
+    frameFinish="chrome"
+    stageMode="cart"
+    bgMode="store-warm"
+    products={CART_LAYOUT_B}
+    billTitle="COMBO ĐẠI TIỆC"
+    billItems={[
+      { label: 'Gạo ST25 túi 3kg', price: 'GIÁ SỐC' },
+      { label: 'Nước mắm Hồng Hạnh', price: 'ƯU ĐÃI' },
+      { label: 'Power100 túi 2kg', price: 'FLASH' },
+    ]}
+    billHighlightLabel="GIẢM ĐẾN"
+    billHighlightValue="50%"
+    shakeSeed={5050}
+  />
+);
+
+========================================
+FILE: ./src/campaigns/kingfoodmart_dai_tiec/ProofClips.tsx
+========================================
+
+import React from 'react';
+import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { KFM_ASSETS, KFM_BRAND } from './brand';
+import { KFM_SPRING_SNAPPY, KFM_SPRING_STAMP, KfmShell, ProductCard } from './CampaignPrimitives';
+
+/**
+ * 1. proof_01_tiet_kiem_sau.mp4 (4.5s = 135f)
+ */
+export const Proof01TietKiemSau: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const countPct = Math.round(
+    interpolate(frame, [10, 34], [0, 50], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.cubic),
+    })
+  );
+  const countSave = Math.round(
+    interpolate(frame, [14, 38], [0, 46], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.out(Easing.cubic),
+    })
+  );
+
+  const heroPop = spring({
+    frame: Math.max(0, frame - 10),
+    fps,
+    config: KFM_SPRING_STAMP,
+  });
+
+  // Rhythmic pulse on metric cards after counter finishes
+  const metricPulse =
+    frame > 38 ? 1 + 0.025 * Math.max(0, Math.sin(((frame - 38) / fps) * Math.PI * 2)) : 1;
+
+  return (
+    <KfmShell
+      eyebrow="Chứng minh giá hời"
+      title="Giảm Sâu Thật Sự"
+      subtitle="Mua càng nhiều — tiết kiệm càng rõ"
+      subtitleHighlight="ĐẾN 50%"
+      lanternLabel="-50%"
+      showPercentTags
+      idPrefix="kfm-proof-01"
+      impactFrame={12}
+    >
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+        {/* Big Metric Proof Row */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: 16,
+            transform: `scale(${(interpolate(heroPop, [0, 1], [0.88, 1]) * metricPulse).toFixed(3)})`,
+          }}
+        >
+          <div
+            style={{
+              backgroundColor: KFM_BRAND.discountBg,
+              color: KFM_BRAND.discountText,
+              borderRadius: 24,
+              padding: '14px 16px',
+              textAlign: 'center',
+              border: '3px solid #FFFFFF',
+              boxShadow: '0 7px 0 #DD6B20, 0 12px 24px rgba(45, 55, 72, 0.14)',
+            }}
+          >
+            <div style={{ fontSize: 19, fontWeight: 800, textTransform: 'uppercase' }}>
+              Giảm đến
+            </div>
+            <div
+              style={{
+                fontSize: 70,
+                fontWeight: 900,
+                lineHeight: 1.0,
+                letterSpacing: -2,
+                fontVariantNumeric: 'tabular-nums',
+              }}
+            >
+              {countPct}%
+            </div>
+          </div>
+
+          <div
+            style={{
+              backgroundColor: KFM_BRAND.savingsGreen,
+              color: KFM_BRAND.white,
+              borderRadius: 24,
+              padding: '14px 16px',
+              textAlign: 'center',
+              border: '3px solid #FFFFFF',
+              boxShadow: '0 7px 0 #276749, 0 12px 24px rgba(57, 162, 106, 0.28)',
+            }}
+          >
+            <div style={{ fontSize: 19, fontWeight: 800, textTransform: 'uppercase' }}>
+              Tiết kiệm đến
+            </div>
+            <div
+              style={{
+                fontSize: 64,
+                fontWeight: 900,
+                lineHeight: 1.02,
+                letterSpacing: -2,
+                fontVariantNumeric: 'tabular-nums',
+              }}
+            >
+              {countSave}K
+            </div>
+            <div style={{ fontSize: 17, fontWeight: 700, opacity: 0.94 }}>mỗi món</div>
+          </div>
+        </div>
+
+        {/* Highlight hero proof card */}
+        <ProductCard
+          size="wide"
+          compact
+          image={KFM_ASSETS.caSaba}
+          name="Cá saba Nauy hấp nướng VS vỉ 300g"
+          salePrice="69.000đ"
+          originalPrice="115.000đ"
+          discount="-40%"
+          savingsText="Tiết kiệm ngay 46K"
+          delayFrames={18}
+          spotlightRange={[46, 76]}
+        />
+
+        {/* Two supporting proof cards */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+          <ProductCard
+            compact
+            image={KFM_ASSETS.sotDauDam}
+            name="Sốt Nam Dương 250g"
+            salePrice="9.750đ"
+            originalPrice="19.500đ"
+            discount="-50%"
+            savingsText="Mức giảm sâu nhất"
+            delayFrames={26}
+            spotlightRange={[76, 102]}
+          />
+          <ProductCard
+            compact
+            image={KFM_ASSETS.chaGioHaiSan}
+            name="Chả giò hải sản 400g"
+            salePrice="49.000đ"
+            originalPrice="82.000đ"
+            discount="-40%"
+            savingsText="Tiết kiệm 33K"
+            delayFrames={34}
+            spotlightRange={[102, 128]}
+          />
+        </div>
+      </div>
+    </KfmShell>
+  );
+};
+
+/**
+ * 2. proof_02_flash_sale_30_12.mp4 (4.5s = 135f)
+ */
+export const Proof02FlashSale3012: React.FC = () => {
+  const frame = useCurrentFrame();
+  const pulse = 1 + 0.035 * Math.sin((frame / 15) * Math.PI * 2);
+
+  return (
+    <KfmShell
+      eyebrow="Flash Sale sắp mở bán"
+      title="Deal Power100"
+      subtitle="Mở bán đúng lịch"
+      subtitleHighlight="00:00 · 30/12"
+      accentColor={KFM_BRAND.flashRed}
+      bannerTheme="dark"
+      lanternLabel="30/12"
+      idPrefix="kfm-proof-02"
+      impactFrame={10}
+    >
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+        {/* Urgent countdown strip */}
+        <div
+          style={{
+            backgroundColor: KFM_BRAND.flashRed,
+            color: KFM_BRAND.white,
+            borderRadius: 22,
+            padding: '16px 24px',
+            border: '3px solid #FFFFFF',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            boxShadow: '0 8px 0 #9B2C2C, 0 14px 28px rgba(229, 62, 62, 0.34)',
+            transform: `scale(${pulse.toFixed(3)})`,
+          }}
+        >
+          <span style={{ fontSize: 25, fontWeight: 900, letterSpacing: 0.6 }}>
+            GIÁ BÁN NGÀY MAI
+          </span>
+          <span
+            style={{
+              backgroundColor: KFM_BRAND.discountBg,
+              color: KFM_BRAND.discountText,
+              fontSize: 26,
+              fontWeight: 900,
+              padding: '6px 18px',
+              borderRadius: 9999,
+            }}
+          >
+            00:00 · 30/12
+          </span>
+        </div>
+
+        <ProductCard
+          size="wide"
+          image={KFM_ASSETS.power100Giat}
+          name="Nước giặt xả Power100 hương Pháp 3.2kg"
+          salePrice="139.000đ"
+          originalPrice="195.000đ"
+          discount="-28%"
+          badgeVariant="flash"
+          badgeLabel="Giá bán ngày mai"
+          savingsText="Tiết kiệm 56K · Sắp mở bán"
+          delayFrames={16}
+          spotlightRange={[44, 84]}
+        />
+
+        <ProductCard
+          size="wide"
+          image={KFM_ASSETS.power100RuaChen}
+          name="Nước rửa chén Natural bưởi tây Power100 2kg"
+          salePrice="49.000đ"
+          originalPrice="75.000đ"
+          discount="-34%"
+          badgeVariant="flash"
+          badgeLabel="Giá bán ngày mai"
+          savingsText="Tiết kiệm 26K · Sắp mở bán"
+          delayFrames={26}
+          spotlightRange={[84, 124]}
+        />
+      </div>
+    </KfmShell>
+  );
+};
+
+interface StoreCardProps {
+  image: string;
+  name: string;
+  address: string;
+  delayFrames: number;
+  spotlightRange: [number, number];
+}
+
+const StoreCard: React.FC<StoreCardProps> = ({
+  image,
+  name,
+  address,
+  delayFrames,
+  spotlightRange,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+
+  const enter = spring({
+    frame: Math.max(0, frame - delayFrames),
+    fps,
+    config: KFM_SPRING_SNAPPY,
+  });
+
+  const x = interpolate(enter, [0, 1], [54, 0]);
+  const opacity = interpolate(frame, [delayFrames, delayFrames + 8], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+  const zoom = interpolate(frame, [delayFrames, delayFrames + 120], [1, 1.07], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+    easing: Easing.inOut(Easing.cubic),
+  });
+
+  const [sStart, sEnd] = spotlightRange;
+  const isSpotlit = frame >= sStart && frame <= sEnd;
+  const sMid = (sStart + sEnd) / 2;
+  const cardScale = isSpotlit
+    ? interpolate(frame, [sStart, sMid, sEnd], [1, 1.028, 1], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+      })
+    : 1;
+
+  return (
+    <div
+      style={{
+        backgroundColor: KFM_BRAND.white,
+        borderRadius: 24,
+        padding: 14,
+        border: isSpotlit
+          ? `3px solid ${KFM_BRAND.orangePrimary}`
+          : '2px solid rgba(221, 107, 32, 0.18)',
+        boxShadow: isSpotlit
+          ? '0 8px 0 #DD6B20, 0 16px 30px rgba(255, 118, 0, 0.22)'
+          : '0 6px 0 rgba(221, 107, 32, 0.22), 0 12px 24px rgba(45, 55, 72, 0.12)',
+        display: 'flex',
+        alignItems: 'center',
+        gap: 18,
+        opacity,
+        transform: `translateX(${x.toFixed(1)}px) scale(${cardScale.toFixed(3)})`,
+      }}
+    >
+      <div
+        style={{
+          width: 280,
+          height: 162,
+          borderRadius: 16,
+          overflow: 'hidden',
+          flexShrink: 0,
+        }}
+      >
+        <Img
+          src={staticFile(image)}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            transform: `scale(${zoom.toFixed(3)})`,
+          }}
+        />
+      </div>
+
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flex: 1, minWidth: 0 }}>
+        <span
+          style={{
+            alignSelf: 'flex-start',
+            backgroundColor: KFM_BRAND.discountBg,
+            color: KFM_BRAND.discountText,
+            fontSize: 18,
+            fontWeight: 900,
+            padding: '4px 12px',
+            borderRadius: 9999,
+          }}
+        >
+          SIÊU THỊ KINGFOODMART
+        </span>
+        <div style={{ fontSize: 27, fontWeight: 900, color: KFM_BRAND.textDark, lineHeight: 1.18 }}>
+          {name}
+        </div>
+        <div style={{ fontSize: 21, fontWeight: 600, color: KFM_BRAND.textMuted, lineHeight: 1.28 }}>
+          {address}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/**
+ * 3. proof_03_o2o_sieu_thi.mp4 (5.0s = 150f)
+ */
+export const Proof03O2oSieuThi: React.FC = () => {
+  return (
+    <KfmShell
+      eyebrow="Mua sắm đa kênh"
+      title="Đến Siêu Thị Gần Bạn"
+      subtitle="HỆ THỐNG SIÊU THỊ KHANG TRANG · MUA TẠI CỬA HÀNG HOẶC ĐẶT ONLINE GIAO NHANH"
+      subtitleMode="ticker"
+      lanternLabel="O2O"
+      idPrefix="kfm-proof-03"
+      impactFrame={10}
+    >
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <StoreCard
+          image={KFM_ASSETS.storePhamHung}
+          name="Kingfoodmart Phạm Hùng"
+          address="TP. Hồ Chí Minh · Không gian tươi ngon chuẩn hiện đại"
+          delayFrames={12}
+          spotlightRange={[40, 74]}
+        />
+        <StoreCard
+          image={KFM_ASSETS.storeTanMy}
+          name="Kingfoodmart Tân Mỹ"
+          address="Quận 7 · Đầy đủ hải sản, thịt tươi & combo lễ Tết"
+          delayFrames={22}
+          spotlightRange={[74, 108]}
+        />
+        <StoreCard
+          image={KFM_ASSETS.storeHuynhTanPhat}
+          name="Kingfoodmart Huỳnh Tấn Phát"
+          address="Mở cửa mỗi ngày · Mua trực tiếp hoặc giao tận nhà"
+          delayFrames={32}
+          spotlightRange={[108, 142]}
+        />
+      </div>
+    </KfmShell>
+  );
+};
+
+========================================
+FILE: ./src/campaigns/kingfoodmart_dai_tiec/RedEnvelope3DStack.tsx
+========================================
+
+import React, { useEffect, useMemo } from 'react';
+import * as THREE from 'three';
+
+export interface RedEnvelope3DStackProps {
+  /** Extra vertical offset inside GiftBox_ProductSlot (meters). */
+  yOffset?: number;
+  /** Uniform scale multiplier (default 1.0). */
+  scale?: number;
+  /** Highlight discount label printed on the upper body of each envelope. */
+  label?: string;
+  /** Small header tag printed above the discount label. */
+  eyebrow?: string;
+}
+
+const ENVELOPE_SPECS = [
+  { x: -0.46, y: 1.08, z: -0.085, rotZ: (17 * Math.PI) / 180 },
+  { x: -0.15, y: 1.18, z: -0.025, rotZ: (5.5 * Math.PI) / 180 },
+  { x: 0.16, y: 1.21, z: 0.035, rotZ: (-6 * Math.PI) / 180 },
+  { x: 0.47, y: 1.10, z: 0.095, rotZ: (-17.5 * Math.PI) / 180 },
+] as const;
+
+const ENV_W = 0.94;
+const ENV_H = 1.66;
+const ENV_D = 0.03;
+
+function createEnvelopeTexture(label: string, eyebrow: string): THREE.CanvasTexture {
+  const width = 512;
+  const height = 840;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+
+  if (ctx) {
+    // Rich Lunar New Year red base gradient
+    const bgGrad = ctx.createLinearGradient(0, 0, width, height);
+    bgGrad.addColorStop(0, '#F54747');
+    bgGrad.addColorStop(0.55, '#E53E3E');
+    bgGrad.addColorStop(1, '#B82020');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, width, height);
+
+    // Outer gold border
+    ctx.strokeStyle = '#F4DE6A';
+    ctx.lineWidth = 18;
+    ctx.strokeRect(20, 20, width - 40, height - 40);
+
+    // Curved gold top flap (compact so -50% sits high and crisp above the box rim)
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(width, 0);
+    ctx.lineTo(width, 100);
+    ctx.quadraticCurveTo(width / 2, 168, 0, 100);
+    ctx.closePath();
+    const flapGrad = ctx.createLinearGradient(0, 0, 0, 168);
+    flapGrad.addColorStop(0, '#FFE985');
+    flapGrad.addColorStop(1, '#DD6B20');
+    ctx.fillStyle = flapGrad;
+    ctx.fill();
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = '#F4DE6A';
+    ctx.stroke();
+
+    // Inner gold seal medallion near flap tip
+    ctx.beginPath();
+    ctx.arc(width / 2, 128, 30, 0, Math.PI * 2);
+    ctx.fillStyle = '#F4DE6A';
+    ctx.fill();
+    ctx.lineWidth = 5;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.stroke();
+
+    ctx.fillStyle = '#E53E3E';
+    ctx.fillRect(width / 2 - 10, 118, 20, 20);
+
+    // Small festive eyebrow above discount number
+    ctx.font = '900 38px "Inter", "Helvetica Neue", Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#FFF6C2';
+    ctx.fillText(eyebrow, width / 2, 208);
+
+    // Bold "-50%" positioned high on upper body so the FULL glyph clears the front wall
+    ctx.font = '900 184px "Inter", "Helvetica Neue", Arial, sans-serif';
+    ctx.lineJoin = 'round';
+    ctx.miterLimit = 2;
+
+    // Deep drop shadow
+    ctx.fillStyle = '#741010';
+    ctx.fillText(label, width / 2, 344);
+
+    // Crisp outer gold/white outline
+    ctx.lineWidth = 22;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.strokeText(label, width / 2, 330);
+
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = '#DD6B20';
+    ctx.strokeText(label, width / 2, 330);
+
+    // Bright golden face fill
+    const txtGrad = ctx.createLinearGradient(0, 240, 0, 420);
+    txtGrad.addColorStop(0, '#FFF8D6');
+    txtGrad.addColorStop(0.55, '#F4DE6A');
+    txtGrad.addColorStop(1, '#FF9E2C');
+    ctx.fillStyle = txtGrad;
+    ctx.fillText(label, width / 2, 330);
+
+    // Subtle decorative horizontal gold band below number
+    ctx.fillStyle = '#F4DE6A';
+    ctx.fillRect(88, 444, width - 176, 8);
+    ctx.fillStyle = 'rgba(244, 222, 106, 0.45)';
+    ctx.beginPath();
+    ctx.arc(width / 2, 650, 74, 0, Math.PI * 2);
+    ctx.lineWidth = 8;
+    ctx.strokeStyle = '#F4DE6A';
+    ctx.stroke();
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
+  texture.needsUpdate = true;
+  return texture;
+}
+
+/**
+ * RedEnvelope3DStack
+ * Fanned stack of 4 thin 3D Lunar New Year lucky red envelopes printed with "-50%".
+ * Designed to mount inside GiftBox3DStage's `GiftBox_ProductSlot` so the lower half
+ * tucks cleanly behind `GiftBox_FrontWall` while "-50%" peeks prominently above the rim.
+ */
+export const RedEnvelope3DStack: React.FC<RedEnvelope3DStackProps> = ({
+  yOffset = 0,
+  scale = 1,
+  label = '-50%',
+  eyebrow = 'LÌ XÌ TẾT',
+}) => {
+  const { faceTexture, faceMaterial, edgeMaterial, bodyGeometry } = useMemo(() => {
+    const tex = createEnvelopeTexture(label, eyebrow);
+    const faceMat = new THREE.MeshBasicMaterial({
+      map: tex,
+      toneMapped: false,
+    });
+    const edgeMat = new THREE.MeshStandardMaterial({
+      color: '#C53030',
+      roughness: 0.42,
+      metalness: 0.15,
+    });
+    const geom = new THREE.BoxGeometry(ENV_W, ENV_H, ENV_D);
+    return {
+      faceTexture: tex,
+      faceMaterial: faceMat,
+      edgeMaterial: edgeMat,
+      bodyGeometry: geom,
+    };
+  }, [label, eyebrow]);
+
+  useEffect(() => {
+    return () => {
+      faceTexture.dispose();
+      faceMaterial.dispose();
+      edgeMaterial.dispose();
+      bodyGeometry.dispose();
+    };
+  }, [faceTexture, faceMaterial, edgeMaterial, bodyGeometry]);
+
+  const boxMaterials = useMemo(
+    () => [
+      edgeMaterial, // +x
+      edgeMaterial, // -x
+      edgeMaterial, // +y
+      edgeMaterial, // -y
+      faceMaterial, // +z (front face)
+      faceMaterial, // -z (back face)
+    ],
+    [edgeMaterial, faceMaterial]
+  );
+
+  return (
+    <group name="RedEnvelope3DStack" position={[0, yOffset, -0.05]} scale={scale}>
+      {ENVELOPE_SPECS.map((spec, idx) => (
+        <mesh
+          key={idx}
+          name={`RedEnvelope_${idx}`}
+          geometry={bodyGeometry}
+          material={boxMaterials}
+          position={[spec.x, spec.y, spec.z]}
+          rotation={[0, 0, spec.rotZ]}
+          castShadow
+          receiveShadow
+        />
+      ))}
+    </group>
+  );
+};
+
+export default RedEnvelope3DStack;
+
+========================================
+FILE: ./src/campaigns/kingfoodmart_dai_tiec/brand.ts
+========================================
+
+import type { BannerThemeTokens } from '../../lego/banner';
+
+export const KFM_BRAND = {
+  bgCampaign: '#FFD2BB',
+  orangePrimary: '#FF7600',
+  logoBgOrange: '#F46E25',
+  orangeAccent: '#DD6B20',
+  textDark: '#2D3748',
+  textMuted: '#4A5568',
+  white: '#FFFFFF',
+  discountBg: '#F4DE6A',
+  discountText: '#000000',
+  savingsGreen: '#39A26A',
+  flashRed: '#E53E3E',
+  flashBg: '#FFF5F5',
+  fontFamily: "'Inter', 'Helvetica Neue', Arial, sans-serif",
+  logoMinWidth: 92,
+  logoClearspace: 35,
+  assetBase: 'campaigns/kingfoodmart_dai_tiec',
+} as const;
+
+export const KFM_ASSETS = {
+  logo: `${KFM_BRAND.assetBase}/kingfoodmart_logo.jpg`,
+  logoWide: `${KFM_BRAND.assetBase}/kingfoodmart_logo_wide.png`,
+  bgKingfood: `${KFM_BRAND.assetBase}/kingfood.jpeg`,
+  storeCutoutPng: `${KFM_BRAND.assetBase}/kingfood.png`,
+  // Body 01
+  caSaba: `${KFM_BRAND.assetBase}/img_009_ORIG_8938500810770-noel_f7007f5d.jpg`,
+  tomTheNon: `${KFM_BRAND.assetBase}/img_008_ORIG_8936136430904-noel_e6a46362.jpg`,
+  gaMuoi: `${KFM_BRAND.assetBase}/img_012_ORIG_8938529045924-noel_7cec57c5.jpg`,
+  chanGioHeo: `${KFM_BRAND.assetBase}/img_011_ORIG_8938529045856-noel_4e9d41d3.jpg`,
+  // Body 02
+  chaGioHaiSan: `${KFM_BRAND.assetBase}/img_016_ORIG_8934717266713-noel_85b55cea.jpg`,
+  haCaoMuc: `${KFM_BRAND.assetBase}/img_017_ORIG_8936077114192-noel_f73974b4.jpg`,
+  xucXichUcGa: `${KFM_BRAND.assetBase}/img_015_ORIG_8934717600784-noel_15aa314e.jpg`,
+  // Body 03
+  sotDauDam: `${KFM_BRAND.assetBase}/img_022_ORIG_8936134362573-noel_e4ed13d7.jpg`,
+  nuocMam: `${KFM_BRAND.assetBase}/img_027_ORIG_8935126700607-noel_b6c20e20.jpg`,
+  mayonnaiseSimply: `${KFM_BRAND.assetBase}/img_025_ORIG_8936134363648-noel_fcb52b6a.jpg`,
+  gaoSt25: `${KFM_BRAND.assetBase}/img_031_ORIG_8938516870966-noel_0bcc5fe4.jpg`,
+  // Body 04
+  bannerJapfa: `${KFM_BRAND.assetBase}/img_058_368520079295381511-17-12-26-ldp-tuan-le-thuong-h_0643da82.webp`,
+  bannerVinamilk: `${KFM_BRAND.assetBase}/img_059_368641263861235719-homepage-banner_b9c87682.webp`,
+  // Proof 02
+  power100Giat: `${KFM_BRAND.assetBase}/img_023_ORIG_8934988562439-noel_2fe76878.jpg`,
+  power100RuaChen: `${KFM_BRAND.assetBase}/img_028_ORIG_8934988579574-noel_7267bf45.jpg`,
+  // Proof 03
+  storePhamHung: `${KFM_BRAND.assetBase}/img_038_ORIG_1_2558d670.webp`,
+  storeTanMy: `${KFM_BRAND.assetBase}/img_045_ORIG_1_d52dcee5.webp`,
+  storeHuynhTanPhat: `${KFM_BRAND.assetBase}/img_051_ORIG_1_645a5367.webp`,
+} as const;
+
+/** Tight-trimmed RGBA PNG cutouts (10px padding) for ShoppingCart3DStage / Cart_ProductSlot. */
+export const KFM_PRODUCTS_PNG = {
+  caSaba: `${KFM_BRAND.assetBase}/products_png/ca_saba.png`,
+  tomTheNon: `${KFM_BRAND.assetBase}/products_png/tom_the_non.png`,
+  gaMuoi: `${KFM_BRAND.assetBase}/products_png/ga_muoi.png`,
+  chanGioHeo: `${KFM_BRAND.assetBase}/products_png/chan_gio_heo.png`,
+  chaGioHaiSan: `${KFM_BRAND.assetBase}/products_png/cha_gio_hai_san.png`,
+  haCaoMuc: `${KFM_BRAND.assetBase}/products_png/ha_cao_muc.png`,
+  xucXichUcGa: `${KFM_BRAND.assetBase}/products_png/xuc_xich_uc_ga.png`,
+  sotDauDam: `${KFM_BRAND.assetBase}/products_png/sot_dau_dam.png`,
+  nuocMam: `${KFM_BRAND.assetBase}/products_png/nuoc_mam.png`,
+  mayonnaiseSimply: `${KFM_BRAND.assetBase}/products_png/mayonnaise_simply.png`,
+  gaoSt25: `${KFM_BRAND.assetBase}/products_png/gao_st25.png`,
+  power100Giat: `${KFM_BRAND.assetBase}/products_png/power100_giat.png`,
+  power100RuaChen: `${KFM_BRAND.assetBase}/products_png/power100_rua_chen.png`,
+} as const;
+
+/** Default Kingfoodmart theme tokens for `PromoKineticBanner` (orange / cream / yellow palette). */
+export const KFM_BANNER_THEME: BannerThemeTokens = {
+  stageAuraPrimary: '#FF7600',
+  stageAuraSecondary: '#F4DE6A',
+
+  outerFrameStart: '#F4DE6A',
+  outerFrameEnd: '#FF7600',
+  outerFrameBorder: '#FFF8D6',
+  outerFrameShadow: '#DD6B20',
+  pillCoreStart: '#E24C00',
+  pillCoreEnd: '#9E2200',
+  pillCoreBorder: '#F4DE6A',
+  lightningColor: '#FFFFFF',
+  chevronColor: '#C93200',
+  chevronHighlight: '#FFF6C4',
+  lightSweepColor: 'rgba(255, 255, 255, 0.88)',
+
+  eyebrowBg: '#F4DE6A',
+  eyebrowText: '#5C1900',
+  eyebrowBorder: '#FFFFFF',
+  titleFaceStart: '#FFFFFF',
+  titleFaceMid: '#FFF6C2',
+  titleFaceEnd: '#F4DE6A',
+  titleStrokeOuter: '#9E2A00',
+  titleStrokeInner: '#FF7600',
+  titleExtrudeColors: ['#FF7600', '#DD6B20', '#BD4608', '#992D00', '#701B00'],
+  titleShadowColor: 'rgba(65, 16, 0, 0.45)',
+
+  percentTagStart: '#F4DE6A',
+  percentTagEnd: '#FF7600',
+  percentTagText: '#8C2500',
+  percentTagBorder: '#FFFFFF',
+  percentTagShadow: '#DD6B20',
+
+  voucherStart: '#FF7600',
+  voucherEnd: '#DD6B20',
+  voucherBorder: '#FFF6CC',
+  voucherText: '#FFFFFF',
+  voucherAccent: '#F4DE6A',
+
+  orbitPrimary: '#FF7600',
+  orbitSecondary: '#F4DE6A',
+  orbitStarColor: '#FFFFFF',
+
+  fontFamily: KFM_BRAND.fontFamily,
+};
+
+/** Flash Sale 30/12 variant theme tokens (crimson red `#E53E3E` / `#9B2C2C` + `#F4DE6A` & `#FF7600`). */
+export const KFM_FLASH_BANNER_THEME: BannerThemeTokens = {
+  stageAuraPrimary: '#E53E3E',
+  stageAuraSecondary: '#F4DE6A',
+
+  outerFrameStart: '#F4DE6A',
+  outerFrameEnd: '#E53E3E',
+  outerFrameBorder: '#FFF8D6',
+  outerFrameShadow: '#9B2C2C',
+  pillCoreStart: '#E53E3E',
+  pillCoreEnd: '#9B2C2C',
+  pillCoreBorder: '#F4DE6A',
+  lightningColor: '#FFFFFF',
+  chevronColor: '#9B2C2C',
+  chevronHighlight: '#F4DE6A',
+  lightSweepColor: 'rgba(255, 255, 255, 0.90)',
+
+  eyebrowBg: '#F4DE6A',
+  eyebrowText: '#742A2A',
+  eyebrowBorder: '#FFFFFF',
+  titleFaceStart: '#FFFFFF',
+  titleFaceMid: '#FFF6C2',
+  titleFaceEnd: '#F4DE6A',
+  titleStrokeOuter: '#742A2A',
+  titleStrokeInner: '#FF7600',
+  titleExtrudeColors: ['#E53E3E', '#C53030', '#9B2C2C', '#742A2A', '#4A1212'],
+  titleShadowColor: 'rgba(74, 18, 18, 0.52)',
+
+  percentTagStart: '#F4DE6A',
+  percentTagEnd: '#FF7600',
+  percentTagText: '#742A2A',
+  percentTagBorder: '#FFFFFF',
+  percentTagShadow: '#9B2C2C',
+
+  voucherStart: '#E53E3E',
+  voucherEnd: '#9B2C2C',
+  voucherBorder: '#FFF6CC',
+  voucherText: '#FFFFFF',
+  voucherAccent: '#F4DE6A',
+
+  orbitPrimary: '#E53E3E',
+  orbitSecondary: '#F4DE6A',
+  orbitStarColor: '#FFFFFF',
+
+  fontFamily: KFM_BRAND.fontFamily,
+};

@@ -1,0 +1,25 @@
+{
+  "id": "motion.TimelineProgressPill",
+  "domain": "motion",
+  "category": "general",
+  "slug": "TimelineProgressPill",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "adapter": "remotion-5tier",
+  "hasProgressProp": true,
+  "entry": "TimelineProgressPill.tsx",
+  "zone": "top-hud",
+  "description": "Horizontal segmented jelly timeline pill bar (4-7 beats) with active jelly swell, glowing accent rim, and deterministic beat progress fill.",
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroCanvas": true,
+    "zeroBrandIp": true,
+    "deterministicProgressOnly": true
+  },
+  "safeZone": {
+    "canvasWidth": 1080,
+    "canvasHeight": 1920,
+    "maxWidth": 880,
+    "yRange": [140, 220]
+  }
+}

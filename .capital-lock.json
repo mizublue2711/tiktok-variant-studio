@@ -1,0 +1,181 @@
+{
+  "version": "1.0.0",
+  "items": {
+    "motion.safeZones": {
+      "id": "motion.safeZones",
+      "domain": "motion",
+      "slug": "safeZones",
+      "adapter": "tiktok-variant",
+      "file": "src/lego/motion/safeZones.ts",
+      "installedPath": "src/lego/motion/safeZones.ts",
+      "metaFile": "src/lego/motion/safeZones.meta.json",
+      "sha256": null,
+      "updatedAt": "2026-12-29T17:18:00.000Z"
+    },
+    "motion.DynamicSubtitle": {
+      "id": "motion.DynamicSubtitle",
+      "domain": "motion",
+      "slug": "DynamicSubtitle",
+      "adapter": "tiktok-variant",
+      "file": "src/lego/motion/DynamicSubtitle.tsx",
+      "installedPath": "src/lego/motion/DynamicSubtitle.tsx",
+      "metaFile": "src/lego/motion/DynamicSubtitle.meta.json",
+      "sha256": null,
+      "updatedAt": "2026-12-29T17:18:00.000Z"
+    },
+    "motion.TouchRippleButton": {
+      "id": "motion.TouchRippleButton",
+      "domain": "motion",
+      "slug": "TouchRippleButton",
+      "adapter": "tiktok-variant",
+      "file": "src/lego/motion/TouchRippleButton.tsx",
+      "installedPath": "src/lego/motion/TouchRippleButton.tsx",
+      "metaFile": "src/lego/motion/TouchRippleButton.meta.json",
+      "sha256": null,
+      "updatedAt": "2026-12-29T17:18:00.000Z"
+    },
+    "motion.BlurZoomTransition": {
+      "id": "motion.BlurZoomTransition",
+      "domain": "motion",
+      "slug": "BlurZoomTransition",
+      "adapter": "tiktok-variant",
+      "file": "src/lego/motion/BlurZoomTransition.tsx",
+      "installedPath": "src/lego/motion/BlurZoomTransition.tsx",
+      "metaFile": "src/lego/motion/BlurZoomTransition.meta.json",
+      "sha256": null,
+      "updatedAt": "2026-12-29T17:18:00.000Z"
+    },
+    "motion.LumaBurnTransition": {
+      "id": "motion.LumaBurnTransition",
+      "domain": "motion",
+      "slug": "LumaBurnTransition",
+      "adapter": "tiktok-variant",
+      "file": "src/lego/motion/LumaBurnTransition.tsx",
+      "installedPath": "src/lego/motion/LumaBurnTransition.tsx",
+      "metaFile": "src/lego/motion/LumaBurnTransition.meta.json",
+      "sha256": null,
+      "updatedAt": "2026-12-29T17:18:00.000Z"
+    },
+    "motion.ShutterFlash": {
+      "id": "motion.ShutterFlash",
+      "domain": "motion",
+      "slug": "ShutterFlash",
+      "adapter": "tiktok-variant",
+      "file": "src/lego/motion/ShutterFlash.tsx",
+      "installedPath": "src/lego/motion/ShutterFlash.tsx",
+      "metaFile": "src/lego/motion/ShutterFlash.meta.json",
+      "sha256": null,
+      "updatedAt": "2026-12-29T17:18:00.000Z"
+    },
+    "motion.HandheldShake": {
+      "id": "motion.HandheldShake",
+      "domain": "motion",
+      "slug": "HandheldShake",
+      "adapter": "tiktok-variant",
+      "file": "src/lego/motion/HandheldShake.tsx",
+      "installedPath": "src/lego/motion/HandheldShake.tsx",
+      "metaFile": "src/lego/motion/HandheldShake.meta.json",
+      "sha256": null,
+      "updatedAt": "2026-12-29T17:18:00.000Z"
+    },
+    "3d.FrostedGlassMaterial": {
+      "id": "3d.FrostedGlassMaterial",
+      "domain": "3d",
+      "slug": "FrostedGlassMaterial",
+      "adapter": "tiktok-variant",
+      "file": "src/lego/materials/FrostedGlassMaterial.tsx",
+      "installedPath": "src/lego/materials/FrostedGlassMaterial.tsx",
+      "metaFile": "src/lego/materials/FrostedGlassMaterial.meta.json",
+      "sha256": null,
+      "updatedAt": "2026-12-29T17:18:00.000Z"
+    },
+    "themes.jellyTokens": {
+      "id": "themes.jellyTokens",
+      "domain": "themes",
+      "slug": "jellyTokens",
+      "adapter": "remotion-5tier",
+      "file": "src/components/props-3d/jellyTokens.ts",
+      "installedPath": "src/components/props-3d/jellyTokens.ts",
+      "metaFile": "src/components/props-3d/jellyTokens.meta.json",
+      "sha256": "da9cb1101f88f4536aa4f7cdfeb2fc50425b69613a467ed75c137702efc6cb2a",
+      "updatedAt": "2026-12-29T10:45:37.827Z"
+    },
+    "motion.JellyPillBadge": {
+      "id": "motion.JellyPillBadge",
+      "domain": "motion",
+      "slug": "JellyPillBadge",
+      "adapter": "remotion-5tier",
+      "file": "src/components/motion/JellyPillBadge.tsx",
+      "installedPath": "src/components/motion/JellyPillBadge.tsx",
+      "metaFile": "src/components/motion/JellyPillBadge.meta.json",
+      "sha256": "5c8a6a4c322757817358843899c379cb2fc738304b515531fa8ebdcd944b7e77",
+      "updatedAt": "2026-12-29T10:45:41.104Z"
+    },
+    "motion.TimelineProgressPill": {
+      "id": "motion.TimelineProgressPill",
+      "domain": "motion",
+      "slug": "TimelineProgressPill",
+      "adapter": "remotion-5tier",
+      "file": "src/components/motion/TimelineProgressPill.tsx",
+      "installedPath": "src/components/motion/TimelineProgressPill.tsx",
+      "metaFile": "src/components/motion/TimelineProgressPill.meta.json",
+      "sha256": "7e5dc775f676607b25974dc3fb930d003a7fe8643a921b8552e5630708d636f7",
+      "updatedAt": "2026-12-29T10:45:44.112Z"
+    },
+    "motion.JellyGlassCard": {
+      "id": "motion.JellyGlassCard",
+      "domain": "motion",
+      "slug": "JellyGlassCard",
+      "adapter": "remotion-5tier",
+      "file": "src/components/motion/JellyGlassCard.tsx",
+      "installedPath": "src/components/motion/JellyGlassCard.tsx",
+      "metaFile": "src/components/motion/JellyGlassCard.meta.json",
+      "sha256": "9359b77f130157de096426f0776f3d8aa4530672f726441e81250b656a9ecb45",
+      "updatedAt": "2026-12-29T10:45:47.407Z"
+    },
+    "motion.JellySubtitleBar": {
+      "id": "motion.JellySubtitleBar",
+      "domain": "motion",
+      "slug": "JellySubtitleBar",
+      "adapter": "remotion-5tier",
+      "file": "src/components/motion/JellySubtitleBar.tsx",
+      "installedPath": "src/components/motion/JellySubtitleBar.tsx",
+      "metaFile": "src/components/motion/JellySubtitleBar.meta.json",
+      "sha256": "af744823f99ed5ae370f33ca9413268751ebe4426adbb133251918784869c0e1",
+      "updatedAt": "2026-12-29T10:45:50.685Z"
+    },
+    "3d.GiftBox3DStage": {
+      "id": "3d.GiftBox3DStage",
+      "domain": "3d",
+      "slug": "GiftBox3DStage",
+      "adapter": "remotion-5tier",
+      "file": "src/components/props-3d/GiftBox3DStage.tsx",
+      "installedPath": "src/components/props-3d/GiftBox3DStage.tsx",
+      "metaFile": "src/components/props-3d/GiftBox3DStage.meta.json",
+      "sha256": "975d66baec041b590439bde4f16e2da12040ce52edf063d87e849b690c13885d",
+      "updatedAt": "2026-12-29T15:11:04.180Z"
+    },
+    "3d.ShoppingCart3DStage": {
+      "id": "3d.ShoppingCart3DStage",
+      "domain": "3d",
+      "slug": "ShoppingCart3DStage",
+      "adapter": "remotion-5tier",
+      "file": "src/components/props-3d/ShoppingCart3DStage.tsx",
+      "installedPath": "src/components/props-3d/ShoppingCart3DStage.tsx",
+      "metaFile": "src/components/props-3d/ShoppingCart3DStage.meta.json",
+      "sha256": "a503f61e83a1eeb0d67761c9383a68c3b427ad1cfaf68d1a91da448f5afe896c",
+      "updatedAt": "2026-12-29T15:11:08.814Z"
+    },
+    "3d.DigitalCountdownClock3D": {
+      "id": "3d.DigitalCountdownClock3D",
+      "domain": "3d",
+      "slug": "DigitalCountdownClock3D",
+      "adapter": "remotion-5tier",
+      "file": "src/components/props-3d/DigitalCountdownClock3D.tsx",
+      "installedPath": "src/components/props-3d/DigitalCountdownClock3D.tsx",
+      "metaFile": "src/components/props-3d/DigitalCountdownClock3D.meta.json",
+      "sha256": "74a20b6da479eff0494852e11f1196e5bda2599c1c0d2e484b4585fb6d3720c0",
+      "updatedAt": "2026-12-29T19:39:40.971Z"
+    }
+  }
+}

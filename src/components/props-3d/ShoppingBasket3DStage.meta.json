@@ -1,0 +1,150 @@
+{
+  "id": "3d.ShoppingBasket3DStage",
+  "name": "ShoppingBasket3DStage",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "category": "retail-packaging-stage",
+  "description": "Industrial flared (10 deg) handheld supermarket shopping basket built with genuine 3D slatted ribs, rolled top rim, underside reinforcement waffle ribs, and dual hinged ergonomic handles in a BackAssembly / ProductSlot / FrontAssembly sandwich hierarchy.",
+  "units": "meters",
+  "upAxis": "+Y",
+  "forwardAxis": "+Z",
+  "groundedAtY": 0,
+  "boundingBox": {
+    "state": "folded-handles-resting",
+    "min": [-0.2448, 0.0, -0.2008],
+    "max": [0.2448, 0.2375, 0.2008],
+    "size": [0.4896, 0.2375, 0.4016],
+    "center": [0.0, 0.11875, 0.0]
+  },
+  "boundingBoxOpen": {
+    "state": "open-handles-carry",
+    "min": [-0.2448, 0.0, -0.1718],
+    "max": [0.2448, 0.4071, 0.1718],
+    "size": [0.4896, 0.4071, 0.3436],
+    "center": [0.0, 0.20355, 0.0]
+  },
+  "dimensions": {
+    "flareDeg": 10,
+    "bottomOuterWidth": 0.35,
+    "bottomOuterDepth": 0.236,
+    "topWallOuterWidth": 0.4276,
+    "topWallOuterDepth": 0.3136,
+    "rimOuterWidth": 0.4576,
+    "rimOuterDepth": 0.3436,
+    "rimTopHeight": 0.235,
+    "wallThickness": 0.0055,
+    "innerFloorHeight": 0.018,
+    "handleArmLength": 0.172
+  },
+  "namedGroups": [
+    "Basket_BackAssembly",
+    "Basket_ProductSlot",
+    "Basket_FrontAssembly",
+    "Basket_HandleBack",
+    "Basket_HandleFront"
+  ],
+  "pivots": {
+    "root": [0.0, 0.0, 0.0],
+    "heroTiltPivot": [0.0, 0.08, 0.0],
+    "basketBodyCenter": [0.0, 0.1175, 0.0],
+    "backHandleHinge": [0.0, 0.226, -0.018],
+    "backHandlePinLeft": [-0.2253, 0.226, -0.018],
+    "backHandlePinRight": [0.2253, 0.226, -0.018],
+    "frontHandleHinge": [0.0, 0.226, 0.018],
+    "frontHandlePinLeft": [-0.2253, 0.226, 0.018],
+    "frontHandlePinRight": [0.2253, 0.226, 0.018]
+  },
+  "sockets": {
+    "innerFloorCenter": {
+      "position": [0.0, 0.018, 0.0],
+      "normal": [0.0, 1.0, 0.0],
+      "forward": [0.0, 0.0, 1.0],
+      "parentGroup": "Basket_ProductSlot",
+      "description": "Primary mounting surface for productImages cutouts and 3D product children inside the basket behind the front 3D lattice."
+    },
+    "frontRimAnchor": {
+      "position": [0.0, 0.235, 0.1718],
+      "normal": [0.0, 0.0, 1.0],
+      "up": [0.0, 1.0, 0.0],
+      "parentGroup": "Basket_FrontAssembly",
+      "description": "Front centerline apex of the rolled top rim lip for badge, price callout, or camera alignment."
+    },
+    "handleGripCenter": {
+      "position": [0.0, 0.3963, 0.0],
+      "normal": [0.0, 1.0, 0.0],
+      "forward": [0.0, 0.0, 1.0],
+      "state": "open-handles-carry",
+      "foldedBackGripCenter": [0.0, 0.2303, -0.19],
+      "foldedFrontGripCenter": [0.0, 0.2303, 0.19],
+      "description": "Midpoint between the two ergonomic handle grips in open carry pose."
+    }
+  },
+  "materials": {
+    "basketBody": {
+      "class": "THREE.MeshPhysicalMaterial",
+      "description": "Industrial semi-matte injection-molded PP with procedural micro-stipple roughnessMap and bumpMap (NoColorSpace).",
+      "metalness": 0.0,
+      "roughness": 0.46,
+      "clearcoat": 0.14,
+      "clearcoatRoughness": 0.48,
+      "albedoClamp": {
+        "maxLuminanceRatio": 0.85,
+        "minDarkHex": "#15171c"
+      },
+      "supportsPbr6Slot": true,
+      "supportsMaterialOverride": true
+    },
+    "handles": {
+      "class": "THREE.MeshStandardMaterial",
+      "finishes": {
+        "tpe-matte": {
+          "roughness": 0.62,
+          "metalness": 0.25,
+          "proceduralMap": "tpe-pebble-stipple (NoColorSpace)"
+        },
+        "brushed-metal": {
+          "roughness": 0.62,
+          "metalness": 0.85,
+          "proceduralMap": "anisotropic-brushed-linear (NoColorSpace)"
+        }
+      }
+    },
+    "productImages": {
+      "class": "THREE.MeshStandardMaterial",
+      "colorSpace": "THREE.SRGBColorSpace",
+      "transparent": true,
+      "alphaTest": 0.06,
+      "roughness": 0.65,
+      "contactShadow": true
+    }
+  },
+  "props": {
+    "basketColor": { "type": "string", "default": "#c8332b" },
+    "accentColor": { "type": "string", "default": "#2d323b" },
+    "handleFinish": { "type": "enum", "values": ["tpe-matte", "brushed-metal"], "default": "tpe-matte" },
+    "progress": { "type": "number", "min": 0, "max": 1, "default": 0.85 },
+    "handleOpenProgress": { "type": "number", "min": 0, "max": 1, "optional": true },
+    "rotateXDeg": { "type": "number", "default": 20 },
+    "enableIdleMotion": { "type": "boolean", "default": false },
+    "pbr": { "type": "Pbr6Slot", "optional": true },
+    "materialOverride": { "type": "THREE.Material", "optional": true },
+    "productImages": { "type": "ProductImageItem[]", "optional": true },
+    "children": { "type": "React.ReactNode", "optional": true },
+    "position": { "type": "[number, number, number]", "default": [0, 0, 0] },
+    "rotation": { "type": "[number, number, number]", "default": [0, 0, 0] },
+    "scale": { "type": "number | [number, number, number]", "default": 1 },
+    "castShadow": { "type": "boolean", "default": true },
+    "receiveShadow": { "type": "boolean", "default": true }
+  },
+  "compliance": {
+    "zeroCanvas": true,
+    "zeroGsap": true,
+    "zeroBrandIp": true,
+    "zeroThreeClock": true,
+    "zeroMathRandom": true,
+    "disposesOwnedResources": true,
+    "preservesExternalOverrides": true,
+    "real3DLatticeWalls": true,
+    "sandwichLayeringVerified": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "motion.JellySubtitleBar",
+  "domain": "motion",
+  "category": "general",
+  "slug": "JellySubtitleBar",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "adapter": "remotion-5tier",
+  "hasProgressProp": true,
+  "entry": "JellySubtitleBar.tsx",
+  "zone": "subtitle",
+  "description": "High-contrast dark frosted jelly subtitle cushion with deterministic active-word bounce highlighting synced to progress.",
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroCanvas": true,
+    "zeroBrandIp": true,
+    "deterministicProgressOnly": true
+  },
+  "safeZone": {
+    "canvasWidth": 1080,
+    "canvasHeight": 1920,
+    "maxWidth": 880,
+    "yRange": [1300, 1450]
+  }
+}

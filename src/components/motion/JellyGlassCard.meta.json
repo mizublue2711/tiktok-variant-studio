@@ -1,0 +1,25 @@
+{
+  "id": "motion.JellyGlassCard",
+  "domain": "motion",
+  "category": "general",
+  "slug": "JellyGlassCard",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "adapter": "remotion-5tier",
+  "hasProgressProp": true,
+  "entry": "JellyGlassCard.tsx",
+  "zone": "center-stage",
+  "description": "3D glassmorphism jelly stage card with progress-driven diagonal specular highlight sweep, hero/compact/metric variants, and staggered bullets.",
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroCanvas": true,
+    "zeroBrandIp": true,
+    "deterministicProgressOnly": true
+  },
+  "safeZone": {
+    "canvasWidth": 1080,
+    "canvasHeight": 1920,
+    "maxWidth": 880,
+    "yRange": [320, 1300]
+  }
+}

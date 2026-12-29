@@ -1,0 +1,25 @@
+{
+  "id": "motion.JellyPillBadge",
+  "domain": "motion",
+  "category": "general",
+  "slug": "JellyPillBadge",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "adapter": "remotion-5tier",
+  "hasProgressProp": true,
+  "entry": "JellyPillBadge.tsx",
+  "zone": "top-hud",
+  "description": "3D translucent jelly pill badge with glowing accent indicator or custom icon slot, deterministic underdamped spring entrance.",
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroCanvas": true,
+    "zeroBrandIp": true,
+    "deterministicProgressOnly": true
+  },
+  "safeZone": {
+    "canvasWidth": 1080,
+    "canvasHeight": 1920,
+    "maxWidth": 840,
+    "yRange": [140, 320]
+  }
+}

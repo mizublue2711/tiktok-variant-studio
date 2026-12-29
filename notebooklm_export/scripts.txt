@@ -1,0 +1,1030 @@
+
+========================================
+FILE: ./scripts/cutout_kfm_products.py
+========================================
+
+#!/usr/bin/env python3
+"""
+Convert clean Kingfoodmart product photos into tight-trimmed transparent RGBA PNGs
+ready for ShoppingCart3DStage (Cart_ProductSlot), and generate a gray-checkerboard
+contact sheet for visual QA.
+
+Algorithm (deterministic, zero external downloads):
+  1. Preserve existing alpha if input PNG/WebP already has real transparency.
+  2. Convert RGB -> LAB to separate lightness from chromaticity.
+  3. Border-seeded connected-component flood-fill using gradient-aware barrier
+     so faint studio background/shadows are removed without eating white trays
+     or white bottle labels.
+  4. Hole-fill interior regions so white packaging & glossy highlights stay 100% opaque.
+  5. Soft 1.5px outer edge feathering + white-defringe color decontamination.
+  6. Tight bounding-box trim on alpha > 8 with 10px uniform padding.
+  7. Save RGBA PNGs to public/campaigns/kingfoodmart_dai_tiec/products_png/
+     and render contact_sheet_rgba.png on a gray checkerboard.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from scipy import ndimage
+
+ROOT = Path(__file__).resolve().parent.parent
+MANIFEST_PATH = ROOT / "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/manifest.json"
+OUT_PNG_DIR = ROOT / "public/campaigns/kingfoodmart_dai_tiec/products_png"
+CONTACT_SHEET_PATH = (
+    ROOT / "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/contact_sheet_rgba.png"
+)
+
+PAD_PX = 10
+
+
+def _bg_flood_mask(rgb: np.ndarray) -> np.ndarray:
+    """Return boolean mask where True = background pixel."""
+    h, w, _ = rgb.shape
+    lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB).astype(np.float32)
+    L = lab[:, :, 0] * (100.0 / 255.0)
+    a = lab[:, :, 1] - 128.0
+    b = lab[:, :, 2] - 128.0
+    chroma = np.sqrt(a * a + b * b)
+
+    # Sample border pixels to estimate studio background color
+    border = np.concatenate(
+        [
+            rgb[:4, :, :].reshape(-1, 3),
+            rgb[-4:, :, :].reshape(-1, 3),
+            rgb[:, :4, :].reshape(-1, 3),
+            rgb[:, -4:, :].reshape(-1, 3),
+        ],
+        axis=0,
+    )
+    bg_rgb = np.median(border, axis=0).astype(np.uint8)
+    bg_lab = cv2.cvtColor(bg_rgb.reshape(1, 1, 3), cv2.COLOR_RGB2LAB).astype(np.float32)[0, 0]
+    bg_L = bg_lab[0] * (100.0 / 255.0)
+    bg_a = bg_lab[1] - 128.0
+    bg_b = bg_lab[2] - 128.0
+
+    dist = np.sqrt((L - bg_L) ** 2 + 2.2 * (a - bg_a) ** 2 + 2.2 * (b - bg_b) ** 2)
+
+    # Strong pure-white / near-white background candidate
+    strict_bg = (dist < 6.0) & (L > 92.0) & (chroma < 5.5)
+
+    # Edge strength barrier to prevent bleeding into pale trays or white bottles
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY).astype(np.float32)
+    gray_blur = cv2.GaussianBlur(gray, (3, 3), 0.7)
+    gx = cv2.Sobel(gray_blur, cv2.CV_32F, 1, 0, ksize=3)
+    gy = cv2.Sobel(gray_blur, cv2.CV_32F, 0, 1, ksize=3)
+    grad = np.sqrt(gx * gx + gy * gy)
+
+    # Connected component from image border through strict_bg
+    labeled, _ = ndimage.label(strict_bg)
+    border_labels = set(labeled[0, :]) | set(labeled[-1, :]) | set(labeled[:, 0]) | set(labeled[:, -1])
+    border_labels.discard(0)
+    bg = np.isin(labeled, list(border_labels))
+
+    # Second pass: swallow ultra-soft outer anti-alias / faint studio drop-shadow pixels
+    # adjacent to bg as long as they have very low gradient and low chroma
+    soft_bg_cand = (
+        (L > 82.0)
+        & (chroma < 4.5)
+        & (dist < 18.0)
+        & (grad < 10.0)
+    )
+    allowed = bg | soft_bg_cand
+    labeled2, _ = ndimage.label(allowed)
+    border_labels2 = (
+        set(labeled2[0, :]) | set(labeled2[-1, :]) | set(labeled2[:, 0]) | set(labeled2[:, -1])
+    )
+    border_labels2.discard(0)
+    bg = np.isin(labeled2, list(border_labels2))
+
+    return bg
+
+
+def remove_white_bg_to_rgba(img: Image.Image) -> Image.Image:
+    rgba = np.array(img.convert("RGBA"))
+    # If image already carries genuine transparency around borders, keep it
+    alpha_in = rgba[:, :, 3]
+    border_alpha = np.concatenate(
+        [alpha_in[0, :], alpha_in[-1, :], alpha_in[:, 0], alpha_in[:, -1]]
+    )
+    if (border_alpha < 30).mean() > 0.5 and (alpha_in < 250).mean() > 0.05:
+        return Image.fromarray(rgba, mode="RGBA")
+
+    rgb = rgba[:, :, :3]
+    h, w, _ = rgb.shape
+    bg = _bg_flood_mask(rgb)
+    fg = ~bg
+
+    # Remove tiny isolated dust/speckle components (< 0.15% of image area)
+    labeled_fg, num_fg = ndimage.label(fg)
+    if num_fg > 0:
+        sizes = ndimage.sum(fg, labeled_fg, range(1, num_fg + 1))
+        min_area = max(40, int(h * w * 0.0015))
+        keep_ids = [i + 1 for i, s in enumerate(sizes) if s >= min_area]
+        if keep_ids:
+            fg = np.isin(labeled_fg, keep_ids)
+
+    # Fill interior holes so white labels/reflections stay 100% solid
+    fg = ndimage.binary_fill_holes(fg)
+
+    # Build soft alpha strictly along a thin outer transition ring (anti-aliasing)
+    kernel3 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+    fg_u8 = fg.astype(np.uint8) * 255
+    eroded = cv2.erode(fg_u8, kernel3, iterations=1)
+    edge_ring = (fg_u8 > 0) & (eroded == 0)
+
+    alpha = fg_u8.astype(np.float32) / 255.0
+
+    # Color-distance ramp on the 1px outer ring to remove white jpeg fringes
+    lab = cv2.cvtColor(rgb, cv2.COLOR_RGB2LAB).astype(np.float32)
+    L = lab[:, :, 0] * (100.0 / 255.0)
+    a_ch = lab[:, :, 1] - 128.0
+    b_ch = lab[:, :, 2] - 128.0
+    chroma = np.sqrt(a_ch * a_ch + b_ch * b_ch)
+    whiteness = np.clip((L - 82.0) / 18.0, 0.0, 1.0) * np.clip((10.0 - chroma) / 10.0, 0.0, 1.0)
+    alpha[edge_ring] = np.clip(1.0 - whiteness[edge_ring] * 0.85, 0.15, 1.0)
+
+    # Tiny Gaussian blur on alpha only along edge band for silky smooth curves
+    alpha_blur = cv2.GaussianBlur(alpha, (3, 3), 0.6)
+    alpha = np.where(eroded > 0, 1.0, alpha_blur)
+    alpha = np.where(alpha < 0.03, 0.0, alpha)
+
+    # Defringe semi-transparent boundary pixels against pure white background
+    out_rgb = rgb.astype(np.float32).copy()
+    semi = (alpha > 0.05) & (alpha < 0.96)
+    if np.any(semi):
+        a_s = alpha[semi, None]
+        out_rgb[semi] = np.clip((out_rgb[semi] - (1.0 - a_s) * 255.0) / np.maximum(a_s, 0.15), 0.0, 255.0)
+
+    out_rgba = np.dstack([out_rgb.astype(np.uint8), (np.clip(alpha, 0.0, 1.0) * 255.0).astype(np.uint8)])
+    return Image.fromarray(out_rgba, mode="RGBA")
+
+
+def trim_with_padding(img_rgba: Image.Image, pad: int = PAD_PX) -> Image.Image:
+    arr = np.array(img_rgba)
+    alpha = arr[:, :, 3]
+    ys, xs = np.where(alpha > 8)
+    if len(xs) == 0 or len(ys) == 0:
+        return img_rgba
+    x0, x1 = int(xs.min()), int(xs.max()) + 1
+    y0, y1 = int(ys.min()), int(ys.max()) + 1
+    cropped = img_rgba.crop((x0, y0, x1, y1))
+    cw, ch = cropped.size
+    canvas = Image.new("RGBA", (cw + pad * 2, ch + pad * 2), (0, 0, 0, 0))
+    canvas.paste(cropped, (pad, pad))
+    return canvas
+
+
+def make_checkerboard(w: int, h: int, tile: int = 16) -> Image.Image:
+    yy, xx = np.indices((h, w))
+    grid = ((xx // tile) + (yy // tile)) % 2
+    c1 = np.array([170, 170, 170], dtype=np.uint8)
+    c2 = np.array([218, 218, 218], dtype=np.uint8)
+    rgb = np.where(grid[:, :, None] == 0, c1, c2)
+    return Image.fromarray(rgb, mode="RGB")
+
+
+def build_contact_sheet(entries: list[tuple[str, Path, tuple[int, int], float]]) -> None:
+    cols = 5
+    rows = math.ceil(len(entries) / cols)
+    cell_w, cell_h = 340, 360
+    img_box_h = 288
+    margin = 20
+    header_h = 56
+    sheet_w = cols * cell_w + (cols + 1) * margin
+    sheet_h = header_h + rows * cell_h + (rows + 1) * margin
+
+    sheet = Image.new("RGB", (sheet_w, sheet_h), (28, 32, 38))
+    draw = ImageDraw.Draw(sheet)
+
+    try:
+        font_title = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 22)
+        font_lbl = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Bold.ttf", 14)
+        font_sub = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", 12)
+    except Exception:
+        font_title = ImageFont.load_default()
+        font_lbl = ImageFont.load_default()
+        font_sub = ImageFont.load_default()
+
+    draw.text(
+        (margin, 16),
+        f"Kingfoodmart Hero Product Cutouts QA ({len(entries)} RGBA PNGs, {PAD_PX}px pad)",
+        fill=(245, 247, 250),
+        font=font_title,
+    )
+
+    for idx, (key, path, (w, h), transp_pct) in enumerate(entries):
+        r = idx // cols
+        c = idx % cols
+        x = margin + c * (cell_w + margin)
+        y = header_h + margin + r * (cell_h + margin)
+
+        # Checkerboard panel
+        checker = make_checkerboard(cell_w, img_box_h, tile=16)
+        prod = Image.open(path).convert("RGBA")
+        # Fit with small visual inset
+        max_w, max_h = cell_w - 24, img_box_h - 24
+        scale = min(max_w / prod.width, max_h / prod.height)
+        nw = max(1, int(round(prod.width * scale)))
+        nh = max(1, int(round(prod.height * scale)))
+        prod_resized = prod.resize((nw, nh), Image.Resampling.LANCZOS)
+        px = (cell_w - nw) // 2
+        py = (img_box_h - nh) // 2
+        checker.paste(prod_resized, (px, py), prod_resized)
+        sheet.paste(checker, (x, y))
+
+        # Subtle border & footer bar
+        draw.rectangle([x, y, x + cell_w - 1, y + cell_h - 1], outline=(70, 78, 90), width=1)
+        draw.rectangle([x, y + img_box_h, x + cell_w - 1, y + cell_h - 1], fill=(40, 45, 54))
+        draw.text((x + 12, y + img_box_h + 10), f"{idx + 1:02d}. {key}.png", fill=(255, 210, 140), font=font_lbl)
+        draw.text(
+            (x + 12, y + img_box_h + 34),
+            f"{w}x{h} px  |  alpha=0: {transp_pct:.0f}%",
+            fill=(205, 212, 222),
+            font=font_sub,
+        )
+
+    CONTACT_SHEET_PATH.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(CONTACT_SHEET_PATH, "PNG")
+    print(f"Contact sheet saved: {CONTACT_SHEET_PATH.relative_to(ROOT)} ({sheet_w}x{sheet_h})")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--all", action="store_true", help="Process all 28 products instead of 13 heroes")
+    args = parser.parse_args()
+
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    items = manifest["items"]
+    if not args.all:
+        items = [it for it in items if it.get("heroKey")]
+
+    OUT_PNG_DIR.mkdir(parents=True, exist_ok=True)
+    entries = []
+    for it in items:
+        key = it.get("heroKey") or f"{it['imgId']}_{it['sku']}"
+        src_path = ROOT / it["outputFile"]
+        img = Image.open(src_path)
+        cutout = remove_white_bg_to_rgba(img)
+        trimmed = trim_with_padding(cutout, pad=PAD_PX)
+        out_path = OUT_PNG_DIR / f"{key}.png"
+        trimmed.save(out_path, "PNG", optimize=True)
+
+        alpha = np.array(trimmed)[:, :, 3]
+        transp_pct = float((alpha < 8).mean() * 100.0)
+        print(f"  {key:18s} {src_path.name:28s} -> {trimmed.size[0]:4d}x{trimmed.size[1]:4d} px | transp={transp_pct:4.1f}% | {it['sourceType']}")
+        entries.append((key, out_path, trimmed.size, transp_pct))
+
+    build_contact_sheet(entries)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+========================================
+FILE: ./scripts/fetch_clean_kfm_products.py
+========================================
+
+#!/usr/bin/env python3
+"""
+Fetch clean (non-framed) Kingfoodmart / Onelife product images for all 28 products
+listed in campaigns/kingfoodmart_dai_tiec/_scraped/landing_audit.json.
+
+Strategy per product:
+  1. Probe unframed GCS URLs derived from the decoded *-noel.jpg URL
+     (e.g., <SKU>.jpg, <SKU>.png, <SKU>.webp, <SKU>-1.jpg).
+  2. If a PDP href is available and step 1 fails, fetch PDP HTML and search
+     for unframed image URLs matching the SKU / product.
+  3. Fallback: remove the identical static Noel campaign overlay computed across
+     all 28 local 1360x1360 images_usable/*-noel_*.jpg files, replacing overlay
+     pixels with pure white and cropping inside the outer red frame border.
+
+Outputs:
+  - campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/<img_id>_<sku>.<ext>
+  - campaigns/kingfoodmart_dai_tiec/_scraped/products_clean/manifest.json
+"""
+
+from __future__ import annotations
+
+import base64
+import io
+import json
+import os
+import re
+import ssl
+import sys
+import urllib.error
+import urllib.request
+from pathlib import Path
+from typing import Optional
+
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+AUDIT_JSON = ROOT / "campaigns/kingfoodmart_dai_tiec/_scraped/landing_audit.json"
+USABLE_DIR = ROOT / "campaigns/kingfoodmart_dai_tiec/_scraped/images_usable"
+OUT_DIR = ROOT / "campaigns/kingfoodmart_dai_tiec/_scraped/products_clean"
+
+# 13 hero products already mapped in src/campaigns/kingfoodmart_dai_tiec/brand.ts
+HERO_KEY_BY_IMG_ID = {
+    "img_009": "ca_saba",
+    "img_008": "tom_the_non",
+    "img_012": "ga_muoi",
+    "img_011": "chan_gio_heo",
+    "img_016": "cha_gio_hai_san",
+    "img_017": "ha_cao_muc",
+    "img_015": "xuc_xich_uc_ga",
+    "img_022": "sot_dau_dam",
+    "img_027": "nuoc_mam",
+    "img_025": "mayonnaise_simply",
+    "img_031": "gao_st25",
+    "img_023": "power100_giat",
+    "img_028": "power100_rua_chen",
+}
+
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    )
+}
+SSL_CTX = ssl.create_default_context()
+
+
+def decode_onelife(url: str) -> str:
+    """Recursively decode base64 img.onelife.vn proxy URLs to the raw GCS URL."""
+    parts = url.split("/")
+    for p in reversed(parts):
+        p_clean = p.split(".")[0]
+        if p_clean.startswith("aHR0"):
+            padded = p_clean + "=" * ((4 - len(p_clean) % 4) % 4)
+            try:
+                decoded = base64.b64decode(padded).decode("utf-8")
+                if "img.onelife.vn" in decoded:
+                    inner = decode_onelife(decoded)
+                    return inner or decoded
+                return decoded
+            except Exception:
+                continue
+    return url
+
+
+def has_red_campaign_frame(img: Image.Image) -> bool:
+    """Detect the Noel campaign red border/banner."""
+    rgb = np.array(img.convert("RGB"))
+    h, w, _ = rgb.shape
+    if h < 100 or w < 100:
+        return True
+    # Check top strip and left/right vertical border strips for solid campaign red
+    top = rgb[: max(10, int(h * 0.04)), :]
+    left = rgb[:, : max(6, int(w * 0.025))]
+    right = rgb[:, -max(6, int(w * 0.025)) :]
+
+    def red_ratio(strip: np.ndarray) -> float:
+        mask = (strip[:, :, 0] > 150) & (strip[:, :, 1] < 80) & (strip[:, :, 2] < 80)
+        return float(mask.mean())
+
+    return red_ratio(top) > 0.35 or (red_ratio(left) > 0.45 and red_ratio(right) > 0.45)
+
+
+def fetch_bytes(url: str, timeout: int = 8) -> Optional[bytes]:
+    req = urllib.request.Request(url, headers=HEADERS)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+            if resp.status == 200:
+                return resp.read()
+    except Exception:
+        return None
+    return None
+
+
+def try_download_clean_image(urls: list[str]) -> Optional[tuple[str, Image.Image, bytes]]:
+    for url in urls:
+        data = fetch_bytes(url)
+        if not data or len(data) < 5_000:
+            continue
+        try:
+            img = Image.open(io.BytesIO(data))
+            img.load()
+        except Exception:
+            continue
+        w, h = img.size
+        if w < 500 or h < 500:
+            continue
+        if has_red_campaign_frame(img):
+            continue
+        return url, img, data
+    return None
+
+
+def extract_pdp_candidate_urls(href: str, sku: str) -> list[str]:
+    """Fetch Kingfoodmart PDP HTML and extract unframed image URLs."""
+    full_url = f"https://kingfoodmart.com{href}" if href.startswith("/") else href
+    raw = fetch_bytes(full_url, timeout=10)
+    if not raw:
+        return []
+    html = raw.decode("utf-8", errors="ignore")
+    # Collect any storage.googleapis.com/onelife-public URLs and decode img.onelife.vn
+    candidates: list[str] = []
+    for m in re.findall(r"https://storage\.googleapis\.com/onelife-public/[^\"'\\\s<>]+", html):
+        if "noel" not in m.lower() and sku in m:
+            candidates.append(m)
+    for m in re.findall(r"https://img\.onelife\.vn/[^\"'\\\s<>]+\.(?:webp|jpg|jpeg|png)", html):
+        dec = decode_onelife(m)
+        if "noel" not in dec.lower() and sku in dec and "storage.googleapis.com" in dec:
+            candidates.append(dec)
+    # Deduplicate preserving order
+    seen = set()
+    out = []
+    for c in candidates:
+        if c not in seen:
+            seen.add(c)
+            out.append(c)
+    return out[:6]
+
+
+def compute_static_overlay_mask(local_paths: list[Path]) -> np.ndarray:
+    """
+    Compute pixels that belong to the identical Noel campaign overlay stamped on
+    all 28 1360x1360 local images (low variance across images & non-white color).
+    """
+    stack = []
+    for p in local_paths:
+        arr = np.array(Image.open(p).convert("RGB"), dtype=np.float32)
+        if arr.shape[:2] == (1360, 1360):
+            stack.append(arr)
+    arr_stack = np.stack(stack, axis=0)
+    std_max = arr_stack.std(axis=0).max(axis=2)
+    mean_rgb = arr_stack.mean(axis=0)
+    non_white = (mean_rgb < 245).any(axis=2)
+    static = (std_max < 8.0) & non_white
+    # Restrict overlay mask to the border regions (never touch central product core)
+    # Top 315px, bottom starting at 1125px, left 105px, right starting at 1300px
+    region = np.zeros_like(static, dtype=bool)
+    region[:315, :] = True
+    region[1125:, :] = True
+    region[:, :105] = True
+    region[:, 1300:] = True
+    mask = static & region
+    return mask
+
+
+def clean_with_overlay_mask(img_path: Path, overlay_mask: np.ndarray) -> Image.Image:
+    rgb = np.array(Image.open(img_path).convert("RGB"))
+    # Dilate slightly (2px) to catch anti-aliased fringe of red ribbon / text / snowflakes
+    import cv2
+
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+    dilated = cv2.dilate(overlay_mask.astype(np.uint8) * 255, kernel, iterations=1) > 0
+    rgb[dilated] = 255
+
+    # Crop out the far-outer red frame strip (always border), leaving generous white canvas
+    cropped = rgb[195:1145, 55:1305]
+    return Image.fromarray(cropped)
+
+
+def main() -> int:
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    with open(AUDIT_JSON, encoding="utf-8") as f:
+        audit = json.load(f)
+
+    # Map resolvedUrl -> img_XXX
+    img_by_url = {im["resolvedUrl"]: im for im in audit.get("images", [])}
+    usable_files = sorted(USABLE_DIR.iterdir())
+
+    # Map alt/text -> PDP href from desktop/mobile sections
+    href_by_name: dict[str, str] = {}
+    for vp in ("desktop", "mobile"):
+        for sec in audit.get(vp, {}).get("sections", []):
+            for cta in sec.get("content", {}).get("ctas", []):
+                href = cta.get("href")
+                if not href or not href.startswith("/"):
+                    continue
+                text = cta.get("text", "")
+                href_by_name[text] = href
+
+    # Gather all 28 local paths first for overlay mask fallback
+    records = []
+    local_paths: list[Path] = []
+    for p in audit.get("products", []):
+        alt = p.get("alt", "")
+        src = p.get("imgSrc", "")
+        im_entry = img_by_url.get(src, {})
+        im_id = im_entry.get("id", "unknown")
+        matches = [fp for fp in usable_files if fp.name.startswith(f"{im_id}_")]
+        local_path = matches[0] if matches else None
+        if local_path:
+            local_paths.append(local_path)
+
+        raw_gcs = decode_onelife(src)
+        sku_match = re.search(r"/([^/]+?)-noel\.(?:jpg|jpeg|png|webp)$", raw_gcs, re.I)
+        sku = sku_match.group(1) if sku_match else im_id
+
+        # Match PDP href if present
+        pdp_href = None
+        for txt, h in href_by_name.items():
+            if alt and alt[:25].lower() in txt.lower():
+                pdp_href = h
+                break
+
+        records.append(
+            {
+                "imgId": im_id,
+                "heroKey": HERO_KEY_BY_IMG_ID.get(im_id),
+                "alt": alt,
+                "sku": sku,
+                "rawGcsNoel": raw_gcs,
+                "pdpHref": pdp_href,
+                "localPath": local_path,
+            }
+        )
+
+    print(f"Found {len(records)} products ({len(local_paths)} local usable files).")
+    overlay_mask = compute_static_overlay_mask(local_paths) if local_paths else None
+
+    network_ok = True
+    manifest = []
+    counts = {"cdn_clean": 0, "pdp_clean": 0, "overlay_cropped": 0}
+
+    for idx, rec in enumerate(records, 1):
+        sku = rec["sku"]
+        im_id = rec["imgId"]
+        base_name = f"{im_id}_{sku}"
+        result = None
+        source_type = ""
+        source_url = ""
+
+        if network_ok:
+            # Step 1: Try unframed GCS candidates directly
+            gcs_base = f"https://storage.googleapis.com/onelife-public/{sku}"
+            gcs_candidates = [
+                f"{gcs_base}.jpg",
+                f"{gcs_base}.png",
+                f"{gcs_base}.webp",
+                f"{gcs_base}-1.jpg",
+                f"{gcs_base}-2.jpg",
+                f"{gcs_base}_1.jpg",
+            ]
+            hit = try_download_clean_image(gcs_candidates)
+            if hit:
+                source_url, img_obj, raw_bytes = hit
+                ext = Path(source_url.split("?")[0]).suffix.lower() or ".jpg"
+                out_path = OUT_DIR / f"{base_name}{ext}"
+                out_path.write_bytes(raw_bytes)
+                result = (out_path, img_obj.size)
+                source_type = "cdn_clean"
+            elif rec["pdpHref"]:
+                # Step 2: Check PDP HTML for unframed image URLs
+                pdp_urls = extract_pdp_candidate_urls(rec["pdpHref"], sku)
+                hit = try_download_clean_image(pdp_urls)
+                if hit:
+                    source_url, img_obj, raw_bytes = hit
+                    ext = Path(source_url.split("?")[0]).suffix.lower() or ".jpg"
+                    out_path = OUT_DIR / f"{base_name}{ext}"
+                    out_path.write_bytes(raw_bytes)
+                    result = (out_path, img_obj.size)
+                    source_type = "pdp_clean"
+
+            # If very first product fails all network fetches, probe one host quickly
+            if idx == 1 and result is None:
+                probe = fetch_bytes("https://storage.googleapis.com/onelife-public/8938568878002-noel.jpg", timeout=5)
+                if probe is None:
+                    print("Network unavailable — switching straight to local static-overlay fallback.")
+                    network_ok = False
+
+        if result is None and rec["localPath"] is not None and overlay_mask is not None:
+            # Step 3: Static overlay mask + crop fallback
+            cleaned = clean_with_overlay_mask(rec["localPath"], overlay_mask)
+            out_path = OUT_DIR / f"{base_name}.png"
+            cleaned.save(out_path, "PNG")
+            result = (out_path, cleaned.size)
+            source_type = "overlay_cropped"
+            source_url = str(rec["localPath"].relative_to(ROOT))
+
+        if result:
+            out_path, (w, h) = result
+            counts[source_type] += 1
+            print(f"[{idx:2d}/28] {source_type:15s} {w}x{h:4d}  {im_id}  {rec['heroKey'] or '-':18s}  {rec['alt'][:40]}")
+            manifest.append(
+                {
+                    "imgId": im_id,
+                    "heroKey": rec["heroKey"],
+                    "sku": sku,
+                    "alt": rec["alt"],
+                    "sourceType": source_type,
+                    "sourceUrl": source_url,
+                    "outputFile": str(out_path.relative_to(ROOT)),
+                    "width": w,
+                    "height": h,
+                }
+            )
+        else:
+            print(f"[{idx:2d}/28] FAILED          {im_id}  {rec['alt']}")
+
+    manifest_path = OUT_DIR / "manifest.json"
+    manifest_path.write_text(
+        json.dumps({"counts": counts, "total": len(manifest), "items": manifest}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    print(f"\nDone! Summary: {counts} | manifest: {manifest_path.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+========================================
+FILE: ./scripts/generate_repo_tree.py
+========================================
+
+#!/usr/bin/env python3
+"""
+Quét cây thư mục repository để cập nhật TREE.txt và kiểm tra whitelist cho pre-commit hook.
+
+Usage:
+  python3 scripts/generate_repo_tree.py
+  python3 scripts/generate_repo_tree.py --check-whitelist
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+ALLOWED_ROOT_FILES = {
+    "AGENT.md",
+    "TREE.txt",
+    "STATE.json",
+    "package.json",
+    "package-lock.json",
+    ".gitignore",
+}
+
+ALLOWED_ROOT_DIRS = {
+    "docs",
+    "config",
+    "assets",
+    "vendor",
+    "templates",
+    "scripts",
+    "projects",
+    "notebooklm_export",
+}
+
+IGNORED_DIRS = {
+    ".git",
+    "node_modules",
+    "__pycache__",
+    ".hyperframes",
+}
+
+IGNORED_FILES = {
+    ".DS_Store",
+}
+
+
+def is_ignored_rel(rel_parts: tuple[str, ...]) -> bool:
+    if not rel_parts:
+        return False
+    if rel_parts[0] in IGNORED_DIRS:
+        return True
+    if any(p in IGNORED_DIRS for p in rel_parts):
+        return True
+    if rel_parts[-1] in IGNORED_FILES:
+        return True
+    if len(rel_parts) >= 3 and rel_parts[0] == "projects" and rel_parts[2] in {"build", "out"}:
+        return True
+    return False
+
+
+def build_tree_lines(base: Path, prefix: str = "", rel_prefix: tuple[str, ...] = ()) -> list[str]:
+    entries = sorted(
+        base.iterdir(),
+        key=lambda p: (not p.is_dir(), p.name.lower()),
+    )
+    visible: list[Path] = []
+    for entry in entries:
+        rel_parts = rel_prefix + (entry.name,)
+        if is_ignored_rel(rel_parts):
+            continue
+        if rel_prefix == ():
+            if entry.is_dir() and entry.name not in ALLOWED_ROOT_DIRS:
+                continue
+            if entry.is_file() and entry.name not in ALLOWED_ROOT_FILES:
+                continue
+        visible.append(entry)
+
+    lines: list[str] = []
+    for idx, entry in enumerate(visible):
+        is_last = idx == len(visible) - 1
+        connector = "└── " if is_last else "├── "
+        suffix = "/" if entry.is_dir() else ""
+        lines.append(f"{prefix}{connector}{entry.name}{suffix}")
+        if entry.is_dir():
+            extension = "    " if is_last else "│   "
+            lines.extend(build_tree_lines(entry, prefix + extension, rel_prefix + (entry.name,)))
+    return lines
+
+
+def check_whitelist() -> list[str]:
+    violations: list[str] = []
+
+    # Check top-level entries on disk (ignoring gitignored/runtime folders)
+    for entry in sorted(ROOT.iterdir(), key=lambda p: p.name.lower()):
+        if entry.name in IGNORED_DIRS or entry.name in IGNORED_FILES:
+            continue
+        if entry.is_dir() and entry.name not in ALLOWED_ROOT_DIRS:
+            violations.append(f"Disallowed root directory: {entry.name}/")
+        elif entry.is_file() and entry.name not in ALLOWED_ROOT_FILES:
+            violations.append(f"Disallowed root file: {entry.name}")
+
+    # Also inspect git staged files if inside a git repo
+    try:
+        res = subprocess.run(
+            ["git", "diff", "--cached", "--name-only"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if res.returncode == 0:
+            for line in res.stdout.splitlines():
+                rel = line.strip()
+                if not rel:
+                    continue
+                parts = Path(rel).parts
+                if len(parts) == 1:
+                    if parts[0] not in ALLOWED_ROOT_FILES:
+                        violations.append(f"Staged disallowed root file: {rel}")
+                else:
+                    if parts[0] not in ALLOWED_ROOT_DIRS:
+                        violations.append(f"Staged file outside whitelisted root dir: {rel}")
+    except FileNotFoundError:
+        pass
+
+    return sorted(set(violations))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Generate TREE.txt and enforce repo whitelist.")
+    parser.add_argument(
+        "--check-whitelist",
+        action="store_true",
+        help="Validate root files/folders and staged paths against whitelist.",
+    )
+    parser.add_argument(
+        "--no-write",
+        action="store_true",
+        help="Do not overwrite TREE.txt.",
+    )
+    args = parser.parse_args()
+
+    if args.check_whitelist:
+        violations = check_whitelist()
+        if violations:
+            print("FAIL-CLOSED: Whitelist violations detected:", file=sys.stderr)
+            for v in violations:
+                print(f"  - {v}", file=sys.stderr)
+            return 1
+
+    if not args.no_write:
+        header = f"{ROOT.name}/"
+        lines = [header] + build_tree_lines(ROOT)
+        tree_path = ROOT / "TREE.txt"
+        tree_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        print(f"Updated {tree_path.relative_to(ROOT)} ({len(lines)} lines).")
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+========================================
+FILE: ./scripts/validate_variants.ts
+========================================
+
+#!/usr/bin/env tsx
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ResolvedTimelineSchema } from '../configs/schemas/ResolvedTimeline.schema';
+import {
+  VariantIdEnum,
+  VariantPresetSchema,
+} from '../configs/schemas/TikTokVariant.schema';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = path.resolve(__dirname, '..');
+const PRESETS_DIR = path.join(ROOT_DIR, 'configs', 'presets');
+const CAMPAIGNS_DIR = path.join(ROOT_DIR, 'campaigns');
+const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
+
+function isExternalUrl(src: string): boolean {
+  return (
+    src.startsWith('http://') ||
+    src.startsWith('https://') ||
+    src.startsWith('data:') ||
+    src.startsWith('blob:')
+  );
+}
+
+function checkPublicFileExists(relPath: string): boolean {
+  if (isExternalUrl(relPath)) return true;
+  const cleanRel = relPath.startsWith('/') ? relPath.slice(1) : relPath;
+  const fullPath = path.join(PUBLIC_DIR, cleanRel);
+  return fs.existsSync(fullPath);
+}
+
+function formatZodIssues(
+  issues: Array<{ path: Array<string | number>; message: string }>
+): string {
+  return issues
+    .map((issue) => {
+      const loc = issue.path.length > 0 ? issue.path.join('.') : '<root>';
+      return `    - [${loc}] ${issue.message}`;
+    })
+    .join('\n');
+}
+
+function validatePresets(): { ok: boolean; count: number } {
+  console.log('\n🔍 Kiểm tra presets trong configs/presets/ ...');
+
+  if (!fs.existsSync(PRESETS_DIR)) {
+    console.error(`❌ Không tìm thấy thư mục ${PRESETS_DIR}`);
+    return { ok: false, count: 0 };
+  }
+
+  const files = fs
+    .readdirSync(PRESETS_DIR)
+    .filter((f) => f.endsWith('.json'))
+    .sort();
+
+  if (files.length === 0) {
+    console.error('❌ Không có file preset nào trong configs/presets/.');
+    return { ok: false, count: 0 };
+  }
+
+  const seenIds = new Set<string>();
+  let hasError = false;
+
+  for (const file of files) {
+    const fullPath = path.join(PRESETS_DIR, file);
+    let json: unknown;
+    try {
+      json = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+    } catch (err) {
+      console.error(`  ❌ ${file}: JSON không hợp lệ (${(err as Error).message})`);
+      hasError = true;
+      continue;
+    }
+
+    const parsed = VariantPresetSchema.safeParse(json);
+    if (!parsed.success) {
+      console.error(`  ❌ ${file}:`);
+      console.error(formatZodIssues(parsed.error.issues));
+      hasError = true;
+      continue;
+    }
+
+    const id = parsed.data.variantId;
+    if (seenIds.has(id)) {
+      console.error(`  ❌ ${file}: Trùng lặp variantId "${id}".`);
+      hasError = true;
+      continue;
+    }
+    seenIds.add(id);
+
+    console.log(
+      `  ✅ ${id} (${file}) — ${parsed.data.beats.length} beats, ${parsed.data.durationInFrames} frames (${(parsed.data.durationInFrames / parsed.data.fps).toFixed(1)}s)`
+    );
+  }
+
+  const expectedIds = VariantIdEnum.options;
+  const missingIds = expectedIds.filter((id) => !seenIds.has(id));
+  if (missingIds.length > 0) {
+    console.error(`  ❌ Thiếu preset cho các variantId: ${missingIds.join(', ')}`);
+    hasError = true;
+  }
+
+  return { ok: !hasError, count: seenIds.size };
+}
+
+function validateCampaign(campaignName: string): boolean {
+  const generatedDir = path.join(CAMPAIGNS_DIR, campaignName, '.generated');
+  console.log(
+    `\n🔍 Kiểm tra manifest chiến dịch "${campaignName}" tại campaigns/${campaignName}/.generated/ ...`
+  );
+
+  if (!fs.existsSync(generatedDir)) {
+    console.error(
+      `❌ Không tìm thấy thư mục ${generatedDir}. Hãy chạy "npm run ingest -- ${campaignName}" trước.`
+    );
+    return false;
+  }
+
+  const files = fs
+    .readdirSync(generatedDir)
+    .filter((f) => f.endsWith('.json'))
+    .sort();
+
+  if (files.length === 0) {
+    console.error(`❌ Không có file manifest nào trong ${generatedDir}.`);
+    return false;
+  }
+
+  let hasError = false;
+  let totalAssetChecks = 0;
+
+  for (const file of files) {
+    const fullPath = path.join(generatedDir, file);
+    let json: unknown;
+    try {
+      json = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+    } catch (err) {
+      console.error(`  ❌ ${file}: JSON không hợp lệ (${(err as Error).message})`);
+      hasError = true;
+      continue;
+    }
+
+    const parsed = ResolvedTimelineSchema.safeParse(json);
+    if (!parsed.success) {
+      console.error(`  ❌ ${file}: Không khớp ResolvedTimelineSchema`);
+      console.error(formatZodIssues(parsed.error.issues));
+      hasError = true;
+      continue;
+    }
+
+    const timeline = parsed.data;
+    const missingAssets: string[] = [];
+
+    const checkRef = (label: string, src?: string) => {
+      if (!src) return;
+      totalAssetChecks += 1;
+      if (!checkPublicFileExists(src)) {
+        missingAssets.push(`${label}: public/${src}`);
+      }
+    };
+
+    checkRef('voPath', timeline.voPath);
+    checkRef('bgmPath', timeline.bgmPath);
+    checkRef('logoPath', timeline.logoPath);
+
+    for (const beat of timeline.beats) {
+      checkRef(`beat[${beat.id}].mediaSrc`, beat.mediaSrc);
+    }
+
+    if (missingAssets.length > 0) {
+      console.error(`  ❌ ${file}: Thiếu tài nguyên trong public/:`);
+      for (const item of missingAssets) {
+        console.error(`    - ${item}`);
+      }
+      hasError = true;
+      continue;
+    }
+
+    console.log(
+      `  ✅ ${file} — ${timeline.beats.length} beats, ${timeline.durationInFrames} frames, 100% media hợp lệ`
+    );
+  }
+
+  console.log(`   Tổng số lượt kiểm tra file media/audio trong public/: ${totalAssetChecks}`);
+  return !hasError;
+}
+
+function main() {
+  const args = process.argv.slice(2).filter((arg) => arg !== '--');
+  const campaignName = args.find((arg) => !arg.startsWith('--'));
+
+  const presetResult = validatePresets();
+  let campaignOk = true;
+
+  if (campaignName) {
+    campaignOk = validateCampaign(campaignName);
+  }
+
+  if (!presetResult.ok || !campaignOk) {
+    console.error('\n❌ Validation thất bại.\n');
+    process.exit(1);
+  }
+
+  console.log(
+    `\n✅ Validation thành công (${presetResult.count} presets${campaignName ? ` + chiến dịch "${campaignName}"` : ''}).\n`
+  );
+}
+
+main();

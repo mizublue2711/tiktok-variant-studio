@@ -1,0 +1,141 @@
+
+========================================
+FILE: ./out/kingfoodmart_dai_tiec/_qa/overlap_report.json
+========================================
+
+{
+  "campaignName": "kingfoodmart_dai_tiec",
+  "ratios": [
+    "9:16"
+  ],
+  "totalChecks": 110,
+  "violations": []
+}
+
+========================================
+FILE: ./out/kingfoodmart_dai_tiec/_qa/safezone_report.json
+========================================
+
+{
+  "campaignName": "kingfoodmart_dai_tiec",
+  "checkedAt": "2026-12-29T20:16:38.314Z",
+  "ratios": [
+    "9:16"
+  ],
+  "overallStatus": "pass",
+  "results": [
+    {
+      "variantId": "v08",
+      "aspectRatio": "9:16",
+      "canvas": {
+        "width": 1080,
+        "height": 1920
+      },
+      "durationInFrames": 600,
+      "safeZone": {
+        "left": 80,
+        "right": 960,
+        "top": 140,
+        "bottom": 1580
+      },
+      "zoneBoxes": {
+        "TimelineProgressPill": {
+          "left": 80,
+          "right": 960,
+          "top": 140,
+          "bottom": 206
+        },
+        "JellyPillBadge": {
+          "left": 80,
+          "right": 960,
+          "top": 210,
+          "bottom": 320
+        },
+        "JellyGlassCard": {
+          "left": 80,
+          "right": 960,
+          "top": 320,
+          "bottom": 1300
+        },
+        "JellySubtitleBar": {
+          "left": 80,
+          "right": 960,
+          "top": 1300,
+          "bottom": 1450
+        },
+        "CTA": {
+          "left": 80,
+          "right": 960,
+          "top": 1450,
+          "bottom": 1580
+        }
+      },
+      "errors": [],
+      "warnings": [],
+      "beats": [
+        {
+          "index": 0,
+          "beatId": "v08_intro",
+          "beatType": "intro",
+          "sampleFrame": 60,
+          "activeZones": {
+            "progressPill": true,
+            "taglineBadge": false,
+            "centerCard": false,
+            "subtitle": false,
+            "cta": false
+          },
+          "warnings": [],
+          "status": "pass"
+        },
+        {
+          "index": 1,
+          "beatId": "v08_use_case_1",
+          "beatType": "use_case",
+          "sampleFrame": 210,
+          "activeZones": {
+            "progressPill": true,
+            "taglineBadge": false,
+            "centerCard": false,
+            "subtitle": false,
+            "cta": false
+          },
+          "warnings": [],
+          "status": "pass"
+        },
+        {
+          "index": 2,
+          "beatId": "v08_use_case_2",
+          "beatType": "use_case",
+          "sampleFrame": 390,
+          "activeZones": {
+            "progressPill": true,
+            "taglineBadge": false,
+            "centerCard": false,
+            "subtitle": false,
+            "cta": false
+          },
+          "warnings": [],
+          "status": "pass"
+        },
+        {
+          "index": 3,
+          "beatId": "v08_outro",
+          "beatType": "outro",
+          "sampleFrame": 540,
+          "activeZones": {
+            "progressPill": true,
+            "taglineBadge": false,
+            "centerCard": false,
+            "subtitle": false,
+            "cta": false
+          },
+          "warnings": [],
+          "status": "pass"
+        }
+      ],
+      "stills": [],
+      "status": "pass"
+    }
+  ]
+}

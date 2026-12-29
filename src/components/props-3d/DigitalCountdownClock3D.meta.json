@@ -1,0 +1,67 @@
+{
+  "id": "3d.DigitalCountdownClock3D",
+  "domain": "3d",
+  "category": "general",
+  "slug": "DigitalCountdownClock3D",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "hasProgressProp": true,
+  "description": "Industrial hardware 3D digital countdown clock built with extruded beveled chassis cavity, shared true 3D seven-segment LED BufferGeometry, non-hidden dark unpowered segments, deterministic progress-driven countdown with urgent pulsing, optional recessed acrylic cover, rear angled kickstand, and procedural 128x128 DataTexture PBR micro-grain.",
+  "boundingBox": {
+    "min": [-2.24, -0.85, -0.685],
+    "max": [2.24, 0.81, 0.292],
+    "size": [4.48, 1.66, 0.977]
+  },
+  "pivots": {
+    "center": [0, 0, 0],
+    "base": [0, -0.85, 0]
+  },
+  "sockets": {
+    "frontGlassFace": [0, 0, 0.253],
+    "digitArrayCenter": [0, 0, 0.138],
+    "topTagAnchor": [0, 0.81, 0.04],
+    "mountBackplate": [0, 0, -0.278]
+  },
+  "variants": {
+    "formats": ["HH:MM:SS", "MM:SS"],
+    "chassisFinishes": ["matte-obsidian", "brushed-aluminum", "industrial-amber"],
+    "compactMmSsBoundingBox": {
+      "min": [-1.62, -0.85, -0.685],
+      "max": [1.62, 0.81, 0.292],
+      "size": [3.24, 1.66, 0.977]
+    }
+  },
+  "props": {
+    "progress": { "type": "number", "default": 0, "range": [0, 1] },
+    "initialSeconds": { "type": "number", "default": 3600 },
+    "countdownSpanSeconds": { "type": "number", "default": 60 },
+    "format": { "type": "enum", "values": ["HH:MM:SS", "MM:SS"], "default": "HH:MM:SS" },
+    "urgentThresholdSec": { "type": "number", "default": 10 },
+    "accentColor": { "type": "color", "default": "#FF2E54" },
+    "urgentColor": { "type": "color", "default": "#FF6B00" },
+    "ledIntensity": { "type": "number", "default": 2.2 },
+    "chassisFinish": {
+      "type": "enum",
+      "values": ["matte-obsidian", "brushed-aluminum", "industrial-amber"],
+      "default": "matte-obsidian"
+    },
+    "showGlassCover": { "type": "boolean", "default": true },
+    "showStand": { "type": "boolean", "default": true },
+    "floatAmplitude": { "type": "number", "default": 0.04 },
+    "badgeText": { "type": "string", "optional": true },
+    "pbr": { "type": "object", "optional": true },
+    "materialOverride": { "type": "THREE.Material", "optional": true },
+    "position": { "type": "vec3", "default": [0, 0, 0] },
+    "rotation": { "type": "vec3", "default": [0, 0, 0] },
+    "scale": { "type": "number|vec3", "default": 1 },
+    "children": { "type": "ReactNode", "optional": true }
+  },
+  "capabilities": {
+    "zeroGsap": true,
+    "zeroBrandIp": true,
+    "zeroCanvasEncapsulation": true,
+    "sevenSegmentGeometry": true,
+    "deterministicCountdown": true,
+    "materialOverrideSupport": true
+  }
+}

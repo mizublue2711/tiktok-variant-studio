@@ -1,0 +1,163 @@
+{
+  "$schema": "https://capital-resources.ssot/schemas/asset-3d.meta.v1.json",
+  "id": "3d.ShoppingCart3DStage",
+  "name": "ShoppingCart3DStage",
+  "version": "1.0.0",
+  "tier": "tier-1-universal",
+  "category": "stage-prop-retail",
+  "description": "Industrial modern 3D shopping cart stage engineered with Back/ProductSlot/Front sandwich layering so transparent cutout product images or 3D meshes placed inside the basket are physically occluded by true 3D chrome wire bars and weld beads.",
+  "compliance": {
+    "zeroCanvas": true,
+    "zeroGsap": true,
+    "zeroBrandIp": true,
+    "zeroClockOrRandom": true,
+    "deterministicProgress": true,
+    "gpuSelfDisposal": true,
+    "ssotRightHandedYUp": true
+  },
+  "units": "meters",
+  "orientation": {
+    "up": [0, 1, 0],
+    "forward": [0, 0, 1],
+    "rear": [0, 0, -1]
+  },
+  "layers": {
+    "backAssembly": "Cart_BackAssembly",
+    "productSlot": "Cart_ProductSlot",
+    "frontAssembly": "Cart_FrontAssembly"
+  },
+  "boundingBox": {
+    "min": [-0.31, 0.0, -0.525],
+    "max": [0.31, 1.015, 0.516],
+    "size": [0.62, 1.015, 1.041],
+    "center": [0.0, 0.5075, -0.0045]
+  },
+  "pivots": {
+    "root": [0.0, 0.0, 0.0],
+    "wheelRL": [-0.2524, 0.062, -0.34],
+    "wheelRR": [0.2524, 0.062, -0.34],
+    "wheelFL": [-0.2156, 0.062, 0.34],
+    "wheelFR": [0.2156, 0.062, 0.34],
+    "casterSwivelRL": [-0.2524, 0.146, -0.312],
+    "casterSwivelRR": [0.2524, 0.146, -0.312],
+    "casterSwivelFL": [-0.2156, 0.146, 0.368],
+    "casterSwivelFR": [0.2156, 0.146, 0.368],
+    "childSeatHinge": [0.0, 0.655, -0.37]
+  },
+  "sockets": {
+    "cartFloorCenter": {
+      "node": "Cart_ProductSlot",
+      "position": [0.0, 0.462, 0.05],
+      "normal": [0.0, 1.0, 0.0],
+      "description": "Primary product anchor inside the basket floor centerline between back and front sandwich halves."
+    },
+    "frontGrillePlane": {
+      "node": "Cart_FrontAssembly",
+      "position": [0.0, 0.6665, 0.473],
+      "normal": [0.0, 0.0, 1.0],
+      "dimensions": {
+        "width": 0.447,
+        "height": 0.397,
+        "bowDepth": 0.008
+      },
+      "description": "Center of the bowed 3D front steel wire grille plane for parallax occlusion, decal alignment, and camera framing."
+    },
+    "pushHandleBar": {
+      "node": "Cart_PushHandle",
+      "position": [0.0, 0.995, -0.505],
+      "normal": [0.0, 0.0, -1.0],
+      "dimensions": {
+        "gripWidth": 0.504,
+        "gripRadius": 0.0185
+      },
+      "description": "Center axis of the horizontal textured polymer push handle sleeve."
+    }
+  },
+  "materials": {
+    "framePresets": {
+      "chrome": {
+        "type": "MeshPhysicalMaterial",
+        "color": "#d4d8de",
+        "metalness": 0.94,
+        "roughness": 0.19,
+        "envMapIntensity": 1.25,
+        "clearcoat": 0.12
+      },
+      "matte-obsidian": {
+        "type": "MeshPhysicalMaterial",
+        "color": "#20242b",
+        "metalness": 0.72,
+        "roughness": 0.36,
+        "envMapIntensity": 1.0,
+        "clearcoat": 0.06
+      },
+      "champagne-steel": {
+        "type": "MeshPhysicalMaterial",
+        "color": "#c9bba4",
+        "metalness": 0.9,
+        "roughness": 0.24,
+        "envMapIntensity": 1.18,
+        "clearcoat": 0.1
+      }
+    },
+    "polymerGripAndBumpers": {
+      "type": "MeshPhysicalMaterial",
+      "color": "#252930",
+      "metalness": 0.0,
+      "roughness": 0.54,
+      "clearcoat": 0.08
+    },
+    "tireRubber": {
+      "type": "MeshStandardMaterial",
+      "color": "#181a1f",
+      "metalness": 0.02,
+      "roughness": 0.88
+    },
+    "wheelHubSteel": {
+      "type": "MeshStandardMaterial",
+      "color": "#b8bec7",
+      "metalness": 0.88,
+      "roughness": 0.25
+    },
+    "supportsPbr6Slot": true,
+    "supportsMaterialOverride": true
+  },
+  "props": {
+    "progress": {
+      "type": "number",
+      "default": 0,
+      "description": "Deterministic timeline progress driving wheel rotation (progress * Math.PI * 4)."
+    },
+    "frameFinish": {
+      "type": "enum",
+      "values": ["chrome", "matte-obsidian", "champagne-steel"],
+      "default": "chrome"
+    },
+    "productImages": {
+      "type": "array",
+      "optional": true,
+      "itemSchema": {
+        "url": "string",
+        "position": "[number, number, number]",
+        "scale": "number",
+        "rotationY": "number"
+      }
+    },
+    "pbr": {
+      "type": "Pbr6Slot",
+      "optional": true
+    },
+    "materialOverride": {
+      "type": "THREE.Material",
+      "optional": true
+    },
+    "showFloorShadow": {
+      "type": "boolean",
+      "default": true
+    },
+    "casterYaw": {
+      "type": "number",
+      "default": 0
+    }
+  }
+}
