@@ -1928,60 +1928,335 @@ button {
 }
 
 /* ==========================================================================
-   BLOCK 4: PLUG-AND-PLAY 3 STEPS (HOLLOW NUMERALS 01 02 03)
+   BLOCK 4: PLUG-AND-PLAY 3 STACKING CARDS + DYNAMIC SVG INFOGRAPHICS
+   (Strict overflow-x: clip on ancestors so position: sticky releases cleanly)
    ========================================================================== */
-.steps-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+.workflow-section {
+  overflow-x: clip;
 }
-.step-col {
-  padding: 36px 32px 36px 0;
-  border-right: 1px solid var(--line);
+
+.workflow-stack-track {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  padding-bottom: 64px;
 }
-.step-col:nth-child(2) {
-  padding-left: 32px;
+
+/* Non-sticky spacers replace margin-bottom so CSS sticky bottom math stays exact */
+.workflow-stack-spacer {
+  width: 100%;
+  pointer-events: none;
 }
-.step-col:last-child {
-  padding-left: 32px;
-  padding-right: 0;
-  border-right: none;
+.workflow-stack-spacer--1 {
+  height: 16px;
 }
+.workflow-stack-spacer--2 {
+  height: 40px;
+}
+
+/* Zero-height non-sticky scroll sentinels for motion/react useScroll */
+.workflow-stack-anchor {
+  height: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.workflow-stack-card {
+  position: sticky;
+  top: calc(82px + var(--stack-idx, 0) * 24px);
+  z-index: calc(var(--stack-idx, 0) + 1);
+  margin-bottom: 0;
+}
+
+/* Synchronized release bottom padding (ZERO margin-bottom!):
+   Card 01: top 82 + padB 48 = 130 + H
+   Card 02: top 106 + padB 24 = 130 + H
+   Card 03: top 130 + padB 0 = 130 + H
+   -> All 3 cards lock together and unstick synchronously into Section 05 */
+.workflow-stack-card[data-step='01'] {
+  padding-bottom: 48px;
+}
+.workflow-stack-card[data-step='02'] {
+  padding-bottom: 24px;
+}
+.workflow-stack-card[data-step='03'] {
+  padding-bottom: 0;
+}
+
+.workflow-stack-card__surface {
+  position: relative;
+  background:
+    radial-gradient(ellipse 60% 70% at 88% 18%, rgba(255, 118, 0, 0.08) 0%, rgba(255, 118, 0, 0) 65%),
+    #0b0b0d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  min-height: 452px;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  transform-origin: top center;
+  will-change: transform;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 24px 60px -24px rgba(0, 0, 0, 0.88);
+  transition: border-color var(--dur-fast) ease;
+}
+
+.workflow-stack-card__surface:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 24px Top Spine — always stays exposed when subsequent cards stack on top */
+.workflow-card__spine {
+  position: relative;
+  z-index: 6;
+  height: 24px;
+  min-height: 24px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: #111114;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.workflow-card__spine-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.workflow-card__spine-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  box-shadow: 0 0 8px rgba(255, 118, 0, 0.7);
+  flex-shrink: 0;
+}
+
+.workflow-card__spine-label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workflow-card__spine-index {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--fg-3);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 2-Column Interior (~44% Left Copy / ~56% Right Infographic) */
+.workflow-card__body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
+  gap: clamp(22px, 3vw, 40px);
+  align-items: stretch;
+  padding: clamp(24px, 3vw, 36px);
+}
+
+.workflow-card__copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .step-numeral {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(3.2rem, 5.2vw, 4.75rem);
-  line-height: 0.95;
+  font-size: clamp(3rem, 4.8vw, 4.4rem);
+  line-height: 0.92;
   letter-spacing: -0.04em;
   color: transparent;
   -webkit-text-stroke: 1px rgba(244, 242, 238, 0.34);
   user-select: none;
+  transition: -webkit-text-stroke-color var(--dur-fast) ease;
 }
-.step-col:hover .step-numeral {
+
+.workflow-stack-card__surface:hover .step-numeral {
   -webkit-text-stroke-color: var(--accent);
 }
+
+.workflow-card__mono {
+  color: var(--accent);
+  font-size: 10.5px;
+  margin-top: 2px;
+}
+
 .step-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 20px;
-  line-height: 1.25;
+  font-size: clamp(1.35rem, 2.05vw, 1.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--fg);
-  margin: 4px 0 0;
+  margin: 0;
 }
+
 .step-desc {
   font-size: 14.5px;
+  line-height: 1.62;
   color: var(--fg-2);
   margin: 0;
 }
+
 .step-tag {
   margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid var(--line-2);
   color: var(--fg-3);
+  font-size: 10.5px;
+}
+
+/* Right Column: Recessed #070708 Infographic Well */
+.workflow-card__visual {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #070708;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  padding: clamp(10px, 1.4vw, 18px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.wf-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* SVG Infographic Typography */
+.wf-svg-meta {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: rgba(244, 242, 238, 0.48);
+}
+
+.wf-svg-meta-accent {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: #ff7600;
+}
+
+.wf-svg-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  fill: #f4f2ee;
+}
+
+.wf-svg-title-lg {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  fill: #f4f2ee;
+}
+
+.wf-svg-sub {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 500;
+  fill: rgba(244, 242, 238, 0.56);
+}
+
+.wf-svg-pill-text {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  fill: #ffb26b;
+}
+
+.wf-svg-pass {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  fill: #6ee7b7;
+}
+
+.wf-svg-mini {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  fill: rgba(244, 242, 238, 0.72);
+}
+
+.wf-svg-mini-accent {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  fill: #ff7600;
+}
+
+.wf-svg-micro {
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  font-weight: 500;
+  fill: rgba(244, 242, 238, 0.62);
+}
+
+.wf-svg-speed {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: #ff7600;
+}
+
+.wf-svg-badge-dark {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  fill: #0a0a0b;
+}
+
+/* Dimming overlay when buried behind subsequent cards (starts below 24px spine) */
+.workflow-card__scrim {
+  position: absolute;
+  top: 24px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  background-color: #050506;
+  pointer-events: none;
+}
+
+/* Reduced-Motion Static Vertical Stack */
+.workflow-stack-track--static {
+  gap: 24px;
+  padding-bottom: 0;
+}
+.workflow-stack-track--static .workflow-stack-card {
+  position: static;
+  top: auto;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+.workflow-stack-track--static .workflow-stack-spacer,
+.workflow-stack-track--static .workflow-stack-anchor {
+  display: none;
+}
+.workflow-stack-track--static .workflow-stack-card__surface {
+  transform: none !important;
 }
 
 /* ==========================================================================
@@ -2137,18 +2412,54 @@ button {
   .metric-cell:last-child {
     border-bottom: none;
   }
-  .steps-grid {
+  .workflow-stack-track {
+    gap: 18px;
+    padding-bottom: 0;
+  }
+  .workflow-stack-spacer,
+  .workflow-stack-anchor {
+    display: none;
+  }
+  .workflow-stack-card,
+  .workflow-stack-card[data-step='01'],
+  .workflow-stack-card[data-step='02'],
+  .workflow-stack-card[data-step='03'] {
+    position: static;
+    top: auto;
+    padding-bottom: 0;
+    margin-bottom: 0;
+  }
+  .workflow-stack-card__surface {
+    min-height: 0;
+    transform: none !important;
+  }
+  .workflow-card__spine {
+    padding: 0 14px;
+  }
+  .workflow-card__body {
     grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px 16px 16px;
   }
-  .step-col,
-  .step-col:nth-child(2),
-  .step-col:last-child {
-    padding: 26px 0;
-    border-right: none;
-    border-bottom: 1px solid var(--line);
+  .workflow-card__copy {
+    gap: 8px;
   }
-  .step-col:last-child {
-    border-bottom: none;
+  .step-numeral {
+    font-size: 2.35rem;
+  }
+  .step-title {
+    font-size: 1.18rem;
+  }
+  .step-desc {
+    font-size: 13.5px;
+    line-height: 1.52;
+  }
+  .step-tag {
+    padding-top: 10px;
+    font-size: 10px;
+  }
+  .workflow-card__visual {
+    padding: 8px;
   }
 }
 

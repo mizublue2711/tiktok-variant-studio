@@ -149,7 +149,7 @@ export const KingfoodmartDemoApp: React.FC = () => {
 
         {/* PHẦN 4: ĐIỂM DỪNG CUỐI TRANG (TƯƠNG TÁC BẮT BUỘC + SO SÁNH + WORKFLOW + CTA) */}
         <PlaygroundSection request={playRequest} />
-        <ComparisonWorkflowFooter />
+        <ComparisonWorkflowFooter reducedMotion={reducedMotion} />
       </main>
     </div>
   );

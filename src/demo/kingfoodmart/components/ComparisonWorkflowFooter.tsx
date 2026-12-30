@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
+import { WorkflowStackingSection } from './WorkflowStackingSection';
 
-export const ComparisonWorkflowFooter: React.FC = () => {
+export interface ComparisonWorkflowFooterProps {
+  reducedMotion: boolean;
+}
+
+export const ComparisonWorkflowFooter: React.FC<ComparisonWorkflowFooterProps> = ({
+  reducedMotion,
+}) => {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -89,54 +96,8 @@ export const ComparisonWorkflowFooter: React.FC = () => {
         </div>
       </section>
 
-      {/* KHỐI 4: CƠ CHẾ "PLUG-AND-PLAY" — 3 BƯỚC VẬN HÀNH TINH GỌN */}
-      <section id="workflow" className="section-band">
-        <div className="layout-shell">
-          <div className="section-header">
-            <div>
-              <div className="section-eyebrow type-mono-tag">
-                <span>04 // QUY TRÌNH PLUG-AND-PLAY</span>
-              </div>
-              <h2 className="section-title">
-                Tương thích 100% với cách làm việc hiện tại của{' '}
-                <span className="type-editorial-italic">các Brand</span>
-              </h2>
-            </div>
-            <p className="section-lead">
-              Không yêu cầu team Marketing học phần mềm mới hay thay đổi quy trình duyệt bài — chỉ cần gửi tài nguyên vốn có.
-            </p>
-          </div>
-
-          <div className="steps-grid">
-            <article className="step-col">
-              <div className="step-numeral" aria-hidden="true">01</div>
-              <h3 className="step-title">Nhận đầu vào có sẵn</h3>
-              <p className="step-desc">
-                Tận dụng ngay file chương trình khuyến mãi, hình sản phẩm trên website Kingfoodmart hoặc clip quay điện thoại tại siêu thị mà team đang có.
-              </p>
-              <div className="step-tag type-mono-tag">KHÔNG CẦN QUAY DỰNG LẠI TỪ ĐẦU</div>
-            </article>
-
-            <article className="step-col">
-              <div className="step-numeral" aria-hidden="true">02</div>
-              <h3 className="step-title">Đóng gói &amp; Nhân bản (5–10 phút/bản)</h3>
-              <p className="step-desc">
-                Hệ thống tự lắp chuẩn khung nhận diện Kingfoodmart, sinh hàng loạt biến thể Hook A/B Test, tự quét lỗi đè chữ và xuất đủ 3 tỷ lệ đa kênh.
-              </p>
-              <div className="step-tag type-mono-tag">ĐỒNG BỘ NHẬN DIỆN · ĐỦ 3 TỶ LỆ</div>
-            </article>
-
-            <article className="step-col">
-              <div className="step-numeral" aria-hidden="true">03</div>
-              <h3 className="step-title">Bàn giao &amp; Tối ưu theo số liệu</h3>
-              <p className="step-desc">
-                Team chạy quảng cáo đo hiệu quả thực tế; thấy hướng Hook hoặc nhóm sản phẩm nào ra đơn tốt, nhân bản tiếp các biến thể mở rộng chỉ trong vài phút.
-              </p>
-              <div className="step-tag type-mono-tag">PHẢN ỨNG NHANH THEO DOANH THU</div>
-            </article>
-          </div>
-        </div>
-      </section>
+      {/* KHỐI 4: CƠ CHẾ "PLUG-AND-PLAY" — 3 THẺ NGANG STACKING CARDS + INFOGRAPHIC ĐỘNG */}
+      <WorkflowStackingSection reducedMotion={reducedMotion} />
 
       {/* KHỐI 5: LỜI NHẮN KẾT & CTA CHỐT BUỔI TRAO ĐỔI */}
       <section id="contact" className="closing-section">

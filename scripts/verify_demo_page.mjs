@@ -453,6 +453,185 @@ async function auditViewport(client, url, vp) {
     };
   }
 
+  // 7B. WORKFLOW STACKING CARDS (#workflow) AUDIT
+  let workflowAudit = { ok: false };
+  await client.evaluate(`(() => {
+    const wf = document.getElementById('workflow');
+    if (wf) wf.scrollIntoView({ behavior: 'instant', block: 'start' });
+  })()`);
+  await sleep(450);
+
+  const wfBase = await client.evaluate(`(() => {
+    const cards = Array.from(document.querySelectorAll('.workflow-stack-card'));
+    const anchors = Array.from(document.querySelectorAll('.workflow-stack-anchor'));
+    const badOverflowAncestors = [];
+    if (cards[0]) {
+      let cur = cards[0].parentElement;
+      while (cur) {
+        const cs = getComputedStyle(cur);
+        if (cs.overflowX === 'hidden' || cs.overflowY === 'hidden') {
+          badOverflowAncestors.push({
+            tag: cur.tagName,
+            cls: cur.className,
+            overflowX: cs.overflowX,
+            overflowY: cs.overflowY,
+          });
+        }
+        cur = cur.parentElement;
+      }
+    }
+    const cardDetails = cards.map((card) => {
+      const copy = card.querySelector('.workflow-card__copy');
+      const visual = card.querySelector('.workflow-card__visual');
+      const svg = card.querySelector('.workflow-card__visual svg');
+      const cr = copy ? copy.getBoundingClientRect() : null;
+      const vr = visual ? visual.getBoundingClientRect() : null;
+      const sr = svg ? svg.getBoundingClientRect() : null;
+      const cardRect = card.getBoundingClientRect();
+      return {
+        step: card.dataset.step || '',
+        position: getComputedStyle(card).position,
+        docTop: Math.round(cardRect.top + window.scrollY),
+        height: Math.round(cardRect.height),
+        hasCopy: Boolean(copy),
+        hasSvg: Boolean(svg && sr && sr.width > 120 && sr.height > 60),
+        copyRight: cr ? Math.round(cr.right) : 0,
+        copyBottom: cr ? Math.round(cr.bottom) : 0,
+        visualLeft: vr ? Math.round(vr.left) : 0,
+        visualTop: vr ? Math.round(vr.top) : 0,
+      };
+    });
+    const anchorDocTops = anchors.map((a) => Math.round(a.getBoundingClientRect().top + window.scrollY));
+    return {
+      cardCount: cards.length,
+      badOverflowAncestors,
+      cardDetails,
+      anchorDocTops,
+      overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+    };
+  })()`);
+
+  if (!vp.mobile) {
+    // Scroll to exact natural document tops to capture 3 stacking states on Desktop 1440x900
+    const measureStack = () =>
+      client.evaluate(`(() => {
+        const cards = Array.from(document.querySelectorAll('.workflow-stack-card'));
+        return {
+          overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+          cards: cards.map((c) => {
+            const surf = c.querySelector('.workflow-stack-card__surface');
+            const tr = surf ? getComputedStyle(surf).transform : 'none';
+            const scale = tr && tr !== 'none' ? Number(new DOMMatrix(tr).a.toFixed(3)) : 1;
+            const r = c.getBoundingClientRect();
+            const sr = surf ? surf.getBoundingClientRect() : r;
+            return {
+              step: c.dataset.step,
+              top: Math.round(r.top),
+              surfaceTop: Math.round(sr.top),
+              surfaceHeight: Math.round(sr.height),
+              scale,
+            };
+          }),
+        };
+      })()`);
+
+    const s1Target = Math.max(0, (wfBase.cardDetails[0]?.docTop ?? 0) - 82);
+    await client.evaluate(`window.scrollTo({ top: ${s1Target}, behavior: 'instant' })`);
+    await sleep(600);
+    const wfState1 = await measureStack();
+    await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-07-workflow-stack-01.png`));
+
+    const s2Target = Math.max(0, (wfBase.anchorDocTops[0] ?? 0) - 106);
+    await client.evaluate(`window.scrollTo({ top: ${s2Target}, behavior: 'instant' })`);
+    await sleep(600);
+    const wfState2 = await measureStack();
+    await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-08-workflow-stack-02.png`));
+
+    const s3Target = Math.max(0, (wfBase.anchorDocTops[1] ?? 0) - 130);
+    await client.evaluate(`window.scrollTo({ top: ${s3Target}, behavior: 'instant' })`);
+    await sleep(600);
+    const wfState3 = await measureStack();
+    await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-09-workflow-stack-03.png`));
+
+    const spineGap12 = wfState2.cards[1].surfaceTop - wfState2.cards[0].surfaceTop;
+    const spineGap23 = wfState3.cards[2].surfaceTop - wfState3.cards[1].surfaceTop;
+    const twoColOk = wfBase.cardDetails.every(
+      (c) => c.hasCopy && c.hasSvg && c.visualLeft >= c.copyRight - 2
+    );
+
+    workflowAudit = {
+      ok:
+        wfBase.cardCount === 3 &&
+        wfBase.badOverflowAncestors.length === 0 &&
+        wfBase.overflowPx === 0 &&
+        wfBase.cardDetails.every((c) => c.position === 'sticky') &&
+        twoColOk &&
+        Math.abs(wfState1.cards[0].top - 82) <= 4 &&
+        Math.abs(wfState2.cards[1].top - 106) <= 4 &&
+        Math.abs(spineGap12 - 24) <= 4 &&
+        wfState2.cards[0].scale < 0.99 &&
+        Math.abs(wfState3.cards[2].top - 130) <= 4 &&
+        Math.abs(spineGap23 - 24) <= 4 &&
+        wfState3.cards[0].scale < 0.96 &&
+        wfState3.cards[1].scale < 0.99 &&
+        wfState1.overflowPx === 0 &&
+        wfState2.overflowPx === 0 &&
+        wfState3.overflowPx === 0,
+      wfBase,
+      wfState1,
+      wfState2,
+      wfState3,
+      spineGap12,
+      spineGap23,
+    };
+  } else {
+    const mobileCards = [];
+    for (let i = 0; i < 3; i++) {
+      const step = `0${i + 1}`;
+      await client.evaluate(`(() => {
+        const el = document.querySelector('.workflow-stack-card[data-step="${step}"]');
+        if (!el) return;
+        const top = el.getBoundingClientRect().top + window.scrollY - 74;
+        window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: 'instant' });
+      })()`);
+      await sleep(550);
+      const info = await client.evaluate(`(() => {
+        const el = document.querySelector('.workflow-stack-card[data-step="${step}"]');
+        const surf = el?.querySelector('.workflow-stack-card__surface');
+        const copy = el?.querySelector('.workflow-card__copy');
+        const visual = el?.querySelector('.workflow-card__visual');
+        const cr = copy ? copy.getBoundingClientRect() : null;
+        const vr = visual ? visual.getBoundingClientRect() : null;
+        const sr = surf ? surf.getBoundingClientRect() : null;
+        return {
+          step: '${step}',
+          position: el ? getComputedStyle(el).position : 'missing',
+          height: sr ? Math.round(sr.height) : 0,
+          copyBottom: cr ? Math.round(cr.bottom) : 0,
+          visualTop: vr ? Math.round(vr.top) : 0,
+          overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+        };
+      })()`);
+      mobileCards.push(info);
+      await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-0${7 + i}-workflow-card-${step}.png`));
+    }
+    workflowAudit = {
+      ok:
+        wfBase.cardCount === 3 &&
+        wfBase.overflowPx === 0 &&
+        wfBase.cardDetails.every((c) => c.hasCopy && c.hasSvg) &&
+        mobileCards.every(
+          (c) =>
+            c.position === 'static' &&
+            c.visualTop >= c.copyBottom - 2 &&
+            c.overflowPx === 0 &&
+            c.height <= 760
+        ),
+      wfBase,
+      mobileCards,
+    };
+  }
+
   // 8. Quick resource release check at #contact
   await client.evaluate(`document.getElementById('contact').scrollIntoView({ behavior: 'instant', block: 'end' })`);
   await sleep(500);
@@ -499,6 +678,7 @@ async function auditViewport(client, url, vp) {
     step4.interludePresent &&
     step4.overflowPx === 0 &&
     playgroundUx.ok &&
+    workflowAudit.ok &&
     resourceRelease.allLobbyPausedOrUnmounted &&
     resourceRelease.railGateMinHeight.length > 0 &&
     consoleErrors.length === 0 &&
@@ -516,6 +696,7 @@ async function auditViewport(client, url, vp) {
     step3,
     step4,
     playgroundUx,
+    workflowAudit,
     resourceRelease,
   };
 }
@@ -550,6 +731,7 @@ async function main() {
           ` | s2(step=${r.step2.activeStep},top=${r.step2.bgTop},f=${r.step2.frameIndex})` +
           ` | s3(step=${r.step3.activeStep},bot=${r.step3.bgBottom},f=${r.step3.frameIndex})` +
           ` | s4(step=${r.step4.activeStep},bot=${r.step4.bgBottom}/${r.step4.vh},bannerW=${r.step4.bannerWidth},recW=${r.step4.receiptWidth})` +
+          ` | wf=${r.workflowAudit.ok ? 'OK' : 'FAIL'}` +
           ` | overflow=${r.step4.overflowPx}px` +
           ` | consoleErrors=${r.consoleErrors.length}`
       );
