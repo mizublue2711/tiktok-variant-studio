@@ -1427,28 +1427,25 @@ import { AbsoluteFill } from 'remotion';
 import { KFM_PRODUCTS_PNG } from './brand';
 import {
   HookCart3DStage,
-  ReceiptBillOverlay,
   type HookCartProductSpec,
 } from './Hook3DComponents';
 
 /**
- * Transparent 720x1280 (90 frames @ 30fps) sequence exporting the 3D shopping cart
- * packaging choreography for AlphaSequenceCanvas on the Kingfoodmart landing page:
- *  - f00..f10: 3D chrome cart rolls in to hero angle
- *  - f10..f38: 7 cutout grocery products drop into the basket sandwich slot
- *  - f36..f49: 3D Gift Box drops into front slot and settles
- *  - f50..f72: Gift box lid opens revealing KINGFOODMART logo + -50% red envelopes
- *  - f58..f82: Thermal receipt bill glides up over upper-right rim
- *  - f82..f89: Subtle settled hold (zero background, zero blur, zero exit fade)
+ * Clean transparent 720x1280 (96 frames @ 30fps) sequence synced to the
+ * tall vertical-pan background (0% -> 70% pan down to blue floor):
+ *  - f00..f40 (scroll 25% -> 46%, Nấc 2): 3D cart rises up while first 4 products start dropping
+ *  - f42..f63 (scroll 47% -> 58%, Nấc 3): Remaining 3 products drop into basket as BG reaches blue floor
+ *  - f64..f90 (scroll 58% -> 72%, Nấc 3): Gift box drops & opens revealing logo + -50% red envelopes
+ *  - f90..f95 (scroll 72% -> 75%+, held thru 100%): Sharp settled hold grounded on blue floor
  */
 const ALPHA_CART_PRODUCTS: HookCartProductSpec[] = [
-  { assetPath: KFM_PRODUCTS_PNG.gaoSt25, x: -0.09, z: -0.22, height: 0.44, maxWidth: 0.22, baseY: 0.08, tiltZ: -0.06, rotationY: 0.06, dropStartFrame: 8 },
-  { assetPath: KFM_PRODUCTS_PNG.power100Giat, x: 0.09, z: -0.20, height: 0.42, maxWidth: 0.22, baseY: 0.08, tiltZ: 0.07, rotationY: -0.08, dropStartFrame: 12 },
-  { assetPath: KFM_PRODUCTS_PNG.chaGioHaiSan, x: -0.02, z: -0.12, height: 0.29, maxWidth: 0.22, baseY: 0.14, tiltZ: -0.04, rotationY: 0.04, dropStartFrame: 16 },
-  { assetPath: KFM_PRODUCTS_PNG.tomTheNon, x: 0.09, z: -0.06, height: 0.27, maxWidth: 0.22, baseY: 0.10, tiltZ: 0.07, rotationY: -0.05, dropStartFrame: 20 },
-  { assetPath: KFM_PRODUCTS_PNG.caSaba, x: -0.10, z: -0.08, height: 0.36, maxWidth: 0.22, baseY: 0.06, tiltZ: -0.08, rotationY: 0.08, dropStartFrame: 24 },
-  { assetPath: KFM_PRODUCTS_PNG.nuocMam, x: 0.11, z: -0.02, height: 0.38, maxWidth: 0.22, baseY: 0.08, tiltZ: 0.06, rotationY: -0.06, dropStartFrame: 28 },
-  { assetPath: KFM_PRODUCTS_PNG.sotDauDam, x: -0.11, z: 0.02, height: 0.31, maxWidth: 0.22, baseY: 0.08, tiltZ: -0.06, rotationY: 0.05, dropStartFrame: 32 },
+  { assetPath: KFM_PRODUCTS_PNG.gaoSt25, x: -0.10, z: -0.22, height: 0.49, maxWidth: 0.25, baseY: 0.08, tiltZ: -0.06, rotationY: 0.06, dropStartFrame: 10 },
+  { assetPath: KFM_PRODUCTS_PNG.haCaoMuc, x: 0.10, z: -0.20, height: 0.45, maxWidth: 0.25, baseY: 0.09, tiltZ: 0.05, rotationY: -0.06, dropStartFrame: 18 },
+  { assetPath: KFM_PRODUCTS_PNG.caSaba, x: -0.10, z: -0.08, height: 0.41, maxWidth: 0.24, baseY: 0.06, tiltZ: -0.08, rotationY: 0.08, dropStartFrame: 26 },
+  { assetPath: KFM_PRODUCTS_PNG.tomTheNon, x: 0.10, z: -0.06, height: 0.31, maxWidth: 0.24, baseY: 0.10, tiltZ: 0.07, rotationY: -0.05, dropStartFrame: 34 },
+  { assetPath: KFM_PRODUCTS_PNG.chaGioHaiSan, x: -0.02, z: -0.12, height: 0.33, maxWidth: 0.24, baseY: 0.14, tiltZ: -0.04, rotationY: 0.04, dropStartFrame: 42 },
+  { assetPath: KFM_PRODUCTS_PNG.nuocMam, x: 0.11, z: -0.03, height: 0.41, maxWidth: 0.23, baseY: 0.06, tiltZ: 0.06, rotationY: -0.06, dropStartFrame: 50 },
+  { assetPath: KFM_PRODUCTS_PNG.mayonnaiseSimply, x: -0.11, z: 0.01, height: 0.36, maxWidth: 0.23, baseY: 0.06, tiltZ: -0.06, rotationY: 0.05, dropStartFrame: 58 },
 ];
 
 export const CartAlphaSequence: React.FC = () => {
@@ -1459,43 +1456,22 @@ export const CartAlphaSequence: React.FC = () => {
         overflow: 'hidden',
       }}
     >
-      {/* 3D Shopping Cart + Products + Gift Box + Red Envelope Stack (720x1280 alpha) */}
+      {/* Enlarged 3D Shopping Cart + 7 Products + Gift Box + Red Envelope Stack */}
       <HookCart3DStage
         products={ALPHA_CART_PRODUCTS}
-        giftBoxDropFrame={36}
-        giftBoxOpenStartFrame={50}
-        giftBoxOpenEndFrame={72}
+        giftBoxDropFrame={64}
+        giftBoxOpenStartFrame={74}
+        giftBoxOpenEndFrame={90}
         frameFinish="chrome"
+        cartStartYOffset={-0.85}
+        cartStartX={0}
+        cartEndProgress={0.55}
+        cartRollStiffness={68}
+        cartScaleMultiplier={1.24}
+        cameraZOverride={2.78}
+        cartBaseYOverride={-0.88}
+        giftBoxScale={0.13}
       />
-
-      {/* Scaled ReceiptBillOverlay (authored at 1080px scale -> 720px via 0.6667 scale) */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: 1080,
-          height: 1920,
-          transform: 'scale(0.666667)',
-          transformOrigin: 'top left',
-          pointerEvents: 'none',
-        }}
-      >
-        <ReceiptBillOverlay
-          title="KINGFOODMART · ĐẠI TIỆC"
-          items={[
-            { label: 'Sốt dầu dấm 250g', price: '9.750đ' },
-            { label: 'Cá saba Nauy 300g', price: '69.000đ' },
-            { label: 'Chả giò hải sản', price: '49.000đ' },
-          ]}
-          highlightLabel="GIẢM ĐẾN"
-          highlightValue="50%"
-          delayFrames={58}
-          tiltDeg={-3.5}
-          rightOffset={44}
-          topOffset={175}
-        />
-      </div>
     </AbsoluteFill>
   );
 };
@@ -2820,6 +2796,22 @@ export interface HookCart3DStageProps {
   giftBoxOpenStartFrame?: number;
   giftBoxOpenEndFrame?: number;
   frameFinish?: 'chrome' | 'matte-obsidian' | 'champagne-steel';
+  /** Optional vertical entry offset (meters) for landing-page sequences (default 0). */
+  cartStartYOffset?: number;
+  /** Optional horizontal entry offset (meters) (default -0.45). */
+  cartStartX?: number;
+  /** Optional end wheel-roll progress (default 0.65). */
+  cartEndProgress?: number;
+  /** Optional roll-in spring stiffness (default 110). */
+  cartRollStiffness?: number;
+  /** Optional cart scale multiplier (default 1.0 preserves Hook MP4 renders). */
+  cartScaleMultiplier?: number;
+  /** Optional camera Z distance override (default undefined preserves Hook MP4 renders). */
+  cameraZOverride?: number;
+  /** Optional cart resting Y override (default undefined preserves Hook MP4 renders). */
+  cartBaseYOverride?: number;
+  /** Optional gift box scale (default 0.115). */
+  giftBoxScale?: number;
 }
 
 export const HookCart3DStage: React.FC<HookCart3DStageProps> = ({
@@ -2828,6 +2820,14 @@ export const HookCart3DStage: React.FC<HookCart3DStageProps> = ({
   giftBoxOpenStartFrame = 60,
   giftBoxOpenEndFrame = 82,
   frameFinish = 'chrome',
+  cartStartYOffset = 0,
+  cartStartX = -0.45,
+  cartEndProgress = 0.65,
+  cartRollStiffness = 110,
+  cartScaleMultiplier = 1,
+  cameraZOverride,
+  cartBaseYOverride,
+  giftBoxScale = 0.115,
 }) => {
   const frame = useCurrentFrame();
   const { fps, width, height, durationInFrames } = useVideoConfig();
@@ -2840,13 +2840,14 @@ export const HookCart3DStage: React.FC<HookCart3DStageProps> = ({
   const rollIn = spring({
     frame,
     fps,
-    config: { damping: 16, stiffness: 110, mass: 1.0 },
+    config: { damping: 16, stiffness: cartRollStiffness, mass: 1.0 },
   });
-  const cartX = interpolate(rollIn, [0, 1], [-0.45, 0]);
+  const cartX = interpolate(rollIn, [0, 1], [cartStartX, 0]);
+  const cartYOffset = interpolate(rollIn, [0, 1], [cartStartYOffset, 0]);
   const cartYaw =
     interpolate(rollIn, [0, 1], [-0.32, 0.24]) +
     Math.sin((frame / durationInFrames) * Math.PI * 1.5) * 0.08;
-  const cartProgress = interpolate(frame, [0, durationInFrames], [0, 0.65], {
+  const cartProgress = interpolate(frame, [0, durationInFrames], [0, cartEndProgress], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -2898,9 +2899,9 @@ export const HookCart3DStage: React.FC<HookCart3DStageProps> = ({
     [width, height]
   );
 
-  const resolvedCartScale = isSquare ? 0.78 : isFourFive ? 0.9 : 1.08;
-  const resolvedCartY = isSquare ? -0.92 : isFourFive ? -0.88 : -0.78;
-  const resolvedCamZ = isSquare ? 3.5 : isFourFive ? 3.25 : 3.05;
+  const resolvedCartScale = (isSquare ? 0.78 : isFourFive ? 0.9 : 1.08) * cartScaleMultiplier;
+  const resolvedCartY = cartBaseYOverride ?? (isSquare ? -0.92 : isFourFive ? -0.88 : -0.78);
+  const resolvedCamZ = cameraZOverride ?? (isSquare ? 3.5 : isFourFive ? 3.25 : 3.05);
 
   return (
     <div style={stageStyle}>
@@ -2934,7 +2935,7 @@ export const HookCart3DStage: React.FC<HookCart3DStageProps> = ({
           progress={cartProgress}
           frameFinish={frameFinish}
           showFloorShadow
-          position={[cartX, resolvedCartY, 0]}
+          position={[cartX, resolvedCartY + cartYOffset, 0]}
           rotation={[0, cartYaw, 0]}
           scale={resolvedCartScale}
         >
@@ -2956,7 +2957,7 @@ export const HookCart3DStage: React.FC<HookCart3DStageProps> = ({
               ribbonColor="#FF7600"
               position={[0.01, giftY, 0.20]}
               rotation={[0, giftRotY, 0]}
-              scale={0.115}
+              scale={giftBoxScale}
             >
               <RedEnvelope3DStack />
             </GiftBox3DStage>
@@ -4248,6 +4249,123 @@ export const Hook05DaiTiecCombo: React.FC = () => (
 export const Hook05StoreBackgroundStill: React.FC = () => (
   <StorePhotoBackground zoomEnd={1.0} variant="warm" />
 );
+
+/** Transparent settled RGBA still of the exact PromoKineticBanner used in KFM-Hook-05 */
+export const Hook05BannerStill: React.FC = () => (
+  <AbsoluteFill
+    style={{
+      backgroundColor: 'transparent',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontFamily: KFM_BRAND.fontFamily,
+    }}
+  >
+    <PromoKineticBanner
+      eyebrow="GIỎ HÀNG ĐẠI TIỆC"
+      mainText="-50%"
+      voucherText="CHỐT ĐƠN HÔM NAY · ĐỦ ĐẦY MÓN"
+      preset="explosive_slam"
+      theme={KFM_BANNER_THEME}
+      maxWidth={880}
+      delayFrames={0}
+      exitStartFrame={999}
+      idPrefix="kfm-hook-05-still"
+    />
+  </AbsoluteFill>
+);
+
+/**
+ * Tall 1440x2400 vertical-pan background for the 4-stage full-screen Scrollytelling Rail:
+ * - Top zone (0%..55%): warm peach #FFD2BB + sunburst + halftone sky for parting headline & falling goods
+ * - Mid zone (~55%..82.5%): crisp uncropped KINGFOODmart storefront + signage + glass entrance
+ * - Bottom zone (~82.5%..100%, 420px): full-width royal-blue floor matching kingfood.png
+ * At 1440x900 locked bottom (y=1500..2400): ~53% storefront signage/facade + ~47% blue floor (~50/50!).
+ */
+export const Hook05StoreBackgroundTallStill: React.FC = () => {
+  // Option B: Full-bleed 1560px pure kingfood.png (zero fake side wings, spans past both 0..1440 edges)
+  // paired with an SVG curved royal-blue floor arc traced along the building's real convex sidewalk curb.
+  const storeRenderW = 1560;
+  const storeRenderH = Math.round(storeRenderW * (1692 / 1120)); // 2357px
+  const storeLeft = -40; // keeps both x=0 and x=1440 safely inside solid building facade
+  const storeBottom = -450; // yields ~322px curved floor at center, ~375-393px at edges (~60/40)
+
+  // Exact curved sidewalk horizon measured from kingfood.png scaled by 1560/1120 (storeTop = 493px):
+  // x=0 (src 29): y=2025 | center (src 546): y=2078 | x=1440 (src 1063): y=2007 => Q control cy=2140
+  const floorArcPath = 'M 0 2025 Q 720 2140 1440 2007';
+  const floorFillPath = `${floorArcPath} L 1440 2400 L 0 2400 Z`;
+
+  return (
+    <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: KFM_BRAND.bgCampaign }}>
+      {/* Full-height warm peach sky + sunburst + subtle dots */}
+      <KfmMotionBackground showConfetti={false} showFestiveBg={false} sunburstOpacity={0.14} dotOpacity={0.07} />
+
+      {/* Full-bleed pure KINGFOODmart storefront (no artificial side wings) */}
+      <Img
+        src={staticFile(KFM_ASSETS.storeCutoutPng)}
+        style={{
+          position: 'absolute',
+          left: storeLeft,
+          bottom: storeBottom,
+          width: storeRenderW,
+          height: storeRenderH,
+          objectFit: 'contain',
+          display: 'block',
+        }}
+      />
+
+      {/* Curved perspective royal-blue supermarket floor arc creating genuine 3D depth */}
+      <svg
+        viewBox="0 0 1440 2400"
+        preserveAspectRatio="none"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          pointerEvents: 'none',
+        }}
+      >
+        <defs>
+          <linearGradient id="kfm-blue-floor-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#1D3EC0" />
+            <stop offset="34%" stopColor="#122892" />
+            <stop offset="100%" stopColor="#0A1754" />
+          </linearGradient>
+          <radialGradient id="kfm-floor-depth-pool" cx="50%" cy="62%" r="54%">
+            <stop offset="0%" stopColor="#3B62F0" stopOpacity="0.48" />
+            <stop offset="56%" stopColor="#1633A8" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#0A1754" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {/* Solid curved blue floor cleanly hugging the real sidewalk arc */}
+        <path d={floorFillPath} fill="url(#kfm-blue-floor-grad)" />
+        {/* Concentric radial stage glow centered beneath the 3D shopping cart */}
+        <path d={floorFillPath} fill="url(#kfm-floor-depth-pool)" />
+        {/* Soft curved curb highlight & subtle perspective floor ring for 3D depth */}
+        <path d={floorArcPath} fill="none" stroke="rgba(255, 255, 255, 0.34)" strokeWidth="4" />
+        <ellipse
+          cx="720"
+          cy="2252"
+          rx="670"
+          ry="112"
+          fill="none"
+          stroke="rgba(164, 200, 255, 0.18)"
+          strokeWidth="2.5"
+        />
+      </svg>
+
+      {/* Soft top peach glow */}
+      <AbsoluteFill
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(255, 210, 187, 0.24) 0%, rgba(255, 210, 187, 0.04) 45%, rgba(0, 0, 0, 0) 75%)',
+          pointerEvents: 'none',
+        }}
+      />
+    </AbsoluteFill>
+  );
+};
 
 /** Full-layer RGBA foreground matching Hook05DaiTiecCombo 100% (no opaque BG, sharp end frames) */
 export const Hook05AlphaForeground: React.FC = () => (

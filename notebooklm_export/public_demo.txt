@@ -767,19 +767,25 @@ FILE: ./public/demo/kingfoodmart/cart_sequence/manifest.json
 ========================================
 
 {
-  "compositionId": "KFM-Hook05-AlphaForeground",
+  "compositionId": "KFM-CartAlphaSequence",
   "backgroundAsset": "./assets/hook05_store_bg.webp",
-  "backgroundBytes": 53070,
-  "generatedAt": "2026-12-29T22:46:42.319Z",
+  "backgroundBytes": 99418,
+  "backgroundTallAsset": "./assets/hook05_store_bg_tall.webp",
+  "backgroundTallBytes": 128088,
+  "backgroundTallSize": [
+    1440,
+    2400
+  ],
+  "generatedAt": "2026-12-29T23:47:53.388Z",
   "width": 720,
   "height": 1280,
   "fps": 30,
-  "frameCount": 105,
-  "webpQuality": 85,
+  "frameCount": 96,
+  "webpQuality": 84,
   "allFramesHaveAlpha": true,
-  "totalBytes": 24980422,
-  "totalMB": 23.82,
-  "avgFrameKB": 232.3,
+  "totalBytes": 15738160,
+  "totalMB": 15.01,
+  "avgFrameKB": 160.1,
   "frames": [
     "./cart_sequence/frame_000.webp",
     "./cart_sequence/frame_001.webp",
@@ -876,16 +882,7 @@ FILE: ./public/demo/kingfoodmart/cart_sequence/manifest.json
     "./cart_sequence/frame_092.webp",
     "./cart_sequence/frame_093.webp",
     "./cart_sequence/frame_094.webp",
-    "./cart_sequence/frame_095.webp",
-    "./cart_sequence/frame_096.webp",
-    "./cart_sequence/frame_097.webp",
-    "./cart_sequence/frame_098.webp",
-    "./cart_sequence/frame_099.webp",
-    "./cart_sequence/frame_100.webp",
-    "./cart_sequence/frame_101.webp",
-    "./cart_sequence/frame_102.webp",
-    "./cart_sequence/frame_103.webp",
-    "./cart_sequence/frame_104.webp"
+    "./cart_sequence/frame_095.webp"
   ]
 }
 
@@ -3867,10 +3864,11 @@ button {
   border-color: var(--accent);
 }
 
-/* ─── PHẦN 3: CONTINUOUS 3-ACT SCROLLYTELLING RAIL (~460vh) ─── */
+/* ─── PHẦN 3: FULL-SCREEN 4-STAGE SCROLLYTELLING RAIL (360vh, GPU VERTICAL PAN) ─── */
 .scroll-rail {
   position: relative;
-  height: 460vh;
+  width: 100%;
+  height: 360vh;
   background-color: var(--bg);
   border-bottom: 1px solid var(--line);
   overflow-x: clip;
@@ -3879,774 +3877,548 @@ button {
 .scroll-rail__sticky {
   position: sticky;
   top: 0;
+  width: 100vw;
   height: 100vh;
-  width: 100%;
-  padding-top: var(--nav-h);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
   overflow: clip;
-  background:
-    radial-gradient(ellipse 62% 52% at 34% 52%, rgba(255, 118, 0, 0.08) 0%, rgba(255, 118, 0, 0) 68%),
-    var(--bg);
+  background-color: #12267e;
 }
 
-.rail-hud {
-  position: relative;
-  z-index: 20;
-  padding-top: 14px;
-  padding-bottom: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  border-bottom: 1px solid var(--line);
-  flex-wrap: wrap;
-}
-
-.rail-hud__steps {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-}
-
-.rail-hud__step {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--fg-3);
-  transition: color 0.25s ease;
-  white-space: nowrap;
-}
-.rail-hud__step.is-active {
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.rail-hud__pct {
-  color: var(--fg-2);
-}
-
-.rail-hud__bar {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background-color: rgba(255, 255, 255, 0.06);
-  pointer-events: none;
-}
-
-.rail-hud__bar-fill {
-  height: 100%;
-  width: 100%;
-  background-color: var(--accent);
-}
-
-.rail-stage {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.act-layer {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(12px, 2.2vh, 24px) clamp(16px, 3vw, 44px) clamp(50px, 7vh, 72px);
-}
-
-.rail-heading {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(1.5rem, 2.9vw, 2.5rem);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  color: var(--fg);
-  margin: 0 0 18px 0;
-}
-
-/* ─── Act 1: Full-Layer Hook 05 (StorePhotoBackground + AlphaSequenceCanvas 9:16) ─── */
-.act1-layout {
-  width: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: clamp(20px, 4vw, 56px);
-  align-items: center;
-}
-
-.act1-stage-col {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
-}
-
-.act1-meta-top {
-  position: relative;
-  z-index: 4;
-  width: 100%;
-  max-width: 390px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--line-2);
-}
-
-.act1-phone-frame {
-  position: relative;
-  z-index: 2;
-  height: min(68vh, 620px);
-  aspect-ratio: 9 / 16;
-  max-width: 100%;
-  border-radius: 22px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background-color: #ffd2bb;
-  box-shadow:
-    0 28px 64px -20px rgba(0, 0, 0, 0.88),
-    0 0 0 1px rgba(255, 118, 0, 0.16);
-}
-
-.act1-bg-layer {
+/* LỚP 0: Tall Full-BG Vertical Pan (width: 100%, height: auto, ZERO bottom crop) */
+.rail-bg {
   position: absolute;
   inset: 0;
   z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #ffd2bb;
+}
+.rail-bg__img {
+  position: relative;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center bottom;
+  height: auto;
+  flex-shrink: 0;
   display: block;
   will-change: transform;
+}
+.rail-bg--static {
+  align-items: flex-end;
+}
+.rail-bg__img--static {
+  width: 100%;
+  height: auto;
+}
+.rail-bg__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 7, 8, 0.44) 0%,
+    rgba(7, 7, 8, 0.24) 38%,
+    rgba(7, 7, 8, 0.12) 100%
+  );
   pointer-events: none;
 }
 
-.act1-aura {
-  width: 460px;
-  height: 460px;
-}
-
-.act1-canvas-wrap {
+/* LỚP 1: Nấc 1 -> Nấc 2 Scroll Parting Headline */
+.parting-headline {
   position: absolute;
   inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-}
-
-.act1-copy {
-  min-width: 0;
-}
-
-.act1-callouts {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.act1-callout {
-  padding: 14px 16px;
-  border-left: 2px solid var(--accent);
-  background: linear-gradient(90deg, rgba(255, 118, 0, 0.08) 0%, rgba(17, 17, 20, 0.6) 65%);
-  border-top: 1px solid var(--line-2);
-  border-right: 1px solid var(--line-2);
-  border-bottom: 1px solid var(--line-2);
-}
-
-.act1-callout__title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 15.5px;
-  color: var(--fg);
-  margin-bottom: 4px;
-}
-
-.act1-callout__desc {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--fg-2);
-  margin: 0;
-}
-
-/* ─── Act 2: 5 Hooks + TimelineProgressPill ─── */
-.act2-layout {
-  width: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: clamp(20px, 4vw, 56px);
-  align-items: center;
-}
-
-.act2-preview-shell {
-  position: relative;
-  padding: clamp(14px, 2vw, 22px);
-  background-color: var(--surface);
-  border: 1px solid var(--line);
+  z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  gap: 16px;
+  padding: calc(var(--nav-h) + 12px) clamp(20px, 6vw, 96px) 24px;
+  text-align: center;
+  pointer-events: none;
 }
-
-.act2-meta-top {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--line-2);
-}
-
-.act2-phone-frame {
-  position: relative;
-  z-index: 2;
-  height: min(56vh, 490px);
-  aspect-ratio: 9 / 16;
-  max-width: 100%;
-  background: #000000;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  overflow: hidden;
-}
-
-.act2-phone-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.act2-phone-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 4;
-  padding: 3px 8px;
-  background: rgba(7, 7, 8, 0.85);
-  border: 1px solid var(--accent);
-  color: var(--accent);
-}
-
-.rail-watch-btn {
-  position: relative;
-  z-index: 4;
+.parting-headline__meta {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 14px;
-  background: rgba(17, 17, 20, 0.92);
-  border: 1px solid var(--line-3);
+  gap: 8px;
+  padding: 5px 12px;
+  background-color: rgba(7, 7, 8, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: var(--fg);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.03em;
-  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
-.rail-watch-btn:hover {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.act2-copy {
-  min-width: 0;
-}
-
-.act2-hook-list {
-  border-top: 1px solid var(--line);
-  margin-bottom: 18px;
-}
-
-.act2-hook-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) auto;
+.parting-headline__row {
+  display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 11px 12px;
-  border-bottom: 1px solid var(--line);
-  opacity: 0.45;
-  transition: opacity 0.25s ease, background-color 0.25s ease;
+  justify-content: center;
+  gap: clamp(12px, 2.2vw, 28px);
+  width: 100%;
+  max-width: 1320px;
 }
-.act2-hook-row::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: transparent;
-}
-.act2-hook-row.is-active {
-  opacity: 1;
-  background-color: rgba(255, 118, 0, 0.09);
-}
-.act2-hook-row.is-active::before {
-  background-color: var(--accent);
-}
-.act2-hook-row__num {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--fg-3);
-}
-.act2-hook-row.is-active .act2-hook-row__num {
-  color: var(--accent);
-}
-.act2-hook-row__title {
+.parting-headline__half {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 14.5px;
-  color: var(--fg);
-}
-.act2-hook-row__sub {
-  font-size: 12px;
-  color: var(--fg-3);
+  font-size: clamp(1.9rem, 4.1vw, 3.85rem);
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: #f4f2ee;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.72);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  will-change: transform, opacity;
 }
-.act2-hook-row__badge {
+.parting-headline__right {
+  color: var(--accent);
+  text-shadow: 0 6px 26px rgba(0, 0, 0, 0.65);
+}
+.parting-headline__divider {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 3px 7px;
-  border: 1px solid var(--line);
-  color: var(--fg-2);
-}
-.act2-hook-row.is-active .act2-hook-row__badge {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: var(--ink);
+  font-size: clamp(1.4rem, 2.6vw, 2.5rem);
+  color: rgba(244, 242, 238, 0.55);
+  line-height: 1;
 }
 
-.act2-timeline-pill .timeline-pill__beat {
-  height: 32px;
-  transition: flex-grow 0.35s var(--ease-out), border-color 0.2s ease;
-}
-
-/* ─── Act 3: Master v03 Morph 9:16 -> 4:5 -> 1:1 ─── */
-.act3-layout {
-  width: 100%;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: clamp(20px, 4vw, 56px);
-  align-items: center;
-}
-
-.act3-stage-wrap {
-  position: relative;
-  padding: clamp(14px, 2vw, 22px);
-  background-color: var(--surface);
-  border: 1px solid var(--line);
+/* LỚP 2: Nấc 2 & 3 Clean RGBA 3D Cart Stage (grounded naturally on blue floor) */
+.rail-cart-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: calc(var(--nav-h) + 6px);
+  padding-bottom: clamp(4px, 1vh, 14px);
+  pointer-events: none;
+  will-change: transform, opacity;
 }
-
-.act3-meta-top {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--line-2);
-  flex-wrap: wrap;
-}
-
-.act3-stage-frame {
-  position: relative;
-  z-index: 2;
-  background-color: #000000;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  overflow: hidden;
-  width: 286px;
-  height: 508px;
-  max-width: 100%;
-  max-height: 56vh;
-  transition: width 0.55s var(--ease-out), height 0.55s var(--ease-out);
-}
-.act3-stage-frame[data-ratio='4:5'] {
-  width: 376px;
-  height: 470px;
-}
-.act3-stage-frame[data-ratio='1:1'] {
-  width: 416px;
-  height: 416px;
-}
-
-.act3-stage-video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.rail-cart-canvas {
+  height: min(94vh, 860px);
+  aspect-ratio: 9 / 16;
+  max-width: 96vw;
   display: block;
 }
 
-.act3-stage-frame .tiktok-overlay__top {
-  padding: 8px 10px;
-  justify-content: center;
+/* LỚP 3: Nấc 2/3 Minimal Side Spec Chips hugged close to the cart */
+.rail-drop-chip {
+  position: absolute;
+  z-index: 15;
+  display: inline-flex;
+  align-items: baseline;
   gap: 10px;
+  padding: 11px 18px;
+  background: rgba(7, 7, 8, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-left: 3px solid var(--accent);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.rail-drop-chip--left {
+  left: calc(50% - 455px);
+  top: 48%;
+}
+.rail-drop-chip--right {
+  left: calc(50% + 235px);
+  top: 56%;
+}
+.rail-drop-chip__val {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.rail-drop-chip__label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fg);
   white-space: nowrap;
 }
-.act3-stage-frame .tiktok-overlay__body {
-  padding: 0 8px 10px 9px;
+
+/* LỚP 4: Nấc 4 Enlarged UI Overlays hugged tighter around the shopping cart */
+.rail-ui-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
 }
-.act3-stage-frame .tiktok-overlay__caption {
-  max-width: 72%;
+
+.rail-ui-header {
+  position: absolute;
+  top: calc(var(--nav-h) + 14px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  will-change: transform, opacity;
 }
-.act3-stage-frame .tiktok-overlay__handle {
-  font-size: 10px;
+.rail-ui-header__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 22px 11px 26px;
+  background-color: #f46e25;
+  border: 3px solid #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 6px 0 #c94e0c, 0 20px 36px -10px rgba(0, 0, 0, 0.72);
 }
-.act3-stage-frame .tiktok-overlay__desc {
-  font-size: 9px;
-  line-height: 1.28;
-}
-.act3-stage-frame .tiktok-overlay__music {
-  font-size: 8.5px;
-}
-.act3-stage-frame .tiktok-overlay__rail {
-  gap: 7px;
-}
-.act3-stage-frame .tiktok-rail-avatar {
-  width: 26px;
+.rail-ui-header__logo {
   height: 26px;
-  font-size: 8px;
+  width: auto;
+  display: block;
 }
-.act3-stage-frame .tiktok-rail-item {
-  font-size: 8.5px;
-}
-.act3-stage-frame .tiktok-rail-disc {
-  width: 22px;
-  height: 22px;
-  border-width: 4px;
+.rail-ui-header__deal {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background-color: #f4de6a;
+  color: #5c1900;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
 }
 
-.act3-square-chip {
-  position: relative;
-  z-index: 3;
-  padding: 6px 12px;
-  background-color: rgba(255, 118, 0, 0.14);
-  border: 1px solid var(--accent-border);
-  color: var(--fg);
-  font-size: 12px;
-  font-weight: 600;
+.rail-ui-banner {
+  position: absolute;
+  top: calc(var(--nav-h) + 56px);
+  left: 50%;
+  margin-left: -260px;
+  width: 520px;
+  max-width: calc(100vw - 24px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.45));
+  will-change: transform, opacity;
+}
+.rail-ui-banner__img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.rail-ui-receipt {
+  position: absolute;
+  left: calc(50% + 225px);
+  top: 40%;
+  width: 340px;
+  transform: rotate(-3.5deg);
+  transform-origin: top left;
+  filter: drop-shadow(0 26px 38px rgba(0, 0, 0, 0.62));
+  will-change: transform, opacity;
+}
+.rail-receipt-card {
+  background-color: #fffdf7;
+  color: #2d3748;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  padding: 18px 20px 14px;
+  border: 1.5px solid rgba(45, 55, 72, 0.14);
+  border-bottom: none;
+}
+.rail-receipt-card__head {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #dd6b20;
   text-align: center;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  padding-bottom: 9px;
+  border-bottom: 2px dashed rgba(45, 55, 72, 0.22);
 }
-.act3-square-chip.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.rail-receipt-card__list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 0;
+}
+.rail-receipt-card__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+}
+.rail-receipt-card__row strong {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: #4a5568;
+  flex-shrink: 0;
+}
+.rail-receipt-card__total {
+  border-top: 2px dashed rgba(45, 55, 72, 0.22);
+  background-color: #fff5eb;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 4px -6px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.rail-receipt-card__total span {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #dd6b20;
+}
+.rail-receipt-card__total strong {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #ff7600;
+}
+.rail-receipt-card__teeth {
+  display: block;
+  width: 100%;
+  height: 11px;
+  margin-top: -1px;
 }
 
-.act3-copy {
-  min-width: 0;
+/* LỚP 5A: Desktop Vertical Scroll Ruler (0% -> 100%, pinned left edge) */
+.scroll-ruler {
+  position: absolute;
+  left: clamp(18px, 2.5vw, 38px);
+  top: calc(var(--nav-h) + 52px);
+  bottom: 52px;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  pointer-events: none;
+}
+.scroll-ruler__pct {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  background: rgba(7, 7, 8, 0.82);
+  border: 1px solid rgba(255, 118, 0, 0.46);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.scroll-ruler__body {
+  position: relative;
+  flex: 1;
+  min-height: 280px;
+  display: flex;
+  align-items: stretch;
+  padding-left: 4px;
+}
+.scroll-ruler__track {
+  position: relative;
+  width: 2px;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.22);
+}
+.scroll-ruler__fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent);
+  box-shadow: 0 0 12px rgba(255, 118, 0, 0.65);
+}
+.scroll-ruler__tick {
+  position: absolute;
+  left: 0;
+  width: 6px;
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.34);
+  transform: translateY(-50%);
+}
+.scroll-ruler__tick.is-major {
+  width: 11px;
+  background-color: rgba(255, 255, 255, 0.72);
+}
+.scroll-ruler__steps {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 175px;
+}
+.scroll-ruler__step {
+  position: absolute;
+  left: 16px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(244, 242, 238, 0.62);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+  transition: color 0.25s ease;
+}
+.scroll-ruler__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.scroll-ruler__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.scroll-ruler__code {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+.scroll-ruler__label {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.scroll-ruler__step.is-passed {
+  color: rgba(244, 242, 238, 0.82);
+}
+.scroll-ruler__step.is-passed .scroll-ruler__dot {
+  background-color: rgba(255, 118, 0, 0.58);
+  border-color: rgba(255, 118, 0, 0.8);
+}
+.scroll-ruler__step.is-active {
+  color: var(--accent);
+}
+.scroll-ruler__step.is-active .scroll-ruler__dot {
+  background-color: var(--accent);
+  border-color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 118, 0, 0.9);
 }
 
-.act3-ratio-pills {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border: 1px solid var(--line);
-  margin-bottom: 18px;
+/* LỚP 5B: Mobile Compact Top Ruler (hidden on desktop) */
+.scroll-ruler-mobile {
+  display: none;
 }
 
-.act3-ratio-pill {
-  padding: 12px 10px;
-  border-right: 1px solid var(--line);
-  background: var(--surface);
+/* ─── DẢI NGẮT NHỊP KHỔ LỚN MỞ ĐẦU #playground ─── */
+.playground-interlude {
+  position: relative;
+  width: 100%;
+  background:
+    radial-gradient(ellipse 68% 60% at 50% 50%, rgba(255, 118, 0, 0.12) 0%, rgba(255, 118, 0, 0) 72%),
+    var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(56px, 8vh, 96px) 0;
+}
+.playground-interlude__inner {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  color: var(--fg-3);
-  transition: background-color 0.25s ease, color 0.25s ease;
+  gap: 16px;
 }
-.act3-ratio-pill:last-child {
-  border-right: none;
+.playground-interlude__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 12px;
+  border: 1px solid var(--accent-border);
+  background-color: var(--accent-soft);
+  color: var(--accent);
 }
-.act3-ratio-pill.is-active {
-  background-color: var(--accent);
-  color: var(--ink);
-}
-.act3-ratio-pill__key {
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 700;
-}
-.act3-ratio-pill__sub {
-  font-size: 11px;
-  margin-top: 2px;
-  opacity: 0.85;
-}
-
-.act3-callout-card {
-  padding: 16px 18px;
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--accent);
-  background-color: var(--surface);
-}
-.act3-callout-card__title {
+.playground-interlude__title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 17px;
+  font-size: clamp(1.65rem, 3.4vw, 2.95rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
   color: var(--fg);
-  margin-bottom: 6px;
+  max-width: 960px;
+  margin: 0;
 }
-.act3-callout-card__desc {
-  font-size: 13.5px;
-  line-height: 1.55;
+.playground-interlude__sub {
+  font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+  line-height: 1.6;
   color: var(--fg-2);
+  max-width: 680px;
   margin: 0;
 }
 
-/* Floating Bottom-Right Skip Pill inside Sticky Rail */
-.rail-skip-btn {
-  position: absolute;
-  right: clamp(16px, 3vw, 44px);
-  bottom: 14px;
-  z-index: 40;
-  padding: 7px 14px;
-  background: rgba(11, 11, 13, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--line-3);
-  color: var(--fg-2);
-  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
-}
-.rail-skip-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-/* Reduced-Motion Static Fallback Layout */
+/* ─── Reduced-Motion Static Fallback ─── */
 .scroll-rail--static {
   height: auto;
-  padding: 48px 0;
+  overflow: hidden;
 }
-.scroll-rail-static__stack {
+.rail-static-stage {
+  position: relative;
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-h) + 32px) 0 40px;
+}
+.rail-static-inner {
+  position: relative;
+  z-index: 10;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
 }
-.scroll-rail-static__card {
-  padding: 24px;
-  border: 1px solid var(--line);
-  background: var(--surface);
+.rail-static-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+  line-height: 1.16;
+  margin: 0;
 }
-.act2-static-grid,
-.act3-static-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 14px;
-}
-.act2-static-item,
-.act3-static-item {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  text-align: left;
-  border: 1px solid var(--line);
-  padding: 8px;
-  background: var(--bg);
-}
-.act2-static-item img,
-.act3-static-item img {
-  width: 100%;
-  aspect-ratio: 9 / 16;
-  object-fit: cover;
-}
-.act3-static-item img {
-  aspect-ratio: auto;
+.rail-static-cart .rail-cart-canvas {
+  height: min(60vh, 520px);
 }
 
-/* ─── MOBILE TUNING (390×844 ZERO OVERFLOW) ─── */
+/* ─── TABLET & MOBILE TUNING (390×844 ZERO OVERFLOW) ─── */
+@media (max-width: 1120px) {
+  .rail-ui-receipt {
+    left: auto;
+    right: clamp(18px, 3vw, 40px);
+    width: 280px;
+  }
+  .rail-drop-chip--left {
+    left: 16px;
+    top: auto;
+    bottom: 24px;
+    padding: 7px 12px;
+  }
+  .rail-drop-chip--right {
+    left: auto;
+    right: 16px;
+    top: auto;
+    bottom: 24px;
+    padding: 7px 12px;
+  }
+}
+
 @media (max-width: 960px) {
-  .act1-layout,
-  .act2-layout,
-  .act3-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
-  .act-layer {
-    align-items: flex-start;
-    padding: 8px 16px 56px;
-    overflow: clip;
-  }
-  .act1-stage-col {
-    gap: 6px;
-  }
-  .act1-meta-top {
-    max-width: 240px;
-    padding-bottom: 4px;
-  }
-  .act1-meta-top .stage-meta-chip,
-  .act1-meta-top .stage-safe-status {
-    font-size: 8.5px;
-    white-space: nowrap;
-  }
-  .act1-phone-frame {
-    height: min(35vh, 286px);
-    border-radius: 16px;
-  }
-  .rail-heading {
-    font-size: 1.08rem;
-    line-height: 1.18;
-    margin-bottom: 6px;
-  }
-  .act1-copy .section-eyebrow {
-    margin-bottom: 4px;
-    font-size: 9px;
-  }
-  .act1-callouts {
-    gap: 5px;
-  }
-  .act1-callout {
-    padding: 6.5px 10px;
-  }
-  .act1-callout__title {
-    font-size: 12px;
-    margin-bottom: 2px;
-  }
-  .act1-callout__desc {
-    font-size: 10.5px;
-    line-height: 1.32;
-  }
-  .act2-preview-shell {
-    padding: 8px;
-    gap: 6px;
-  }
-  .act2-phone-frame {
-    height: min(26.5vh, 218px);
-  }
-  .rail-watch-btn {
-    padding: 5px 9px;
-    font-size: 9.5px;
-  }
-  .act2-hook-list {
-    margin-bottom: 8px;
-  }
-  .act2-hook-row {
-    grid-template-columns: 54px minmax(0, 1fr) auto;
-    padding: 4.5px 8px;
+  .parting-headline__row {
+    flex-direction: column;
     gap: 8px;
   }
-  .act2-hook-row__title {
-    font-size: 12px;
-  }
-  .act2-hook-row__sub {
+  .parting-headline__divider {
     display: none;
   }
-  .act2-timeline-wrap .timeline-pill-header {
-    margin-bottom: 4px;
+  .parting-headline__half {
+    font-size: clamp(1.5rem, 6.4vw, 2.5rem);
+    white-space: normal;
   }
-  .act2-timeline-wrap .type-mono-tag {
-    font-size: 9px;
-    white-space: nowrap;
-  }
-  .act2-timeline-pill .timeline-pill__beat {
-    height: 26px;
-    padding: 0 4px;
-  }
-  .act2-timeline-pill .timeline-pill__label {
-    font-size: 10px;
-  }
-  .act3-stage-wrap {
-    padding: 10px;
-    gap: 8px;
-  }
-  .act3-stage-frame {
-    width: 178px;
-    height: 316px;
-    max-height: 38vh;
-  }
-  .act3-stage-frame .tiktok-overlay__top {
-    padding: 5px 6px;
-    font-size: 8px;
-    gap: 7px;
-  }
-  .act3-stage-frame .tiktok-overlay__body {
-    padding: 0 5px 6px 6px;
-  }
-  .act3-stage-frame .tiktok-overlay__handle {
-    font-size: 8px;
-  }
-  .act3-stage-frame .tiktok-overlay__desc {
-    font-size: 7px;
-    line-height: 1.22;
-    margin-bottom: 2px;
-  }
-  .act3-stage-frame .tiktok-overlay__music {
-    font-size: 6.5px;
-  }
-  .act3-stage-frame .tiktok-overlay__rail {
-    gap: 4px;
-  }
-  .act3-stage-frame .tiktok-rail-avatar {
-    width: 20px;
-    height: 20px;
-    font-size: 6.5px;
-  }
-  .act3-stage-frame .tiktok-rail-avatar::after {
-    width: 10px;
-    height: 10px;
-    line-height: 10px;
-    font-size: 8px;
-    bottom: -3px;
-  }
-  .act3-stage-frame .tiktok-rail-item {
-    font-size: 7px;
-    gap: 0;
-  }
-  .act3-stage-frame .tiktok-rail-disc {
-    width: 16px;
-    height: 16px;
-    border-width: 3px;
-  }
-  .act3-stage-frame[data-ratio='4:5'] {
-    width: 244px;
-    height: 305px;
-  }
-  .act3-stage-frame[data-ratio='1:1'] {
-    width: 280px;
-    height: 280px;
-  }
-  .act3-square-chip {
-    font-size: 11px;
-    padding: 5px 9px;
-  }
-  .act3-ratio-pills {
-    margin-bottom: 10px;
-  }
-  .act3-ratio-pill {
-    padding: 7px 6px;
-  }
-  .act3-callout-card {
-    padding: 10px 12px;
-  }
-  .act3-callout-card__title {
+  .rail-drop-chip__val {
     font-size: 14px;
   }
-  .act3-callout-card__desc {
-    font-size: 12px;
+  .rail-drop-chip__label {
+    font-size: 9.5px;
   }
 }
 
@@ -4690,24 +4462,135 @@ button {
   .lobby-scroll-cue .type-mono-tag {
     font-size: 10px;
   }
-  .rail-hud {
-    padding-top: 10px;
-    padding-bottom: 8px;
-    gap: 8px;
+
+  /* Ensure mobile tall BG has smooth vertical pan range (bgHeight ~1392px, maxPanY ~548px) */
+  .rail-bg__img {
+    height: 165vh;
+    width: auto;
+    min-width: 100%;
   }
-  .rail-hud__steps {
-    gap: 10px;
+
+  /* Compact horizontal ruler below fixed navbar on mobile */
+  .scroll-ruler {
+    display: none;
   }
-  .rail-hud__step {
-    font-size: 9.5px;
+  .scroll-ruler-mobile {
+    position: absolute;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 14px 7px;
+    background: rgba(7, 7, 8, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    pointer-events: none;
   }
-  .rail-skip-btn {
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    bottom: 10px;
+  .scroll-ruler-mobile__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--fg-2);
+  }
+  .scroll-ruler-mobile__active strong {
+    color: var(--accent);
+  }
+  .scroll-ruler-mobile__pct {
+    color: var(--accent);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .scroll-ruler-mobile__bar {
+    position: relative;
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+  }
+  .scroll-ruler-mobile__fill {
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+  }
+  .scroll-ruler-mobile__dots {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .scroll-ruler-mobile__chip {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    text-align: center;
+    color: rgba(244, 242, 238, 0.42);
     white-space: nowrap;
+  }
+  .scroll-ruler-mobile__chip.is-active {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .rail-cart-stage {
+    padding-top: calc(var(--nav-h) + 64px);
+    padding-bottom: 14px;
+  }
+  .rail-cart-canvas {
+    height: min(80vh, 660px);
+    max-width: 98vw;
+  }
+  .rail-ui-header {
+    top: calc(var(--nav-h) + 66px);
+  }
+  .rail-ui-header__pill {
+    padding: 7px 14px 7px 16px;
+    gap: 11px;
+  }
+  .rail-ui-header__logo {
+    height: 19px;
+  }
+  .rail-ui-header__deal {
+    font-size: 10.5px;
+    padding: 2.5px 8px;
+  }
+  .rail-ui-banner {
+    top: calc(var(--nav-h) + 102px);
+    width: 336px;
+    margin-left: -168px;
+  }
+  .rail-ui-receipt {
+    left: auto;
+    right: 10px;
+    top: auto;
+    bottom: 18px;
+    width: 224px;
+    transform: rotate(-2.5deg);
+  }
+  .rail-receipt-card {
+    padding: 11px 12px 9px;
+  }
+  .rail-receipt-card__head {
+    font-size: 10.5px;
+    padding-bottom: 5px;
+  }
+  .rail-receipt-card__list {
+    gap: 4px;
+    padding: 7px 0;
+  }
+  .rail-receipt-card__row {
+    font-size: 10.5px;
+  }
+  .rail-receipt-card__row strong {
     font-size: 10px;
-    padding: 6px 12px;
+  }
+  .rail-receipt-card__total {
+    padding: 6px 8px;
+  }
+  .rail-receipt-card__total strong {
+    font-size: 24px;
   }
 }

@@ -369,7 +369,91 @@ async function auditViewport(client, url, vp) {
   })()`);
   await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-05-step4-90pct.png`));
 
-  // 7. Quick resource release check at #contact
+  // 7. PLAYGROUND MOBILE QUICK-STRIP & AUTO-SCROLL CHECK
+  let playgroundUx = { ok: true, stripDisplay: 'none' };
+  if (!vp.mobile) {
+    const stripDisplay = await client.evaluate(`(() => {
+      const strip = document.querySelector('.mobile-variant-strip');
+      return strip ? getComputedStyle(strip).display : 'missing';
+    })()`);
+    playgroundUx = { ok: stripDisplay === 'none', stripDisplay };
+  } else {
+    // Scroll theater recess nicely beneath 64px fixed navbar
+    await client.evaluate(`(() => {
+      const recess = document.querySelector('.video-stage-recess');
+      if (!recess) return;
+      const top = recess.getBoundingClientRect().top + window.scrollY - 74;
+      window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: 'instant' });
+    })()`);
+    await sleep(450);
+
+    const stripInfo = await client.evaluate(`(() => {
+      const strip = document.querySelector('.mobile-variant-strip');
+      const vpv = document.getElementById('video-viewport');
+      const sr = strip ? strip.getBoundingClientRect() : null;
+      const vr = vpv ? vpv.getBoundingClientRect() : null;
+      return {
+        stripDisplay: strip ? getComputedStyle(strip).display : 'missing',
+        chipCount: strip ? strip.querySelectorAll('.mobile-variant-chip').length : 0,
+        viewportTop: vr ? Math.round(vr.top) : -1,
+        viewportBottom: vr ? Math.round(vr.bottom) : -1,
+        stripTop: sr ? Math.round(sr.top) : -1,
+        stripBottom: sr ? Math.round(sr.bottom) : -1,
+        overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+      };
+    })()`);
+    await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-06-playground-strip.png`));
+
+    // Scroll down to #variant-matrix so video viewport is scrolled out of view, then click v01
+    await client.evaluate(`(() => {
+      const matrix = document.getElementById('variant-matrix');
+      if (matrix) matrix.scrollIntoView({ behavior: 'instant', block: 'center' });
+    })()`);
+    await sleep(300);
+    const beforeClick = await client.evaluate(`(() => {
+      const vpv = document.getElementById('video-viewport');
+      const vr = vpv ? vpv.getBoundingClientRect() : null;
+      return { viewportBottom: vr ? Math.round(vr.bottom) : 999 };
+    })()`);
+    await client.evaluate(`(() => {
+      const row = document.querySelector('.variant-row[data-variant-id="v01"]');
+      if (row) row.click();
+    })()`);
+    await sleep(950);
+    const afterClick = await client.evaluate(`(() => {
+      const vpv = document.getElementById('video-viewport');
+      const vr = vpv ? vpv.getBoundingClientRect() : null;
+      const video = document.getElementById('demo-video');
+      const activeChip = document.querySelector('.mobile-variant-chip[data-mobile-variant="v01"]');
+      return {
+        viewportTop: vr ? Math.round(vr.top) : -1,
+        viewportBottom: vr ? Math.round(vr.bottom) : 999,
+        videoSrc: video?.getAttribute('src') || '',
+        chipActive: Boolean(activeChip && activeChip.classList.contains('is-active')),
+        overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+      };
+    })()`);
+
+    playgroundUx = {
+      ok:
+        stripInfo.stripDisplay === 'flex' &&
+        stripInfo.chipCount === 6 &&
+        stripInfo.viewportTop >= 60 &&
+        stripInfo.stripBottom <= vp.height &&
+        stripInfo.overflowPx === 0 &&
+        beforeClick.viewportBottom < 160 &&
+        afterClick.viewportTop >= 60 &&
+        afterClick.viewportBottom <= vp.height &&
+        afterClick.videoSrc.includes('/v01.mp4') &&
+        afterClick.chipActive &&
+        afterClick.overflowPx === 0,
+      stripInfo,
+      beforeClick,
+      afterClick,
+    };
+  }
+
+  // 8. Quick resource release check at #contact
   await client.evaluate(`document.getElementById('contact').scrollIntoView({ behavior: 'instant', block: 'end' })`);
   await sleep(500);
   const resourceRelease = await client.evaluate(`(() => {
@@ -414,6 +498,7 @@ async function auditViewport(client, url, vp) {
     step4.receiptOpacity > 0.9 &&
     step4.interludePresent &&
     step4.overflowPx === 0 &&
+    playgroundUx.ok &&
     resourceRelease.allLobbyPausedOrUnmounted &&
     resourceRelease.railGateMinHeight.length > 0 &&
     consoleErrors.length === 0 &&
@@ -430,6 +515,7 @@ async function auditViewport(client, url, vp) {
     step2,
     step3,
     step4,
+    playgroundUx,
     resourceRelease,
   };
 }

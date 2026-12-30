@@ -15,6 +15,8 @@ tiktok-variant-studio/
 │       ├── Walkthrough- Bộ Lego Banner Đa Tầng & Motion Controller Độc Lập (Giai đoạn 1 & 2).pdf
 │       ├── Walkthrough- Giai đoạn 3 — Lắp PromoKineticBanner vào Hook 3D & Đồng bộ Body : Proof.pdf
 │       ├── Walkthrough- Nâng cấp Motion Graphics Modern Kinetic Retail (kingfoodmart_dai_tiec).pdf
+│       ├── Walkthrough- Phương Án B Full-Bleed KINGFOODmart & Sàn Xanh Vòng Cung 3D.pdf
+│       ├── Walkthrough- Scrollytelling Full-Screen 4 Nấc (0%–100%).pdf
 │       └── Walkthrough- Task 2 — Nâng cấp Hook Motion 3D (1 Banner, Số 3D Cam, Xe Đẩy 3D + Hộp Quà + Bill).pdf
 ├── notebooklm_export/
 │   ├── .agents_skills.txt
@@ -23,11 +25,13 @@ tiktok-variant-studio/
 │   ├── configs_presets.txt
 │   ├── configs_schemas.txt
 │   ├── out_kingfoodmart_dai_tiec.txt
+│   ├── public_demo.txt
 │   ├── root.txt
 │   ├── scripts.txt
 │   ├── src.txt
 │   ├── src_campaigns.txt
 │   ├── src_components.txt
+│   ├── src_demo.txt
 │   ├── src_engine.txt
 │   └── src_lego.txt
 ├── scripts/
@@ -44,6 +48,7 @@ tiktok-variant-studio/
 │   ├── render_variants.mjs
 │   ├── serve_demo.mjs
 │   ├── swap_hook.mjs
+│   ├── upload_cart_assets_to_r2.mjs
 │   ├── upload_demo_to_r2.mjs
 │   ├── validate_variants.ts
 │   └── verify_demo_page.mjs

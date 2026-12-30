@@ -63,9 +63,20 @@ function formatTime(sec: number): string {
 
 const DEFAULT_PRESET = HOOK_QUICK_PRESETS[1]; // Combo tiết kiệm -> Master v03
 
+const MOBILE_VARIANT_CHIPS: ReadonlyArray<{ id: VariantId; label: string }> = [
+  { id: 'v03', label: 'v03 · Master' },
+  { id: 'v01', label: 'v01 · Đồng hồ' },
+  { id: 'v05', label: 'v05 · Xe đẩy' },
+  { id: 'v06', label: 'v06 · Hộp quà' },
+  { id: 'v08', label: 'v08 · Giỏ cam' },
+  { id: 'v11', label: 'v11 · Siêu thị' },
+];
+
 export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const stageRecessRef = useRef<HTMLDivElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
+  const mobileStripRef = useRef<HTMLDivElement | null>(null);
   const scrubberFillRef = useRef<HTMLDivElement | null>(null);
   const scrubberThumbRef = useRef<HTMLDivElement | null>(null);
   const scrubberTrackRef = useRef<HTMLDivElement | null>(null);
@@ -81,6 +92,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
   const draggingRef = useRef<boolean>(false);
   const audioHintTimerRef = useRef<number | null>(null);
   const copyHookTimerRef = useRef<number | null>(null);
+  const stageFlashTimerRef = useRef<number | null>(null);
 
   const [activeVariantId, setActiveVariantId] = useState<VariantId>('v03');
   const [activeRatio, setActiveRatio] = useState<AspectRatioKey>('9:16');
@@ -89,6 +101,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
   const [showAudioHint, setShowAudioHint] = useState<boolean>(false);
   const [loopHookOnly, setLoopHookOnly] = useState<boolean>(false);
   const [isPaused, setIsPaused] = useState<boolean>(true);
+  const [stageFlash, setStageFlash] = useState<boolean>(false);
 
   const [activePresetId, setActivePresetId] = useState<string>(DEFAULT_PRESET.id);
   const [customTitle, setCustomTitle] = useState<string>(DEFAULT_PRESET.eyebrow);
@@ -314,7 +327,41 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
     }
   };
 
-  const handleSelectVariant = (vId: VariantId, syncPlayground = true) => {
+  // Keep the active chip centered horizontally inside .mobile-variant-strip without vertical scroll
+  useEffect(() => {
+    const strip = mobileStripRef.current;
+    if (!strip) return;
+    const activeChip = strip.querySelector<HTMLButtonElement>(
+      `[data-mobile-variant="${activeVariantId}"]`
+    );
+    if (!activeChip) return;
+    const targetLeft =
+      activeChip.offsetLeft - strip.clientWidth / 2 + activeChip.offsetWidth / 2;
+    strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  }, [activeVariantId]);
+
+  useEffect(() => {
+    return () => {
+      if (stageFlashTimerRef.current) window.clearTimeout(stageFlashTimerRef.current);
+    };
+  }, []);
+
+  const triggerStageFlash = useCallback(() => {
+    setStageFlash(false);
+    if (stageFlashTimerRef.current) window.clearTimeout(stageFlashTimerRef.current);
+    window.requestAnimationFrame(() => {
+      setStageFlash(true);
+      stageFlashTimerRef.current = window.setTimeout(() => {
+        setStageFlash(false);
+      }, 1000);
+    });
+  }, []);
+
+  const handleSelectVariant = (
+    vId: VariantId,
+    syncPlayground = true,
+    autoScrollIfHidden = syncPlayground
+  ) => {
     const v = VARIANTS[vId];
     setActiveVariantId(vId);
     if (!v.supportsMultiRatio && activeRatio !== '9:16') {
@@ -328,6 +375,22 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
       setCustomTagSymbol(v.tagSymbol || '%');
       setCustomTheme(v.theme);
     }
+
+    triggerStageFlash();
+
+    if (autoScrollIfHidden && viewportRef.current) {
+      const rect = viewportRef.current.getBoundingClientRect();
+      const isHidden =
+        rect.top < 64 || rect.bottom < 160 || rect.top > window.innerHeight * 0.7;
+      if (isHidden && stageRecessRef.current) {
+        const recessTop = stageRecessRef.current.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({
+          top: Math.max(0, Math.round(recessTop - 74)),
+          behavior: 'smooth',
+        });
+      }
+    }
+
     userPausedRef.current = false;
     window.setTimeout(() => {
       seekVideo(0, true);
@@ -472,11 +535,17 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
               </button>
             </div>
 
-            <div className="video-stage-recess hud-brackets">
+            <div
+              ref={stageRecessRef}
+              className={`video-stage-recess hud-brackets${stageFlash ? ' is-flashing' : ''}`}
+            >
               <div className="video-stage-aura" aria-hidden="true" />
 
               <div className="stage-meta-strip">
-                <span className="stage-meta-chip" id="active-video-chip">
+                <span
+                  className={`stage-meta-chip${stageFlash ? ' is-flashing' : ''}`}
+                  id="active-video-chip"
+                >
                   {activeVariant.code} · {activeRatio} · {currentMedia.resolution}
                 </span>
                 <span className="stage-safe-status" id="stage-safe-status">
@@ -553,6 +622,30 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                     </div>
                   </div>
                 </div>
+              </div>
+
+              <div
+                ref={mobileStripRef}
+                className="mobile-variant-strip"
+                role="tablist"
+                aria-label="Chọn nhanh 6 biến thể video"
+              >
+                {MOBILE_VARIANT_CHIPS.map((chip) => {
+                  const active = chip.id === activeVariantId;
+                  return (
+                    <button
+                      key={chip.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      className={`mobile-variant-chip${active ? ' is-active' : ''}`}
+                      data-mobile-variant={chip.id}
+                      onClick={() => handleSelectVariant(chip.id, true, true)}
+                    >
+                      {chip.label}
+                    </button>
+                  );
+                })}
               </div>
 
               <div className="player-controls">
@@ -762,7 +855,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                         setCustomSubline(preset.subline);
                         setCustomTagSymbol(preset.tagSymbol);
                         setCustomTheme(preset.theme);
-                        handleSelectVariant(preset.variantId, false);
+                        handleSelectVariant(preset.variantId, false, false);
                       }}
                     >
                       <span className="kfm-mini-frame">

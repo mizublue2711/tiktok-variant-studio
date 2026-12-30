@@ -35,7 +35,9 @@ import {
   Hook04TietKiem46K,
   Hook05DaiTiecCombo,
   Hook05AlphaForeground,
+  Hook05BannerStill,
   Hook05StoreBackgroundStill,
+  Hook05StoreBackgroundTallStill,
 } from './campaigns/kingfoodmart_dai_tiec/HookClips';
 import {
   Body01TiecNgonDuMon,
@@ -279,7 +281,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="KFM-CartAlphaSequence"
           component={CartAlphaSequence}
-          durationInFrames={90}
+          durationInFrames={96}
           fps={30}
           width={720}
           height={1280}
@@ -299,6 +301,22 @@ export const RemotionRoot: React.FC = () => {
           fps={30}
           width={1080}
           height={1920}
+        />
+        <Composition
+          id="KFM-Hook05-StoreBg-Tall"
+          component={Hook05StoreBackgroundTallStill}
+          durationInFrames={1}
+          fps={30}
+          width={1440}
+          height={2400}
+        />
+        <Composition
+          id="KFM-Hook05-BannerStill"
+          component={Hook05BannerStill}
+          durationInFrames={60}
+          fps={30}
+          width={960}
+          height={440}
         />
       </Folder>
 

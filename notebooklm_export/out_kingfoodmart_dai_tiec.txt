@@ -4,7 +4,7 @@ FILE: ./out/kingfoodmart_dai_tiec/_qa/demo_screenshots/verification_report.json
 ========================================
 
 {
-  "url": "http://127.0.0.1:51820/",
+  "url": "http://127.0.0.1:53575/",
   "reports": [
     {
       "viewport": "Desktop 1440x900",
@@ -13,87 +13,65 @@ FILE: ./out/kingfoodmart_dai_tiec/_qa/demo_screenshots/verification_report.json
       "pageErrors": [],
       "lobbyAndStickyAudit": {
         "innerWidth": 1440,
-        "scrollWidth": 1434,
+        "clientWidth": 1434,
         "overflowPx": 0,
         "badOverflowAncestors": [],
         "stickyPosition": "sticky",
+        "railWidth": 1434,
+        "stickyWidth": 1440,
+        "foundLegacy": [],
         "slotCount": 12,
-        "vignetteCount": 0,
-        "cylinderViewportWidth": 1440,
-        "arcMinLeft": -387,
-        "arcMaxRight": 1802,
         "reflectionImgCount": 12,
-        "reflectionVideoCount": 0,
-        "sampleSlotTransform": "matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, -0.5, 0, 0.866025, 0, 0, 0, -748.8, 1)",
-        "hasVietDiacritics": true,
-        "loadedFamilies": [
-          "JetBrains Mono",
-          "Newsreader",
-          "Space Grotesk",
-          "Pretendard"
-        ],
-        "foundForbidden": []
+        "reflectionVideoCount": 0
       },
-      "act1Check": {
-        "activeAct": "1",
+      "step0": {
+        "bgTop": 0,
+        "bgBottom": 2400,
+        "maxPanY": 1500
+      },
+      "step1": {
+        "activeStep": "1",
         "bgLoaded": true,
-        "bgNaturalSize": "720x1280",
-        "canvasMounted": true,
-        "canvasWidth": 342,
-        "canvasHeight": 610,
-        "frameIndex": 67,
-        "loadedCount": 105,
-        "nonZeroAlphaPixels": 564,
-        "uniqueColors": 178,
+        "bgNaturalSize": "1440x2400",
+        "bgTop": -257,
+        "bgBottom": 2143,
+        "leftCenterX": 444,
+        "rightCenterX": 990,
+        "lineHeightRatio": 1.16,
         "overflowPx": 0
       },
-      "act1LateFrame": 104,
-      "seenHooks": [
-        "hook-01",
-        "hook-02",
-        "hook-03",
-        "hook-04",
-        "hook-05"
-      ],
-      "ratioStates": [
-        {
-          "pct": 0.76,
-          "activeAct": "3",
-          "ratio": "9:16",
-          "tiktokVisible": true,
-          "squareChipVisible": false,
-          "overflowPx": 0
-        },
-        {
-          "pct": 0.85,
-          "activeAct": "3",
-          "ratio": "4:5",
-          "tiktokVisible": false,
-          "squareChipVisible": false,
-          "overflowPx": 0
-        },
-        {
-          "pct": 0.95,
-          "activeAct": "3",
-          "ratio": "1:1",
-          "tiktokVisible": false,
-          "squareChipVisible": true,
-          "overflowPx": 0
-        }
-      ],
-      "afterSkipTop": 64,
-      "playgroundCheck": {
-        "ratio45": "4:5",
-        "tiktokOn": true,
-        "preset1Ok": true,
-        "copyLabel": "Đã sao chép",
-        "drawerOpen": true,
+      "step2": {
+        "activeStep": "2",
+        "bgTop": -814,
+        "bgBottom": 1586,
+        "canvasMounted": true,
+        "frameIndex": 25,
+        "loadedCount": 96,
+        "nonZeroAlphaPixels": 610,
+        "overflowPx": 0
+      },
+      "step3": {
+        "activeStep": "3",
+        "bgTop": -1458,
+        "bgBottom": 942,
+        "frameIndex": 82,
+        "overflowPx": 0
+      },
+      "step4": {
+        "activeStep": "4",
+        "bgTop": -1500,
+        "bgBottom": 900,
+        "vh": 900,
+        "headerOpacity": 1,
+        "bannerOpacity": 1,
+        "bannerWidth": 520,
+        "receiptOpacity": 1,
+        "receiptWidth": 340,
+        "interludePresent": true,
         "overflowPx": 0
       },
       "resourceRelease": {
-        "railGateMinHeight": "4140px",
-        "lobbyGateMinHeight": "903px",
-        "lobbyVideosMounted": 0,
+        "railGateMinHeight": "3240px",
         "allLobbyPausedOrUnmounted": true,
         "railCanvasMounted": 0
       }
@@ -105,87 +83,65 @@ FILE: ./out/kingfoodmart_dai_tiec/_qa/demo_screenshots/verification_report.json
       "pageErrors": [],
       "lobbyAndStickyAudit": {
         "innerWidth": 390,
-        "scrollWidth": 390,
+        "clientWidth": 390,
         "overflowPx": 0,
         "badOverflowAncestors": [],
         "stickyPosition": "sticky",
+        "railWidth": 390,
+        "stickyWidth": 390,
+        "foundLegacy": [],
         "slotCount": 12,
-        "vignetteCount": 0,
-        "cylinderViewportWidth": 390,
-        "arcMinLeft": -241,
-        "arcMaxRight": 631,
         "reflectionImgCount": 12,
-        "reflectionVideoCount": 0,
-        "sampleSlotTransform": "matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, -0.5, 0, 0.866025, 0, 0, 0, -349.81, 1)",
-        "hasVietDiacritics": true,
-        "loadedFamilies": [
-          "JetBrains Mono",
-          "Newsreader",
-          "Space Grotesk",
-          "Pretendard"
-        ],
-        "foundForbidden": []
+        "reflectionVideoCount": 0
       },
-      "act1Check": {
-        "activeAct": "1",
+      "step0": {
+        "bgTop": 0,
+        "bgBottom": 1393,
+        "maxPanY": 549
+      },
+      "step1": {
+        "activeStep": "1",
         "bgLoaded": true,
-        "bgNaturalSize": "720x1280",
-        "canvasMounted": true,
-        "canvasWidth": 318,
-        "canvasHeight": 568,
-        "frameIndex": 67,
-        "loadedCount": 105,
-        "nonZeroAlphaPixels": 550,
-        "uniqueColors": 191,
+        "bgNaturalSize": "1440x2400",
+        "bgTop": -94,
+        "bgBottom": 1299,
+        "leftCenterX": 195,
+        "rightCenterX": 195,
+        "lineHeightRatio": 1.16,
         "overflowPx": 0
       },
-      "act1LateFrame": 104,
-      "seenHooks": [
-        "hook-01",
-        "hook-02",
-        "hook-03",
-        "hook-04",
-        "hook-05"
-      ],
-      "ratioStates": [
-        {
-          "pct": 0.76,
-          "activeAct": "3",
-          "ratio": "9:16",
-          "tiktokVisible": true,
-          "squareChipVisible": false,
-          "overflowPx": 0
-        },
-        {
-          "pct": 0.85,
-          "activeAct": "3",
-          "ratio": "4:5",
-          "tiktokVisible": false,
-          "squareChipVisible": false,
-          "overflowPx": 0
-        },
-        {
-          "pct": 0.95,
-          "activeAct": "3",
-          "ratio": "1:1",
-          "tiktokVisible": false,
-          "squareChipVisible": true,
-          "overflowPx": 0
-        }
-      ],
-      "afterSkipTop": 64,
-      "playgroundCheck": {
-        "ratio45": "4:5",
-        "tiktokOn": true,
-        "preset1Ok": true,
-        "copyLabel": "Đã sao chép",
-        "drawerOpen": true,
+      "step2": {
+        "activeStep": "2",
+        "bgTop": -298,
+        "bgBottom": 1094,
+        "canvasMounted": true,
+        "frameIndex": 25,
+        "loadedCount": 96,
+        "nonZeroAlphaPixels": 612,
+        "overflowPx": 0
+      },
+      "step3": {
+        "activeStep": "3",
+        "bgTop": -534,
+        "bgBottom": 859,
+        "frameIndex": 82,
+        "overflowPx": 0
+      },
+      "step4": {
+        "activeStep": "4",
+        "bgTop": -549,
+        "bgBottom": 844,
+        "vh": 844,
+        "headerOpacity": 1,
+        "bannerOpacity": 1,
+        "bannerWidth": 336,
+        "receiptOpacity": 1,
+        "receiptWidth": 224,
+        "interludePresent": true,
         "overflowPx": 0
       },
       "resourceRelease": {
-        "railGateMinHeight": "3882px",
-        "lobbyGateMinHeight": "844px",
-        "lobbyVideosMounted": 0,
+        "railGateMinHeight": "3038px",
         "allLobbyPausedOrUnmounted": true,
         "railCanvasMounted": 0
       }
