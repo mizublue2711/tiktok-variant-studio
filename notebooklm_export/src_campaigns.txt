@@ -1419,6 +1419,88 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 };
 
 ========================================
+FILE: ./src/campaigns/kingfoodmart_dai_tiec/CartAlphaSequence.tsx
+========================================
+
+import React from 'react';
+import { AbsoluteFill } from 'remotion';
+import { KFM_PRODUCTS_PNG } from './brand';
+import {
+  HookCart3DStage,
+  ReceiptBillOverlay,
+  type HookCartProductSpec,
+} from './Hook3DComponents';
+
+/**
+ * Transparent 720x1280 (90 frames @ 30fps) sequence exporting the 3D shopping cart
+ * packaging choreography for AlphaSequenceCanvas on the Kingfoodmart landing page:
+ *  - f00..f10: 3D chrome cart rolls in to hero angle
+ *  - f10..f38: 7 cutout grocery products drop into the basket sandwich slot
+ *  - f36..f49: 3D Gift Box drops into front slot and settles
+ *  - f50..f72: Gift box lid opens revealing KINGFOODMART logo + -50% red envelopes
+ *  - f58..f82: Thermal receipt bill glides up over upper-right rim
+ *  - f82..f89: Subtle settled hold (zero background, zero blur, zero exit fade)
+ */
+const ALPHA_CART_PRODUCTS: HookCartProductSpec[] = [
+  { assetPath: KFM_PRODUCTS_PNG.gaoSt25, x: -0.09, z: -0.22, height: 0.44, maxWidth: 0.22, baseY: 0.08, tiltZ: -0.06, rotationY: 0.06, dropStartFrame: 8 },
+  { assetPath: KFM_PRODUCTS_PNG.power100Giat, x: 0.09, z: -0.20, height: 0.42, maxWidth: 0.22, baseY: 0.08, tiltZ: 0.07, rotationY: -0.08, dropStartFrame: 12 },
+  { assetPath: KFM_PRODUCTS_PNG.chaGioHaiSan, x: -0.02, z: -0.12, height: 0.29, maxWidth: 0.22, baseY: 0.14, tiltZ: -0.04, rotationY: 0.04, dropStartFrame: 16 },
+  { assetPath: KFM_PRODUCTS_PNG.tomTheNon, x: 0.09, z: -0.06, height: 0.27, maxWidth: 0.22, baseY: 0.10, tiltZ: 0.07, rotationY: -0.05, dropStartFrame: 20 },
+  { assetPath: KFM_PRODUCTS_PNG.caSaba, x: -0.10, z: -0.08, height: 0.36, maxWidth: 0.22, baseY: 0.06, tiltZ: -0.08, rotationY: 0.08, dropStartFrame: 24 },
+  { assetPath: KFM_PRODUCTS_PNG.nuocMam, x: 0.11, z: -0.02, height: 0.38, maxWidth: 0.22, baseY: 0.08, tiltZ: 0.06, rotationY: -0.06, dropStartFrame: 28 },
+  { assetPath: KFM_PRODUCTS_PNG.sotDauDam, x: -0.11, z: 0.02, height: 0.31, maxWidth: 0.22, baseY: 0.08, tiltZ: -0.06, rotationY: 0.05, dropStartFrame: 32 },
+];
+
+export const CartAlphaSequence: React.FC = () => {
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: 'transparent',
+        overflow: 'hidden',
+      }}
+    >
+      {/* 3D Shopping Cart + Products + Gift Box + Red Envelope Stack (720x1280 alpha) */}
+      <HookCart3DStage
+        products={ALPHA_CART_PRODUCTS}
+        giftBoxDropFrame={36}
+        giftBoxOpenStartFrame={50}
+        giftBoxOpenEndFrame={72}
+        frameFinish="chrome"
+      />
+
+      {/* Scaled ReceiptBillOverlay (authored at 1080px scale -> 720px via 0.6667 scale) */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: 1080,
+          height: 1920,
+          transform: 'scale(0.666667)',
+          transformOrigin: 'top left',
+          pointerEvents: 'none',
+        }}
+      >
+        <ReceiptBillOverlay
+          title="KINGFOODMART · ĐẠI TIỆC"
+          items={[
+            { label: 'Sốt dầu dấm 250g', price: '9.750đ' },
+            { label: 'Cá saba Nauy 300g', price: '69.000đ' },
+            { label: 'Chả giò hải sản', price: '49.000đ' },
+          ]}
+          highlightLabel="GIẢM ĐẾN"
+          highlightValue="50%"
+          delayFrames={58}
+          tiltDeg={-3.5}
+          rightOffset={44}
+          topOffset={175}
+        />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+========================================
 FILE: ./src/campaigns/kingfoodmart_dai_tiec/CartPeek3DStage.tsx
 ========================================
 
@@ -3087,6 +3169,25 @@ export const HookCountdownClock3DStage: React.FC = () => {
   const isFourFive = aspect > 0.7 && !isSquare;
   const isCompact = isSquare || isFourFive;
 
+  // Royal blue #192F97 physical bezel material (disposed cleanly on unmount)
+  const bezelMaterial = useMemo(
+    () =>
+      new THREE.MeshPhysicalMaterial({
+        color: '#192F97',
+        metalness: 0.22,
+        roughness: 0.42,
+        clearcoat: 0.24,
+        clearcoatRoughness: 0.32,
+      }),
+    []
+  );
+
+  useEffect(() => {
+    return () => {
+      bezelMaterial.dispose();
+    };
+  }, [bezelMaterial]);
+
   const progress = interpolate(frame, [0, durationInFrames], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
@@ -3139,14 +3240,14 @@ export const HookCountdownClock3DStage: React.FC = () => {
         : { right: 46, bottom: 200, width: 220 },
     },
     {
-      src: KFM_PRODUCTS_PNG.sotDauDam,
-      alt: 'Sốt dầu dấm',
+      src: KFM_PRODUCTS_PNG.nuocMam,
+      alt: 'Nước mắm Hồng Hạnh',
       delay: 22,
       baseRot: -3,
       ampY: 8,
       style: isCompact
-        ? { left: '50%', bottom: 32, width: 140, marginLeft: -70 }
-        : { left: '50%', bottom: 165, width: 165, marginLeft: -82 },
+        ? { left: '50%', bottom: 24, width: 112, marginLeft: -56 }
+        : { left: '50%', bottom: 112, width: 138, marginLeft: -69 },
     },
   ];
 
@@ -3189,6 +3290,7 @@ export const HookCountdownClock3DStage: React.FC = () => {
           urgentColor="#FF7600"
           ledIntensity={2.6}
           chassisFinish="matte-obsidian"
+          materialOverride={bezelMaterial}
           badgeText="FLASH SALE 30/12"
           floatAmplitude={0.045}
           position={[0, clockY, 0]}
@@ -3743,6 +3845,10 @@ export interface KfmHookConfig {
   billTopOffset?: number;
   burstStartFrame?: number;
   shakeSeed?: number;
+  /** Omit opaque background for RGBA web scrub export (default false keeps MP4 renders identical). */
+  foregroundOnly?: boolean;
+  /** Suppress exit blur/fade on final 12 frames so web scrub end frame stays sharp. */
+  disableExitBlur?: boolean;
 }
 
 const KfmHook3DTemplate: React.FC<KfmHookConfig> = ({
@@ -3766,6 +3872,8 @@ const KfmHook3DTemplate: React.FC<KfmHookConfig> = ({
   billTopOffset,
   burstStartFrame = 62,
   shakeSeed = 2026,
+  foregroundOnly = false,
+  disableExitBlur = false,
 }) => {
   const frame = useCurrentFrame();
   const { width, height, durationInFrames } = useVideoConfig();
@@ -3798,11 +3906,13 @@ const KfmHook3DTemplate: React.FC<KfmHookConfig> = ({
   const shakeRotation = shakeIntensity * 0.06;
 
   // Exit BlurZoomTransition handoff over last 12 frames (f93..f105)
-  const exitBlurProgress = interpolate(frame, [durationInFrames - 12, durationInFrames], [0, 0.46], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-    easing: Easing.in(Easing.cubic),
-  });
+  const exitBlurProgress = disableExitBlur
+    ? 0
+    : interpolate(frame, [durationInFrames - 12, durationInFrames], [0, 0.46], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp',
+        easing: Easing.in(Easing.cubic),
+      });
 
   const resolvedBillTop =
     billTopOffset ?? (isSquare ? 430 : isFourFive ? 500 : 640);
@@ -3813,10 +3923,11 @@ const KfmHook3DTemplate: React.FC<KfmHookConfig> = ({
         fontFamily: KFM_BRAND.fontFamily,
         color: KFM_BRAND.textDark,
         overflow: 'hidden',
+        backgroundColor: foregroundOnly ? 'transparent' : undefined,
       }}
     >
-      {/* Distinct per-hook background layer */}
-      {bgMode === 'flash-crimson' ? (
+      {/* Distinct per-hook background layer (omitted when exporting RGBA foreground sequence) */}
+      {foregroundOnly ? null : bgMode === 'flash-crimson' ? (
         <FlashCrimsonBackground />
       ) : bgMode === 'store-soft' ? (
         <StorePhotoBackground zoomEnd={1.07} variant="soft" />
@@ -3930,7 +4041,7 @@ const KfmHook3DTemplate: React.FC<KfmHookConfig> = ({
           theme={bannerTheme}
           maxWidth={safeWidth}
           delayFrames={2}
-          exitStartFrame={durationInFrames - 12}
+          exitStartFrame={disableExitBlur ? durationInFrames + 100 : durationInFrames - 12}
           exitDurationFrames={12}
           idPrefix={idPrefix}
         />
@@ -3953,7 +4064,7 @@ const KfmHook3DTemplate: React.FC<KfmHookConfig> = ({
         progress={frame / durationInFrames}
         flashAt={0}
         flashWidth={0.06}
-        peakOpacity={0.62}
+        peakOpacity={foregroundOnly ? 0.22 : 0.62}
         flashColor="#FFFFFF"
       />
       <ShutterFlash
@@ -3966,20 +4077,28 @@ const KfmHook3DTemplate: React.FC<KfmHookConfig> = ({
     </AbsoluteFill>
   );
 
+  const shakenContent = (
+    <HandheldShake
+      progress={frame / durationInFrames}
+      intensity={shakeIntensity}
+      rotationIntensityDeg={shakeRotation}
+      frequency={18}
+      seed={shakeSeed}
+    >
+      {stageContent}
+    </HandheldShake>
+  );
+
+  if (foregroundOnly || disableExitBlur) {
+    return shakenContent;
+  }
+
   return (
     <BlurZoomTransition
       progress={exitBlurProgress}
       backgroundColor={bgMode === 'flash-crimson' ? '#2D3748' : KFM_BRAND.bgCampaign}
     >
-      <HandheldShake
-        progress={frame / durationInFrames}
-        intensity={shakeIntensity}
-        rotationIntensityDeg={shakeRotation}
-        frequency={18}
-        seed={shakeSeed}
-      >
-        {stageContent}
-      </HandheldShake>
+      {shakenContent}
     </BlurZoomTransition>
   );
 };
@@ -4028,7 +4147,7 @@ export const Hook02FlashSale3012: React.FC = () => (
     products={CART_LAYOUT_B}
     billTitle="FLASH SALE 30/12"
     billItems={[
-      { label: 'Sốt dầu dấm 250g', price: '9.750đ' },
+      { label: 'Nước mắm Hồng Hạnh', price: '33.000đ' },
       { label: 'Power100 giặt 3.2kg', price: '139.000đ' },
       { label: 'Gà muối 500g', price: '119.000đ' },
     ]}
@@ -4122,6 +4241,39 @@ export const Hook05DaiTiecCombo: React.FC = () => (
     billHighlightLabel="GIẢM ĐẾN"
     billHighlightValue="50%"
     shakeSeed={5050}
+  />
+);
+
+/** Static StorePhotoBackground for Hook 05 2-layer scroll parallax on landing page */
+export const Hook05StoreBackgroundStill: React.FC = () => (
+  <StorePhotoBackground zoomEnd={1.0} variant="warm" />
+);
+
+/** Full-layer RGBA foreground matching Hook05DaiTiecCombo 100% (no opaque BG, sharp end frames) */
+export const Hook05AlphaForeground: React.FC = () => (
+  <KfmHook3DTemplate
+    idPrefix="kfm-hook-05-fg"
+    lanternLabel="DEAL"
+    eyebrow="GIỎ HÀNG ĐẠI TIỆC"
+    mainText="-50%"
+    voucherText="CHỐT ĐƠN HÔM NAY · ĐỦ ĐẦY MÓN"
+    accentColor={KFM_BRAND.orangePrimary}
+    bannerTheme={KFM_BANNER_THEME}
+    frameFinish="chrome"
+    stageMode="cart"
+    bgMode="store-warm"
+    products={CART_LAYOUT_B}
+    billTitle="COMBO ĐẠI TIỆC"
+    billItems={[
+      { label: 'Gạo ST25 túi 3kg', price: 'GIÁ SỐC' },
+      { label: 'Nước mắm Hồng Hạnh', price: 'ƯU ĐÃI' },
+      { label: 'Power100 túi 2kg', price: 'FLASH' },
+    ]}
+    billHighlightLabel="GIẢM ĐẾN"
+    billHighlightValue="50%"
+    shakeSeed={5050}
+    foregroundOnly
+    disableExitBlur
   />
 );
 

@@ -15,6 +15,8 @@
     "swap-hook": "node scripts/swap_hook.mjs",
     "render:variants": "node scripts/render_variants.mjs",
     "demo:prepare": "node scripts/prepare_demo_media.mjs",
+    "demo:export-cart": "node scripts/export_cart_sequence.mjs",
+    "demo:build": "node scripts/build_demo.mjs",
     "demo:upload-r2": "node scripts/upload_demo_to_r2.mjs",
     "demo:serve": "node scripts/serve_demo.mjs",
     "demo:verify": "node scripts/verify_demo_page.mjs"
@@ -23,6 +25,7 @@
     "@react-three/fiber": "^8.18.0",
     "@remotion/cli": "^4.0.260",
     "@remotion/three": "^4.0.260",
+    "motion": "^15.0.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "remotion": "^4.0.260",

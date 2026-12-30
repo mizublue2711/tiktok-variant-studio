@@ -1,5 +1,199 @@
 
 ========================================
+FILE: ./out/kingfoodmart_dai_tiec/_qa/demo_screenshots/verification_report.json
+========================================
+
+{
+  "url": "http://127.0.0.1:51820/",
+  "reports": [
+    {
+      "viewport": "Desktop 1440x900",
+      "passed": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "lobbyAndStickyAudit": {
+        "innerWidth": 1440,
+        "scrollWidth": 1434,
+        "overflowPx": 0,
+        "badOverflowAncestors": [],
+        "stickyPosition": "sticky",
+        "slotCount": 12,
+        "vignetteCount": 0,
+        "cylinderViewportWidth": 1440,
+        "arcMinLeft": -387,
+        "arcMaxRight": 1802,
+        "reflectionImgCount": 12,
+        "reflectionVideoCount": 0,
+        "sampleSlotTransform": "matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, -0.5, 0, 0.866025, 0, 0, 0, -748.8, 1)",
+        "hasVietDiacritics": true,
+        "loadedFamilies": [
+          "JetBrains Mono",
+          "Newsreader",
+          "Space Grotesk",
+          "Pretendard"
+        ],
+        "foundForbidden": []
+      },
+      "act1Check": {
+        "activeAct": "1",
+        "bgLoaded": true,
+        "bgNaturalSize": "720x1280",
+        "canvasMounted": true,
+        "canvasWidth": 342,
+        "canvasHeight": 610,
+        "frameIndex": 67,
+        "loadedCount": 105,
+        "nonZeroAlphaPixels": 564,
+        "uniqueColors": 178,
+        "overflowPx": 0
+      },
+      "act1LateFrame": 104,
+      "seenHooks": [
+        "hook-01",
+        "hook-02",
+        "hook-03",
+        "hook-04",
+        "hook-05"
+      ],
+      "ratioStates": [
+        {
+          "pct": 0.76,
+          "activeAct": "3",
+          "ratio": "9:16",
+          "tiktokVisible": true,
+          "squareChipVisible": false,
+          "overflowPx": 0
+        },
+        {
+          "pct": 0.85,
+          "activeAct": "3",
+          "ratio": "4:5",
+          "tiktokVisible": false,
+          "squareChipVisible": false,
+          "overflowPx": 0
+        },
+        {
+          "pct": 0.95,
+          "activeAct": "3",
+          "ratio": "1:1",
+          "tiktokVisible": false,
+          "squareChipVisible": true,
+          "overflowPx": 0
+        }
+      ],
+      "afterSkipTop": 64,
+      "playgroundCheck": {
+        "ratio45": "4:5",
+        "tiktokOn": true,
+        "preset1Ok": true,
+        "copyLabel": "Đã sao chép",
+        "drawerOpen": true,
+        "overflowPx": 0
+      },
+      "resourceRelease": {
+        "railGateMinHeight": "4140px",
+        "lobbyGateMinHeight": "903px",
+        "lobbyVideosMounted": 0,
+        "allLobbyPausedOrUnmounted": true,
+        "railCanvasMounted": 0
+      }
+    },
+    {
+      "viewport": "Mobile 390x844",
+      "passed": true,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "lobbyAndStickyAudit": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "overflowPx": 0,
+        "badOverflowAncestors": [],
+        "stickyPosition": "sticky",
+        "slotCount": 12,
+        "vignetteCount": 0,
+        "cylinderViewportWidth": 390,
+        "arcMinLeft": -241,
+        "arcMaxRight": 631,
+        "reflectionImgCount": 12,
+        "reflectionVideoCount": 0,
+        "sampleSlotTransform": "matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, -0.5, 0, 0.866025, 0, 0, 0, -349.81, 1)",
+        "hasVietDiacritics": true,
+        "loadedFamilies": [
+          "JetBrains Mono",
+          "Newsreader",
+          "Space Grotesk",
+          "Pretendard"
+        ],
+        "foundForbidden": []
+      },
+      "act1Check": {
+        "activeAct": "1",
+        "bgLoaded": true,
+        "bgNaturalSize": "720x1280",
+        "canvasMounted": true,
+        "canvasWidth": 318,
+        "canvasHeight": 568,
+        "frameIndex": 67,
+        "loadedCount": 105,
+        "nonZeroAlphaPixels": 550,
+        "uniqueColors": 191,
+        "overflowPx": 0
+      },
+      "act1LateFrame": 104,
+      "seenHooks": [
+        "hook-01",
+        "hook-02",
+        "hook-03",
+        "hook-04",
+        "hook-05"
+      ],
+      "ratioStates": [
+        {
+          "pct": 0.76,
+          "activeAct": "3",
+          "ratio": "9:16",
+          "tiktokVisible": true,
+          "squareChipVisible": false,
+          "overflowPx": 0
+        },
+        {
+          "pct": 0.85,
+          "activeAct": "3",
+          "ratio": "4:5",
+          "tiktokVisible": false,
+          "squareChipVisible": false,
+          "overflowPx": 0
+        },
+        {
+          "pct": 0.95,
+          "activeAct": "3",
+          "ratio": "1:1",
+          "tiktokVisible": false,
+          "squareChipVisible": true,
+          "overflowPx": 0
+        }
+      ],
+      "afterSkipTop": 64,
+      "playgroundCheck": {
+        "ratio45": "4:5",
+        "tiktokOn": true,
+        "preset1Ok": true,
+        "copyLabel": "Đã sao chép",
+        "drawerOpen": true,
+        "overflowPx": 0
+      },
+      "resourceRelease": {
+        "railGateMinHeight": "3882px",
+        "lobbyGateMinHeight": "844px",
+        "lobbyVideosMounted": 0,
+        "allLobbyPausedOrUnmounted": true,
+        "railCanvasMounted": 0
+      }
+    }
+  ]
+}
+
+========================================
 FILE: ./out/kingfoodmart_dai_tiec/_qa/overlap_report.json
 ========================================
 
@@ -8,7 +202,7 @@ FILE: ./out/kingfoodmart_dai_tiec/_qa/overlap_report.json
   "ratios": [
     "9:16"
   ],
-  "totalChecks": 110,
+  "totalChecks": 91,
   "violations": []
 }
 
@@ -18,20 +212,20 @@ FILE: ./out/kingfoodmart_dai_tiec/_qa/safezone_report.json
 
 {
   "campaignName": "kingfoodmart_dai_tiec",
-  "checkedAt": "2026-12-29T20:16:38.314Z",
+  "checkedAt": "2026-12-29T20:45:00.483Z",
   "ratios": [
     "9:16"
   ],
   "overallStatus": "pass",
   "results": [
     {
-      "variantId": "v08",
+      "variantId": "v01",
       "aspectRatio": "9:16",
       "canvas": {
         "width": 1080,
         "height": 1920
       },
-      "durationInFrames": 600,
+      "durationInFrames": 660,
       "safeZone": {
         "left": 80,
         "right": 960,
@@ -75,9 +269,9 @@ FILE: ./out/kingfoodmart_dai_tiec/_qa/safezone_report.json
       "beats": [
         {
           "index": 0,
-          "beatId": "v08_intro",
-          "beatType": "intro",
-          "sampleFrame": 60,
+          "beatId": "v01_opening",
+          "beatType": "opening",
+          "sampleFrame": 45,
           "activeZones": {
             "progressPill": true,
             "taglineBadge": false,
@@ -90,9 +284,9 @@ FILE: ./out/kingfoodmart_dai_tiec/_qa/safezone_report.json
         },
         {
           "index": 1,
-          "beatId": "v08_use_case_1",
-          "beatType": "use_case",
-          "sampleFrame": 210,
+          "beatId": "v01_logo_intro",
+          "beatType": "logo_intro",
+          "sampleFrame": 150,
           "activeZones": {
             "progressPill": true,
             "taglineBadge": false,
@@ -105,9 +299,9 @@ FILE: ./out/kingfoodmart_dai_tiec/_qa/safezone_report.json
         },
         {
           "index": 2,
-          "beatId": "v08_use_case_2",
-          "beatType": "use_case",
-          "sampleFrame": 390,
+          "beatId": "v01_key_benefits",
+          "beatType": "key_benefits",
+          "sampleFrame": 285,
           "activeZones": {
             "progressPill": true,
             "taglineBadge": false,
@@ -120,9 +314,24 @@ FILE: ./out/kingfoodmart_dai_tiec/_qa/safezone_report.json
         },
         {
           "index": 3,
-          "beatId": "v08_outro",
-          "beatType": "outro",
-          "sampleFrame": 540,
+          "beatId": "v01_features",
+          "beatType": "features",
+          "sampleFrame": 435,
+          "activeZones": {
+            "progressPill": true,
+            "taglineBadge": false,
+            "centerCard": false,
+            "subtitle": false,
+            "cta": false
+          },
+          "warnings": [],
+          "status": "pass"
+        },
+        {
+          "index": 4,
+          "beatId": "v01_cta",
+          "beatType": "cta",
+          "sampleFrame": 585,
           "activeZones": {
             "progressPill": true,
             "taglineBadge": false,

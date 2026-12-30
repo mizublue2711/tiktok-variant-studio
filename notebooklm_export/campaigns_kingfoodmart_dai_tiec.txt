@@ -36,12 +36,7 @@ FILE: ./campaigns/kingfoodmart_dai_tiec/.generated/v01.json
       },
       "transitionOut": "shutter_flash",
       "transitionDurationFrames": 10,
-      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online.mp4",
-      "mediaSrcByRatio": {
-        "9:16": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online.mp4",
-        "1:1": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online_1x1.mp4",
-        "4:5": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online_4x5.mp4"
-      },
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_02_flash_sale_30_12.mp4",
       "mediaType": "video",
       "mediaDurationSec": 3.5,
       "startFromFrame": 0,
@@ -60,7 +55,12 @@ FILE: ./campaigns/kingfoodmart_dai_tiec/.generated/v01.json
       },
       "transitionOut": "crossfade",
       "transitionDurationFrames": 12,
-      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_02_flash_sale_30_12.mp4",
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online.mp4",
+      "mediaSrcByRatio": {
+        "9:16": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online_4x5.mp4"
+      },
       "mediaType": "video",
       "mediaDurationSec": 3.5,
       "startFromFrame": 0,
@@ -264,11 +264,11 @@ FILE: ./campaigns/kingfoodmart_dai_tiec/.generated/v03.json
       },
       "transitionOut": "shutter_flash",
       "transitionDurationFrames": 10,
-      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online.mp4",
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_05_dai_tiec_combo.mp4",
       "mediaSrcByRatio": {
-        "9:16": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online.mp4",
-        "1:1": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online_1x1.mp4",
-        "4:5": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online_4x5.mp4"
+        "9:16": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_05_dai_tiec_combo.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_05_dai_tiec_combo_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_05_dai_tiec_combo_4x5.mp4"
       },
       "mediaType": "video",
       "mediaDurationSec": 3.5,
@@ -754,11 +754,11 @@ FILE: ./campaigns/kingfoodmart_dai_tiec/.generated/v06.json
       },
       "transitionOut": "shutter_flash",
       "transitionDurationFrames": 12,
-      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/02_body/body_02_do_nham_tiec.mp4",
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_04_tiet_kiem_46k.mp4",
       "mediaType": "video",
-      "mediaDurationSec": 4.5,
+      "mediaDurationSec": 3.5,
       "startFromFrame": 0,
-      "loop": false
+      "loop": true
     },
     {
       "id": "v06_solution",
@@ -773,16 +773,11 @@ FILE: ./campaigns/kingfoodmart_dai_tiec/.generated/v06.json
       },
       "transitionOut": "crossfade",
       "transitionDurationFrames": 12,
-      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/02_body/body_03_du_day_don_le.mp4",
-      "mediaSrcByRatio": {
-        "9:16": "campaigns/kingfoodmart_dai_tiec/02_body/body_03_du_day_don_le.mp4",
-        "1:1": "campaigns/kingfoodmart_dai_tiec/02_body/body_03_du_day_don_le_1x1.mp4",
-        "4:5": "campaigns/kingfoodmart_dai_tiec/02_body/body_03_du_day_don_le_4x5.mp4"
-      },
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/02_body/body_02_do_nham_tiec.mp4",
       "mediaType": "video",
-      "mediaDurationSec": 5.5,
+      "mediaDurationSec": 4.5,
       "startFromFrame": 0,
-      "loop": false
+      "loop": true
     },
     {
       "id": "v06_outcome",
@@ -1102,11 +1097,11 @@ FILE: ./campaigns/kingfoodmart_dai_tiec/.generated/v11.json
       },
       "transitionOut": "shutter_flash",
       "transitionDurationFrames": 10,
-      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online.mp4",
+      "mediaSrc": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_05_dai_tiec_combo.mp4",
       "mediaSrcByRatio": {
-        "9:16": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online.mp4",
-        "1:1": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online_1x1.mp4",
-        "4:5": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_01_dai_tiec_online_4x5.mp4"
+        "9:16": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_05_dai_tiec_combo.mp4",
+        "1:1": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_05_dai_tiec_combo_1x1.mp4",
+        "4:5": "campaigns/kingfoodmart_dai_tiec/01_hook/hook_05_dai_tiec_combo_4x5.mp4"
       },
       "mediaType": "video",
       "mediaDurationSec": 3.5,
@@ -1812,6 +1807,14 @@ FILE: ./campaigns/kingfoodmart_dai_tiec/campaign.config.json
       "Săn deal ngay hôm nay tại Kingfoodmart — Freeship Online!",
       "Đại tiệc cuối năm, giao nhanh tận nhà — đặt ngay kẻo lỡ!"
     ]
+  },
+  "variantHookMap": {
+    "v03": "hook_05_dai_tiec_combo.mp4",
+    "v11": "hook_05_dai_tiec_combo.mp4",
+    "v05": "hook_01_dai_tiec_online.mp4",
+    "v01": "hook_02_flash_sale_30_12.mp4",
+    "v06": "hook_04_tiet_kiem_46k.mp4",
+    "v08": "hook_03_giam_40_ca_saba.mp4"
   },
   "hooksBank": {
     "hook_01_online": {

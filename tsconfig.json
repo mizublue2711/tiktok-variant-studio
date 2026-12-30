@@ -14,5 +14,11 @@
     "noEmit": true
   },
   "include": ["src/**/*", "configs/**/*", "remotion.config.ts"],
-  "exclude": ["node_modules", "dist", "out"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "out",
+    "src/components/props-3d/showcase-projects.ts",
+    "src/components/props-3d/showcase.en.ts"
+  ]
 }

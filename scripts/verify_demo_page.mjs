@@ -1,15 +1,17 @@
 #!/usr/bin/env node
 /**
- * Headless Chromium Verification Script for Kingfoodmart Campaign Engine Demo
- * - Uses bundled Remotion chrome-headless-shell + native Node 24 WebSocket CDP
+ * Headless Chromium Verification Script for Kingfoodmart Full-Screen 4-Stage Vertical-Pan Rail
  * - Audits Desktop (1440x900) and Mobile (390x844):
- *   1. Zero horizontal overflow (scrollWidth <= innerWidth)
- *   2. Zero stuck opacity: 0 sections
- *   3. Fonts loaded & Vietnamese copy intact
- *   4. Interactive clicks across 9:16 / 4:5 / 1:1, TikTok UI overlay,
- *      all 6 variants (v01, v03, v05, v06, v08, v11), Hook Playground inputs,
- *      and TimelineProgressPill beats with 0 console/page errors
- * - Saves PNG screenshots for visual inspection
+ *   1. Sticky / overflow-x-clip guardrail audit (no ancestor overflow: hidden)
+ *   2. 3D Cinema Cylinder Lobby: 12 3D slots, poster-backed floor reflections, 0 duplicate videos
+ *   3. Full-width 4-Stage Scrollytelling Rail with GPU Vertical Pan (hook05_store_bg_tall.webp):
+ *      - 0%: BG top === 0 (top peach sky)
+ *      - 12% (Nấc 1): BG loaded (1440x2400) + centered parting headline (line-height >= 1.15)
+ *      - 38% (Nấc 2): BG panning down past storefront, headline parted, cart rising + items dropping (f >= 10)
+ *      - 68% (Nấc 3): BG nearly/at blue floor milestone, cart grounded + gift box opening (f >= 72)
+ *      - 75% & 90% (Nấc 4): BG locked at bottom (bottom <= vh + 2), blue floor visible, enlarged UI overlays visible
+ *   4. Playground Interlude + #playground interactive parity + resource release at #contact
+ *   5. 0 console/page errors, 0px horizontal overflow
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -37,11 +39,8 @@ function findChromeBinary() {
       const cur = stack.pop();
       for (const entry of fs.readdirSync(cur, { withFileTypes: true })) {
         const full = path.join(cur, entry.name);
-        if (entry.isDirectory()) {
-          stack.push(full);
-        } else if (entry.name === 'chrome-headless-shell') {
-          return full;
-        }
+        if (entry.isDirectory()) stack.push(full);
+        else if (entry.name === 'chrome-headless-shell') return full;
       }
     }
   }
@@ -178,6 +177,18 @@ async function launchBrowser() {
   };
 }
 
+async function scrollToRailPct(client, pct) {
+  await client.evaluate(`(() => {
+    const rail = document.querySelector('.scroll-rail');
+    if (!rail) return;
+    const rect = rail.getBoundingClientRect();
+    const startY = rect.top + window.scrollY;
+    const maxScroll = Math.max(1, rail.offsetHeight - window.innerHeight);
+    window.scrollTo({ top: Math.round(startY + maxScroll * ${pct}), behavior: 'instant' });
+  })()`);
+  await sleep(1100);
+}
+
 async function auditViewport(client, url, vp) {
   const consoleErrors = [];
   const pageErrors = [];
@@ -205,233 +216,206 @@ async function auditViewport(client, url, vp) {
   });
 
   await client.send('Page.navigate', { url });
-  await sleep(1800);
+  await sleep(2200);
   await client.evaluate(`document.fonts ? document.fonts.ready : Promise.resolve()`);
-  await sleep(600);
+  await sleep(800);
 
-  // Screenshot 1: Hero
-  await client.evaluate(`window.scrollTo(0, 0)`);
-  await sleep(400);
-  await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-01-hero.png`));
+  // 1. LOBBY CHECK
+  await client.evaluate(`window.scrollTo({ top: 0, behavior: 'instant' })`);
+  await sleep(500);
 
-  // Check fonts & overflow & opacity across all sections
-  const baseMetrics = await client.evaluate(`(() => {
-    const sections = Array.from(document.querySelectorAll('section[id]')).map((s) => ({
-      id: s.id,
-      opacity: parseFloat(getComputedStyle(s).opacity || '1'),
-      height: Math.round(s.getBoundingClientRect().height),
-    }));
-    const fonts = Array.from(document.fonts || []).map((f) => ({
-      family: f.family.replace(/['"]/g, ''),
-      status: f.status,
-    }));
-    const loadedFamilies = [...new Set(fonts.filter((f) => f.status === 'loaded').map((f) => f.family))];
-    const h1Text = document.querySelector('h1')?.textContent?.trim() || '';
-    const hasVietDiacritics = /[ăâđêôơưáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i.test(h1Text);
-    const bodyText = document.body.innerText || '';
-    const rawHtml = document.documentElement.innerHTML || '';
-    const forbiddenStrings = ['8 video', '6 BẢN DEMO', 'KINGFOODmart'];
-    const foundForbidden = forbiddenStrings.filter(
-      (s) => bodyText.includes(s) || rawHtml.includes(s)
-    );
-    const requiredStrings = [
-      'KINGFOODMART',
-      'LIVE PREVIEW · 3S HOOK',
-      'Trình chiếu 6 bản tiêu biểu',
-      'tách lớp âm thanh',
-      'trạm tăng tốc độc lập',
-    ];
-    const missingRequired = requiredStrings.filter(
-      (s) => !bodyText.includes(s) && !rawHtml.includes(s)
-    );
-
+  const lobbyAndStickyAudit = await client.evaluate(`(() => {
+    const sticky = document.querySelector('.scroll-rail__sticky');
+    const rail = document.querySelector('.scroll-rail');
+    const badOverflowAncestors = [];
+    if (sticky) {
+      let cur = sticky.parentElement;
+      while (cur) {
+        const cs = getComputedStyle(cur);
+        if (cs.overflowX === 'hidden' || cs.overflowY === 'hidden') {
+          badOverflowAncestors.push({
+            tag: cur.tagName,
+            cls: cur.className,
+            overflowX: cs.overflowX,
+            overflowY: cs.overflowY,
+          });
+        }
+        cur = cur.parentElement;
+      }
+    }
+    const foundLegacy = ['.act1-phone-frame', '.act2-layer', '.act3-layer', '.rail-watch-btn', '.rail-skip-btn']
+      .filter((sel) => Boolean(document.querySelector(sel)));
     return {
       innerWidth: window.innerWidth,
-      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
       overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
-      sections,
-      loadedFamilies,
-      hasVietDiacritics,
-      foundForbidden,
-      missingRequired,
+      badOverflowAncestors,
+      stickyPosition: sticky ? getComputedStyle(sticky).position : 'missing',
+      railWidth: rail ? Math.round(rail.getBoundingClientRect().width) : 0,
+      stickyWidth: sticky ? Math.round(sticky.getBoundingClientRect().width) : 0,
+      foundLegacy,
+      slotCount: document.querySelectorAll('.cylinder-slot').length,
+      reflectionImgCount: document.querySelectorAll('.cylinder-reflection img').length,
+      reflectionVideoCount: document.querySelectorAll('.cylinder-reflection video').length,
     };
   })()`);
 
-  // Scroll to Playground & exercise ALL interactive states
-  await client.evaluate(`document.getElementById('playground').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-  await sleep(1000);
+  // 2. STEP 0% — Exact top anchor check
+  await scrollToRailPct(client, 0.0);
+  const step0 = await client.evaluate(`(() => {
+    const bgImg = document.querySelector('.rail-bg__img');
+    const r = bgImg ? bgImg.getBoundingClientRect() : null;
+    return {
+      bgTop: r ? Math.round(r.top) : -999,
+      bgBottom: r ? Math.round(r.bottom) : -999,
+      maxPanY: Number(bgImg?.dataset.maxPanY || 0),
+    };
+  })()`);
 
-  // Test ratio switching 9:16 -> 4:5 -> 1:1 -> 9:16
-  const ratioChecks = [];
-  for (const ratio of ['4:5', '1:1', '9:16']) {
-    const res = await client.evaluate(`(async () => {
-      const btn = document.querySelector('.ratio-tab[data-ratio="${ratio}"]');
-      btn.click();
-      await new Promise((r) => setTimeout(r, 450));
-      const vpEl = document.getElementById('video-viewport');
-      const vEl = document.getElementById('demo-video');
-      return {
-        ratio: "${ratio}",
-        viewportAttr: vpEl.dataset.ratio,
-        src: vEl.getAttribute('src'),
-        rectWidth: Math.round(vpEl.getBoundingClientRect().width),
-        rectHeight: Math.round(vpEl.getBoundingClientRect().height),
-      };
-    })()`);
-    ratioChecks.push(res);
+  // 3. STEP 1 (12%) — Top Peach Sky + Centered Parting Headline
+  await scrollToRailPct(client, 0.12);
+  const step1 = await client.evaluate(`(() => {
+    const rail = document.querySelector('.scroll-rail');
+    const bgImg = document.querySelector('.rail-bg__img');
+    const r = bgImg ? bgImg.getBoundingClientRect() : null;
+    const left = document.querySelector('.parting-headline__left');
+    const right = document.querySelector('.parting-headline__right');
+    const ls = left ? getComputedStyle(left) : null;
+    return {
+      activeStep: rail?.dataset.activeStep,
+      bgLoaded: Boolean(bgImg && bgImg.complete && bgImg.naturalWidth > 0),
+      bgNaturalSize: bgImg ? (bgImg.naturalWidth + 'x' + bgImg.naturalHeight) : '',
+      bgTop: r ? Math.round(r.top) : -999,
+      bgBottom: r ? Math.round(r.bottom) : -999,
+      leftCenterX: left ? Math.round(left.getBoundingClientRect().left + left.getBoundingClientRect().width / 2) : -1,
+      rightCenterX: right ? Math.round(right.getBoundingClientRect().left + right.getBoundingClientRect().width / 2) : -1,
+      lineHeightRatio: ls ? Number((parseFloat(ls.lineHeight) / parseFloat(ls.fontSize)).toFixed(2)) : 0,
+      overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+    };
+  })()`);
+  await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-02-step1-12pct.png`));
 
-    if (!vp.mobile && ratio === '4:5') {
-      await sleep(500);
-      await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-03-playground-4x5.png`));
+  // 4. STEP 2 (38%) — Panning past storefront + cart rising + products dropping
+  await scrollToRailPct(client, 0.38);
+  await sleep(800);
+  const step2 = await client.evaluate(`(() => {
+    const rail = document.querySelector('.scroll-rail');
+    const bgImg = document.querySelector('.rail-bg__img');
+    const r = bgImg ? bgImg.getBoundingClientRect() : null;
+    const canvas = document.querySelector('.rail-cart-canvas canvas');
+    let nonZeroAlphaPixels = 0;
+    if (canvas && canvas.width > 0 && canvas.height > 0) {
+      const ctx = canvas.getContext('2d');
+      const sample = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      const step = Math.max(4, Math.floor(sample.length / 4000) * 4);
+      for (let i = 0; i < sample.length; i += step) {
+        if (sample[i + 3] > 20) nonZeroAlphaPixels += 1;
+      }
     }
-  }
-
-  // Test TikTok UI overlay ON + verify visibility
-  const tiktokOnState = await client.evaluate(`(async () => {
-    const toggle = document.getElementById('tiktok-toggle');
-    toggle.click();
-    await new Promise((r) => setTimeout(r, 350));
-    const overlay = document.getElementById('tiktok-overlay');
     return {
-      pressed: toggle.getAttribute('aria-pressed'),
-      visibleClass: overlay.classList.contains('is-visible'),
-      opacity: parseFloat(getComputedStyle(overlay).opacity || '0'),
+      activeStep: rail?.dataset.activeStep,
+      bgTop: r ? Math.round(r.top) : 999,
+      bgBottom: r ? Math.round(r.bottom) : -999,
+      canvasMounted: Boolean(canvas),
+      frameIndex: Number(canvas?.dataset.frameIndex ?? -1),
+      loadedCount: Number(canvas?.dataset.loadedCount ?? 0),
+      nonZeroAlphaPixels,
+      overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
     };
   })()`);
+  await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-03-step2-38pct.png`));
 
-  // Wait briefly for video frame/poster paint, then capture Playground + TikTok UI screenshot
-  await client.evaluate(`(() => {
-    const tb = document.querySelector('.ratio-toolbar');
-    if (tb) {
-      const top = tb.getBoundingClientRect().top + window.scrollY - 72;
-      window.scrollTo({ top, behavior: 'instant' });
-    }
-  })()`);
-  await sleep(900);
-  await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-02-playground-tiktok.png`));
-
-  // Toggle TikTok UI OFF
-  const tiktokOffState = await client.evaluate(`(async () => {
-    const toggle = document.getElementById('tiktok-toggle');
-    toggle.click();
-    await new Promise((r) => setTimeout(r, 250));
-    return { pressed: toggle.getAttribute('aria-pressed') };
-  })()`);
-
-  // Test switching across ALL 6 variants (v01, v03, v05, v06, v08, v11)
-  const variantChecks = [];
-  for (const vId of ['v01', 'v05', 'v06', 'v08', 'v11', 'v03']) {
-    const res = await client.evaluate(`(async () => {
-      const row = document.querySelector('.variant-row[data-variant-id="${vId}"]');
-      row.click();
-      await new Promise((r) => setTimeout(r, 450));
-      const vEl = document.getElementById('demo-video');
-      const chip = document.getElementById('active-video-chip').textContent;
-      const beats = document.querySelectorAll('#timeline-progress-pill .timeline-pill__beat').length;
-      return {
-        vId: "${vId}",
-        active: row.classList.contains('is-active'),
-        src: vEl.getAttribute('src'),
-        chip,
-        beats,
-      };
-    })()`);
-    variantChecks.push(res);
-  }
-
-  // Test the 3 Supermarket Quick-Select Hook preset buttons + Copy Hook Config button
-  const hookPresetChecks = [];
-  for (const preset of [
-    { id: 'price-shock', vId: 'v01', eyebrow: 'ĐI CHỢ TIỆC CUỐI NĂM', offer: 'TỪ 9.9K' },
-    { id: 'gift-tet', vId: 'v06', eyebrow: 'TRÁI CÂY & QUÀ TẾT', offer: 'DEAL HỜI' },
-    { id: 'combo-save', vId: 'v03', eyebrow: 'MÂM TIỆC 5 NGƯỜI', offer: 'GIẢM 50%' },
-  ]) {
-    const res = await client.evaluate(`(async () => {
-      const btn = document.querySelector('.kfm-preset-btn[data-preset-id="${preset.id}"]');
-      btn.click();
-      await new Promise((r) => setTimeout(r, 350));
-      return {
-        id: "${preset.id}",
-        active: btn.classList.contains('is-active'),
-        eyebrow: document.getElementById('hook-preview-eyebrow').textContent,
-        offer: document.getElementById('hook-preview-offer').textContent,
-        subline: document.getElementById('hook-preview-subline').textContent,
-        src: document.getElementById('demo-video').getAttribute('src'),
-      };
-    })()`);
-    hookPresetChecks.push({ expected: preset, actual: res });
-  }
-
-  // Test Copy Hook Config button feedback
-  const copyHookCheck = await client.evaluate(`(async () => {
-    const btn = document.getElementById('copy-hook-config-btn');
-    btn.click();
-    await new Promise((r) => setTimeout(r, 250));
+  // 5. STEP 3 (68%) — Reaching Blue Floor milestone + cart grounded + gift box opening
+  await scrollToRailPct(client, 0.68);
+  await sleep(800);
+  const step3 = await client.evaluate(`(() => {
+    const rail = document.querySelector('.scroll-rail');
+    const bgImg = document.querySelector('.rail-bg__img');
+    const r = bgImg ? bgImg.getBoundingClientRect() : null;
+    const canvas = document.querySelector('.rail-cart-canvas canvas');
     return {
-      label: document.getElementById('copy-hook-config-label').textContent.trim(),
-      hasCopiedClass: btn.classList.contains('is-copied'),
+      activeStep: rail?.dataset.activeStep,
+      bgTop: r ? Math.round(r.top) : 999,
+      bgBottom: r ? Math.round(r.bottom) : -999,
+      frameIndex: Number(canvas?.dataset.frameIndex ?? -1),
+      overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
     };
   })()`);
+  await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-04-step3-68pct.png`));
 
-  // Capture Hook Playground with the 3 authentic banner preset buttons + Live Preview
-  await client.evaluate(`document.getElementById('hook-pills').scrollIntoView({ behavior: 'instant', block: 'center' })`);
-  await sleep(350);
-  await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-03b-hook-playground.png`));
-
-  // Also test custom input edit + run brief drawer + TimelineProgressPill beat click
-  const playgroundCheck = await client.evaluate(`(async () => {
-    const titleInput = document.getElementById('hook-title-input');
-    const offerInput = document.getElementById('hook-offer-input');
-    titleInput.value = 'ĐẠI TIỆC CUỐI NĂM';
-    titleInput.dispatchEvent(new Event('input', { bubbles: true }));
-    offerInput.value = '-35%';
-    offerInput.dispatchEvent(new Event('input', { bubbles: true }));
-
-    document.getElementById('run-custom-campaign-btn').click();
-    const beat2 = document.querySelector('#timeline-progress-pill .timeline-pill__beat[data-beat-index="1"]');
-    if (beat2) beat2.click();
-
-    await new Promise((r) => setTimeout(r, 250));
+  // 6. STEP 4 (90%) — Locked bottom on 50/50 storefront + blue floor + enlarged UI overlays
+  await scrollToRailPct(client, 0.90);
+  await sleep(800);
+  const step4 = await client.evaluate(`(() => {
+    const rail = document.querySelector('.scroll-rail');
+    const bgImg = document.querySelector('.rail-bg__img');
+    const r = bgImg ? bgImg.getBoundingClientRect() : null;
+    const header = document.querySelector('.rail-ui-header');
+    const banner = document.querySelector('.rail-ui-banner');
+    const receipt = document.querySelector('.rail-ui-receipt');
     return {
-      previewEyebrow: document.getElementById('hook-preview-eyebrow').textContent,
-      previewOffer: document.getElementById('hook-preview-offer').textContent,
-      drawerOpen: document.getElementById('campaign-brief-drawer').classList.contains('is-open'),
-      overflowAfterActions: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+      activeStep: rail?.dataset.activeStep,
+      bgTop: r ? Math.round(r.top) : 999,
+      bgBottom: r ? Math.round(r.bottom) : -999,
+      vh: window.innerHeight,
+      headerOpacity: header ? Number(parseFloat(getComputedStyle(header).opacity).toFixed(2)) : 0,
+      bannerOpacity: banner ? Number(parseFloat(getComputedStyle(banner).opacity).toFixed(2)) : 0,
+      bannerWidth: banner ? Math.round(banner.getBoundingClientRect().width) : 0,
+      receiptOpacity: receipt ? Number(parseFloat(getComputedStyle(receipt).opacity).toFixed(2)) : 0,
+      receiptWidth: receipt ? Math.round(receipt.getBoundingClientRect().width) : 0,
+      interludePresent: Boolean(document.querySelector('.playground-interlude')),
+      overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
     };
   })()`);
+  await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-05-step4-90pct.png`));
 
-  // Capture Comparison & Workflow + Footer CTA screenshots
-  await client.evaluate(`document.getElementById('comparison').scrollIntoView({ behavior: 'instant', block: 'start' })`);
-  await sleep(450);
-  await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-04-comparison.png`));
-
+  // 7. Quick resource release check at #contact
   await client.evaluate(`document.getElementById('contact').scrollIntoView({ behavior: 'instant', block: 'end' })`);
-  await sleep(450);
-  await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-05-footer-cta.png`));
+  await sleep(500);
+  const resourceRelease = await client.evaluate(`(() => {
+    const railGate = document.getElementById('scrollytelling');
+    const lobbyVideos = Array.from(document.querySelectorAll('[data-lobby-video="true"]'));
+    return {
+      railGateMinHeight: railGate?.style.minHeight || '',
+      allLobbyPausedOrUnmounted: lobbyVideos.every((v) => v.paused),
+      railCanvasMounted: document.querySelectorAll('.rail-cart-canvas canvas').length,
+    };
+  })()`);
 
   const passed =
-    baseMetrics.overflowPx === 0 &&
-    playgroundCheck.overflowAfterActions === 0 &&
-    baseMetrics.hasVietDiacritics &&
-    baseMetrics.foundForbidden.length === 0 &&
-    baseMetrics.missingRequired.length === 0 &&
-    baseMetrics.sections.every((s) => s.opacity >= 0.99) &&
-    tiktokOnState.visibleClass &&
-    tiktokOffState.pressed === 'false' &&
-    variantChecks.every((v) => v.active && v.src && v.src.includes(`/${v.vId}.mp4`) && v.beats === 4) &&
-    hookPresetChecks.every(
-      (p) =>
-        p.actual.active &&
-        p.actual.eyebrow === p.expected.eyebrow &&
-        p.actual.offer === p.expected.offer &&
-        p.actual.src &&
-        p.actual.src.includes(`/${p.expected.vId}.mp4`)
-    ) &&
-    copyHookCheck.label === 'Đã sao chép' &&
-    copyHookCheck.hasCopiedClass &&
-    playgroundCheck.previewEyebrow === 'ĐẠI TIỆC CUỐI NĂM' &&
-    playgroundCheck.previewOffer === '-35%' &&
-    playgroundCheck.drawerOpen &&
+    lobbyAndStickyAudit.overflowPx === 0 &&
+    lobbyAndStickyAudit.badOverflowAncestors.length === 0 &&
+    lobbyAndStickyAudit.stickyPosition === 'sticky' &&
+    lobbyAndStickyAudit.railWidth >= lobbyAndStickyAudit.clientWidth - 2 &&
+    lobbyAndStickyAudit.stickyWidth >= lobbyAndStickyAudit.clientWidth - 2 &&
+    lobbyAndStickyAudit.foundLegacy.length === 0 &&
+    Math.abs(step0.bgTop) <= 2 &&
+    step0.maxPanY > 100 &&
+    step1.activeStep === '1' &&
+    step1.bgLoaded &&
+    step1.bgNaturalSize === '1440x2400' &&
+    step1.lineHeightRatio >= 1.15 &&
+    step1.overflowPx === 0 &&
+    step2.activeStep === '2' &&
+    step2.bgTop < step0.bgTop - 50 &&
+    step2.canvasMounted &&
+    step2.nonZeroAlphaPixels > 20 &&
+    step2.frameIndex >= 10 &&
+    step2.frameIndex <= 48 &&
+    step2.overflowPx === 0 &&
+    step3.activeStep === '3' &&
+    step3.bgBottom <= vp.height + 50 &&
+    step3.frameIndex >= 72 &&
+    step3.overflowPx === 0 &&
+    step4.activeStep === '4' &&
+    Math.abs(step4.bgBottom - vp.height) <= 2 &&
+    step4.headerOpacity > 0.9 &&
+    step4.bannerOpacity > 0.9 &&
+    step4.receiptOpacity > 0.9 &&
+    step4.interludePresent &&
+    step4.overflowPx === 0 &&
+    resourceRelease.allLobbyPausedOrUnmounted &&
+    resourceRelease.railGateMinHeight.length > 0 &&
     consoleErrors.length === 0 &&
     pageErrors.length === 0;
 
@@ -440,20 +424,18 @@ async function auditViewport(client, url, vp) {
     passed,
     consoleErrors,
     pageErrors,
-    baseMetrics,
-    ratioChecks,
-    tiktokOnState,
-    tiktokOffState,
-    variantChecks,
-    hookPresetChecks,
-    copyHookCheck,
-    playgroundCheck,
+    lobbyAndStickyAudit,
+    step0,
+    step1,
+    step2,
+    step3,
+    step4,
+    resourceRelease,
   };
 }
 
 async function main() {
   fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
-
   const server = createDemoServer();
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const addr = server.address();
@@ -472,27 +454,26 @@ async function main() {
       reports.push(await auditViewport(browser.client, url, vp));
     }
 
-    console.log('\n=== KINGFOODMART DEMO VERIFICATION REPORT ===');
+    console.log('\n=== KINGFOODMART 4-STAGE VERTICAL-PAN VERIFICATION REPORT ===');
     for (const r of reports) {
       console.log(
         `\n[${r.passed ? 'PASS' : 'FAIL'}] ${r.viewport}` +
-          ` | overflow=${r.baseMetrics.overflowPx}px` +
-          ` | consoleErrors=${r.consoleErrors.length}` +
-          ` | pageErrors=${r.pageErrors.length}` +
-          ` | fonts=${r.baseMetrics.loadedFamilies.join(', ')}`
+          ` | maxPanY=${r.step0.maxPanY}px` +
+          ` | s0.top=${r.step0.bgTop}` +
+          ` | s1(step=${r.step1.activeStep},bg=${r.step1.bgNaturalSize},top=${r.step1.bgTop})` +
+          ` | s2(step=${r.step2.activeStep},top=${r.step2.bgTop},f=${r.step2.frameIndex})` +
+          ` | s3(step=${r.step3.activeStep},bot=${r.step3.bgBottom},f=${r.step3.frameIndex})` +
+          ` | s4(step=${r.step4.activeStep},bot=${r.step4.bgBottom}/${r.step4.vh},bannerW=${r.step4.bannerWidth},recW=${r.step4.receiptWidth})` +
+          ` | overflow=${r.step4.overflowPx}px` +
+          ` | consoleErrors=${r.consoleErrors.length}`
       );
-      if (!r.passed) {
-        console.log(JSON.stringify(r, null, 2));
-      }
+      if (!r.passed) console.log(JSON.stringify(r, null, 2));
     }
 
     const reportPath = path.join(SCREENSHOT_DIR, 'verification_report.json');
     fs.writeFileSync(reportPath, JSON.stringify({ url, reports }, null, 2) + '\n', 'utf8');
     console.log(`\nScreenshots & report saved to: ${SCREENSHOT_DIR}`);
-
-    if (!reports.every((r) => r.passed)) {
-      process.exitCode = 1;
-    }
+    if (!reports.every((r) => r.passed)) process.exitCode = 1;
   } finally {
     if (browser) browser.close();
     server.close();

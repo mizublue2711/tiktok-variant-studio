@@ -29,6 +29,10 @@ import {
   Hook03Giam40CaSaba,
   Hook04TietKiem46K,
   Hook05DaiTiecCombo,
+  Hook05AlphaForeground,
+  Hook05BannerStill,
+  Hook05StoreBackgroundStill,
+  Hook05StoreBackgroundTallStill,
 } from './campaigns/kingfoodmart_dai_tiec/HookClips';
 import {
   Body01TiecNgonDuMon,
@@ -46,6 +50,7 @@ import {
   Cta02FreeshipSieuThi,
 } from './campaigns/kingfoodmart_dai_tiec/CtaClips';
 import { BannerLegoTestScene } from './lego/banner/BannerLegoTestScene';
+import { CartAlphaSequence } from './campaigns/kingfoodmart_dai_tiec/CartAlphaSequence';
 
 const RAW_PRESETS = [
   v01Preset,
@@ -267,6 +272,46 @@ export const RemotionRoot: React.FC = () => {
           fps={30}
           width={1080}
           height={1920}
+        />
+        <Composition
+          id="KFM-CartAlphaSequence"
+          component={CartAlphaSequence}
+          durationInFrames={96}
+          fps={30}
+          width={720}
+          height={1280}
+        />
+        <Composition
+          id="KFM-Hook05-AlphaForeground"
+          component={Hook05AlphaForeground}
+          durationInFrames={105}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="KFM-Hook05-StoreBg"
+          component={Hook05StoreBackgroundStill}
+          durationInFrames={1}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="KFM-Hook05-StoreBg-Tall"
+          component={Hook05StoreBackgroundTallStill}
+          durationInFrames={1}
+          fps={30}
+          width={1440}
+          height={2400}
+        />
+        <Composition
+          id="KFM-Hook05-BannerStill"
+          component={Hook05BannerStill}
+          durationInFrames={60}
+          fps={30}
+          width={960}
+          height={440}
         />
       </Folder>
 

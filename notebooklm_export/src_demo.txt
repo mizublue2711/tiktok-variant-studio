@@ -1,0 +1,3125 @@
+
+========================================
+FILE: ./src/demo/kingfoodmart/KingfoodmartDemoApp.tsx
+========================================
+
+import React, { useCallback, useEffect, useState } from 'react';
+import { LOBBY_ITEMS, type AspectRatioKey, type VariantId } from './data';
+import { CinemaCylinderLobby } from './components/CinemaCylinderLobby';
+import { ScrollytellingRail } from './components/ScrollytellingRail';
+import {
+  PlaygroundSection,
+  type PlaygroundRequest,
+} from './components/PlaygroundSection';
+import { ComparisonWorkflowFooter } from './components/ComparisonWorkflowFooter';
+import { ViewportResourceGate } from './components/ViewportResourceGate';
+
+export const KingfoodmartDemoApp: React.FC = () => {
+  const [reducedMotion, setReducedMotion] = useState<boolean>(false);
+  const [playRequest, setPlayRequest] = useState<PlaygroundRequest | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return;
+    }
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', sync);
+      return () => mq.removeEventListener('change', sync);
+    }
+    mq.addListener(sync);
+    return () => mq.removeListener(sync);
+  }, []);
+
+  const jumpToPlayground = useCallback((behavior: ScrollBehavior = 'auto') => {
+    const el = document.getElementById('playground');
+    if (el) {
+      const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 64);
+      window.scrollTo({
+        top,
+        behavior: (behavior === 'auto' ? 'instant' : behavior) as ScrollBehavior,
+      });
+    }
+  }, []);
+
+  const handleWatchFullClip = useCallback(
+    (variantId: VariantId, ratioKey: AspectRatioKey) => {
+      setPlayRequest({ variantId, ratioKey, unmute: false, seq: Date.now() });
+      jumpToPlayground(reducedMotion ? 'auto' : 'smooth');
+    },
+    [jumpToPlayground, reducedMotion]
+  );
+
+  const handleWatchVariantUnmuted = useCallback(
+    (variantId: VariantId, ratioKey: AspectRatioKey) => {
+      setPlayRequest({ variantId, ratioKey, unmute: true, seq: Date.now() });
+      jumpToPlayground('auto');
+    },
+    [jumpToPlayground]
+  );
+
+  return (
+    <div className="app-root">
+      {/* Subtle Atmospheric Film Grain (Inline SVG, Zero External Asset) */}
+      <div className="film-grain-layer" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg">
+          <filter id="obsidian-grain">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.8"
+              numOctaves="3"
+              stitchTiles="stitch"
+            />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#obsidian-grain)" />
+        </svg>
+      </div>
+
+      {/* FIXED NAVBAR (64px, backdrop-filter: blur(12px)) */}
+      <header className="site-nav">
+        <div className="layout-shell site-nav__inner">
+          <a href="#hero" className="site-nav__brand">
+            <span className="ac-rec-dot" aria-hidden="true" />
+            <span className="site-nav__brand-name">Kingfoodmart Campaign Engine</span>
+          </a>
+
+          <nav className="site-nav__links" aria-label="Điều hướng chính">
+            <a href="#hero" className="site-nav__link">Sảnh 3D</a>
+            <a href="#scrollytelling" className="site-nav__link">Hành trình</a>
+            <a href="#playground" className="site-nav__link">Thử Hook</a>
+            <a href="#comparison" className="site-nav__link">So sánh</a>
+            <a href="#contact" className="site-nav__link">Liên hệ</a>
+          </nav>
+
+          <a href="#playground" className="btn-roll btn-roll--accent btn-roll--sm btn-roll--nav">
+            <span className="btn-roll__fill" aria-hidden="true" />
+            <span className="btn-roll__icon" aria-hidden="true">▶</span>
+            <span className="btn-roll__viewport">
+              <span className="btn-roll__track">
+                <span className="nav-cta-desktop">Bấm chạy thử ngay</span>
+                <span className="nav-cta-mobile">Chạy thử ngay</span>
+                <span className="nav-cta-desktop" aria-hidden="true">Bấm chạy thử ngay</span>
+                <span className="nav-cta-mobile" aria-hidden="true">Chạy thử ngay</span>
+              </span>
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <main className="main-flow">
+        {/* PHẦN 2: SẢNH RẠP TRÌNH CHIẾU 3D (100vh, Non-Sticky) */}
+        <ViewportResourceGate
+          rootMargin="120% 0px"
+          initialMinHeight="100vh"
+          className="lobby-gate"
+        >
+          {(isActive) => (
+            <CinemaCylinderLobby
+              items={LOBBY_ITEMS}
+              isActive={isActive}
+              reducedMotion={reducedMotion}
+              onWatchFullClip={handleWatchFullClip}
+            />
+          )}
+        </ViewportResourceGate>
+
+        {/* PHẦN 3: HÀNH TRÌNH SCROLLYTELLING 3 HỒI (motion/react + sticky top-0 h-screen) */}
+        <ViewportResourceGate
+          id="scrollytelling"
+          rootMargin="120% 0px"
+          initialMinHeight={reducedMotion ? '1200px' : '460vh'}
+          className="rail-gate"
+        >
+          {(isActive) => (
+            <ScrollytellingRail
+              isActive={isActive}
+              reducedMotion={reducedMotion}
+              onSkipToPlayground={() => jumpToPlayground('auto')}
+              onWatchVariantUnmuted={handleWatchVariantUnmuted}
+            />
+          )}
+        </ViewportResourceGate>
+
+        {/* PHẦN 4: ĐIỂM DỪNG CUỐI TRANG (TƯƠNG TÁC BẮT BUỘC + SO SÁNH + WORKFLOW + CTA) */}
+        <PlaygroundSection request={playRequest} />
+        <ComparisonWorkflowFooter />
+      </main>
+    </div>
+  );
+};
+
+========================================
+FILE: ./src/demo/kingfoodmart/components/AlphaSequenceCanvas.tsx
+========================================
+
+import React, { useEffect, useRef } from 'react';
+import type { MotionValue } from 'motion/react';
+
+export interface AlphaSequenceCanvasProps {
+  /** Single contiguous array of transparent RGBA .webp frame URLs. */
+  frames: readonly string[];
+  /** motion/react progress value (0..1) driving frame selection without React setState. */
+  progress: MotionValue<number>;
+  /** Cap devicePixelRatio to keep mobile/Safari GPU memory bounded (default 2). */
+  maxDpr?: number;
+  /** Number of leading frames prioritized before remaining frames (default 30). */
+  priorityCount?: number;
+  /** Max concurrent image fetches (default 4). */
+  concurrency?: number;
+  /** Strictly false by default to avoid Safari iOS ImageBitmap RAM blowups. */
+  useImageBitmap?: false;
+  /** Render static hero frame when user prefers reduced motion. */
+  reducedMotion?: boolean;
+  /** Static frame index used for reducedMotion mode (default 78). */
+  staticFrameIndex?: number;
+  /** Optional className for canvas sizing wrapper. */
+  className?: string;
+  /** Optional accessible label. */
+  ariaLabel?: string;
+}
+
+function clamp(v: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, v));
+}
+
+export const AlphaSequenceCanvas: React.FC<AlphaSequenceCanvasProps> = ({
+  frames,
+  progress,
+  maxDpr = 2,
+  priorityCount = 30,
+  concurrency = 4,
+  useImageBitmap: _useImageBitmap = false,
+  reducedMotion = false,
+  staticFrameIndex = 78,
+  className,
+  ariaLabel = 'Hoạt ảnh xe đẩy 3D Kingfoodmart đóng gói tự động',
+}) => {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const imagesRef = useRef<Array<HTMLImageElement | null>>([]);
+  const loadedFlagsRef = useRef<boolean[]>([]);
+  const loadedCountRef = useRef<number>(0);
+  const currentFrameRef = useRef<number>(0);
+  const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const total = frames.length;
+    if (total === 0) return;
+
+    let cancelled = false;
+    const images: Array<HTMLImageElement | null> = new Array(total).fill(null);
+    const loadedFlags: boolean[] = new Array(total).fill(false);
+    imagesRef.current = images;
+    loadedFlagsRef.current = loadedFlags;
+    loadedCountRef.current = 0;
+
+    const findNearestLoaded = (targetIdx: number): HTMLImageElement | null => {
+      if (loadedFlags[targetIdx] && images[targetIdx]) {
+        return images[targetIdx];
+      }
+      for (let d = 1; d < total; d++) {
+        const back = targetIdx - d;
+        if (back >= 0 && loadedFlags[back] && images[back]) {
+          return images[back];
+        }
+        const fwd = targetIdx + d;
+        if (fwd < total && loadedFlags[fwd] && images[fwd]) {
+          return images[fwd];
+        }
+      }
+      return null;
+    };
+
+    const drawFrame = (rawIdx: number) => {
+      const canvas = canvasRef.current;
+      if (!canvas || canvas.width === 0 || canvas.height === 0) return;
+      const ctx = canvas.getContext('2d', { alpha: true });
+      if (!ctx) return;
+
+      const targetIdx = clamp(Math.round(rawIdx), 0, total - 1);
+      currentFrameRef.current = targetIdx;
+      const img = findNearestLoaded(targetIdx);
+
+      // Clear before every draw to guarantee zero alpha ghosting
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      canvas.dataset.frameIndex = String(targetIdx);
+      canvas.dataset.loadedCount = String(loadedCountRef.current);
+
+      if (!img || !img.naturalWidth || !img.naturalHeight) return;
+
+      const cw = canvas.width;
+      const ch = canvas.height;
+      const imgAspect = img.naturalWidth / img.naturalHeight;
+      const canvasAspect = cw / ch;
+
+      let dw = cw;
+      let dh = ch;
+      if (imgAspect > canvasAspect) {
+        dh = cw / imgAspect;
+      } else {
+        dw = ch * imgAspect;
+      }
+      const dx = (cw - dw) * 0.5;
+      const dy = (ch - dh) * 0.5;
+      ctx.drawImage(img, dx, dy, dw, dh);
+    };
+
+    const scheduleDraw = (targetIdx: number) => {
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+      }
+      rafRef.current = window.requestAnimationFrame(() => {
+        rafRef.current = null;
+        drawFrame(targetIdx);
+      });
+    };
+
+    const resizeCanvas = () => {
+      const wrap = wrapRef.current;
+      const canvas = canvasRef.current;
+      if (!wrap || !canvas) return;
+      const rect = wrap.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+      const nextW = Math.round(rect.width * dpr);
+      const nextH = Math.round(rect.height * dpr);
+      if (canvas.width !== nextW || canvas.height !== nextH) {
+        canvas.width = nextW;
+        canvas.height = nextH;
+      }
+      const target = reducedMotion
+        ? clamp(staticFrameIndex, 0, total - 1)
+        : clamp(Math.round(progress.get() * (total - 1)), 0, total - 1);
+      drawFrame(target);
+    };
+
+    resizeCanvas();
+    const ro =
+      typeof ResizeObserver !== 'undefined' && wrapRef.current
+        ? new ResizeObserver(resizeCanvas)
+        : null;
+    if (ro && wrapRef.current) {
+      ro.observe(wrapRef.current);
+    }
+
+    // Priority preload queue (0..priorityCount-1 first, then remaining frames)
+    const pLimit = Math.min(priorityCount, total);
+    const queue: number[] = [];
+    if (reducedMotion) {
+      queue.push(clamp(staticFrameIndex, 0, total - 1));
+    } else {
+      for (let i = 0; i < pLimit; i++) queue.push(i);
+      for (let i = pLimit; i < total; i++) queue.push(i);
+    }
+
+    let cursor = 0;
+    const loadOne = (idx: number): Promise<void> =>
+      new Promise((resolve) => {
+        if (cancelled) {
+          resolve();
+          return;
+        }
+        const img = new Image();
+        img.decoding = 'async';
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          if (cancelled) {
+            resolve();
+            return;
+          }
+          images[idx] = img;
+          loadedFlags[idx] = true;
+          loadedCountRef.current += 1;
+          const desired = reducedMotion
+            ? clamp(staticFrameIndex, 0, total - 1)
+            : currentFrameRef.current;
+          if (idx === desired || loadedCountRef.current === 1 || Math.abs(idx - desired) <= 2) {
+            scheduleDraw(desired);
+          } else if (canvasRef.current) {
+            canvasRef.current.dataset.loadedCount = String(loadedCountRef.current);
+          }
+          resolve();
+        };
+        img.onerror = () => {
+          resolve();
+        };
+        img.src = frames[idx];
+      });
+
+    const runWorker = async () => {
+      while (!cancelled && cursor < queue.length) {
+        const nextIdx = queue[cursor++];
+        await loadOne(nextIdx);
+      }
+    };
+
+    const workerCount = Math.min(Math.max(1, concurrency), queue.length);
+    for (let w = 0; w < workerCount; w++) {
+      void runWorker();
+    }
+
+    const unsubscribe = reducedMotion
+      ? undefined
+      : progress.on('change', (latest) => {
+          const nextIdx = clamp(Math.round(latest * (total - 1)), 0, total - 1);
+          if (nextIdx !== currentFrameRef.current) {
+            scheduleDraw(nextIdx);
+          }
+        });
+
+    return () => {
+      cancelled = true;
+      if (unsubscribe) unsubscribe();
+      if (ro) ro.disconnect();
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+      // Explicitly release canvas backing store & image references for Safari RAM hygiene
+      if (canvasRef.current) {
+        canvasRef.current.width = 0;
+        canvasRef.current.height = 0;
+      }
+      for (let i = 0; i < images.length; i++) {
+        const img = images[i];
+        if (img) {
+          img.onload = null;
+          img.onerror = null;
+          img.src = '';
+        }
+      }
+      imagesRef.current = [];
+      loadedFlagsRef.current = [];
+    };
+  }, [frames, progress, maxDpr, priorityCount, concurrency, reducedMotion, staticFrameIndex]);
+
+  return (
+    <div ref={wrapRef} className={className}>
+      <canvas
+        ref={canvasRef}
+        role="img"
+        aria-label={ariaLabel}
+        data-frame-index="0"
+        data-loaded-count="0"
+        style={{
+          width: '100%',
+          height: '100%',
+          display: 'block',
+        }}
+      />
+    </div>
+  );
+};
+
+========================================
+FILE: ./src/demo/kingfoodmart/components/CinemaCylinderLobby.tsx
+========================================
+
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import type { AspectRatioKey, LobbyItem, VariantId } from '../data';
+
+export interface CinemaCylinderLobbyProps {
+  items: readonly LobbyItem[];
+  isActive: boolean;
+  reducedMotion: boolean;
+  onWatchFullClip: (variantId: VariantId, ratioKey: AspectRatioKey) => void;
+}
+
+const SLOT_COUNT = 12;
+const ANGLE_STEP_DEG = 360 / SLOT_COUNT; // 30deg concave ring
+const LOOP_CLIP_LIMIT_SEC = 3.5;
+
+export const CinemaCylinderLobby: React.FC<CinemaCylinderLobbyProps> = ({
+  items,
+  isActive,
+  reducedMotion,
+  onWatchFullClip,
+}) => {
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const slotRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
+  const hoveredRef = useRef<boolean>(false);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const [spotlightItem, setSpotlightItem] = useState<LobbyItem>(items[0]);
+
+  // Tile 8 finished variants across 12 slots so no identical variants sit adjacent
+  const cylinderItems = useMemo(() => {
+    if (items.length === 0) return [];
+    return Array.from({ length: SLOT_COUNT }, (_, idx) => items[idx % items.length]);
+  }, [items]);
+
+  // Concave CSS 3D cylinder geometry expanded full-bleed across entire viewport width
+  useEffect(() => {
+    const carouselEl = carouselRef.current;
+    if (!carouselEl || cylinderItems.length === 0) return;
+
+    const applyCylinderGeometry = () => {
+      const cardWidth = carouselEl.getBoundingClientRect().width;
+      if (!Number.isFinite(cardWidth) || cardWidth <= 0) return;
+
+      const gap = 0.045 * cardWidth;
+      const minArcRadius = (cardWidth + gap) / (2 * Math.tan(Math.PI / SLOT_COUNT));
+      const viewportRadius = window.innerWidth * 0.52;
+      const radius = Math.max(minArcRadius, viewportRadius);
+
+      slotRefs.current.forEach((slotEl, i) => {
+        if (!slotEl) return;
+        slotEl.style.transformOrigin = `50% 50% ${radius.toFixed(2)}px`;
+        slotEl.style.transform = `translate3d(0, 0, ${(-radius).toFixed(2)}px) rotateY(${(-ANGLE_STEP_DEG * i).toFixed(3)}deg)`;
+      });
+    };
+
+    applyCylinderGeometry();
+    window.addEventListener('resize', applyCylinderGeometry);
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(applyCylinderGeometry) : null;
+    if (ro) ro.observe(carouselEl);
+    return () => {
+      window.removeEventListener('resize', applyCylinderGeometry);
+      ro?.disconnect();
+    };
+  }, [cylinderItems.length]);
+
+  // Smooth rAF auto-orbit (zero GSAP, zero per-frame React setState)
+  useEffect(() => {
+    const carouselEl = carouselRef.current;
+    if (!carouselEl) return;
+
+    if (reducedMotion || !isActive) {
+      if (reducedMotion) {
+        carouselEl.style.transform = 'rotateY(0deg)';
+      }
+      return;
+    }
+
+    let rafId = 0;
+    let lastTs = performance.now();
+    let elapsedSec = 0;
+    let spinDeg = 0;
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+      lastTs = now;
+
+      if (!hoveredRef.current) {
+        elapsedSec += dt;
+        // 3s cubic ease-out intro sweep (0 -> 24deg) + smooth continuous orbit (5.5deg/s)
+        const introT = Math.min(1, elapsedSec / 3.0);
+        const introDeg = 24 * (1 - Math.pow(1 - introT, 3));
+        spinDeg += 5.5 * dt;
+        carouselEl.style.transform = `rotateY(${(introDeg + spinDeg).toFixed(3)}deg)`;
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [reducedMotion, isActive]);
+
+  // Enforce RAM/GPU pause when outside viewport or reduced motion is enabled
+  useEffect(() => {
+    videoRefs.current.forEach((v, idx) => {
+      if (!v) return;
+      if (!isActive || reducedMotion) {
+        v.pause();
+        return;
+      }
+      // Keep only the first 6 distinct slots actively decoding/playing on mobile
+      const shouldAutoPlay = idx < 8;
+      if (shouldAutoPlay) {
+        const p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      }
+    });
+  }, [isActive, reducedMotion]);
+
+  const handleCardEnter = (idx: number, item: LobbyItem) => {
+    hoveredRef.current = true;
+    setHoveredIdx(idx);
+    setSpotlightItem(item);
+  };
+
+  const handleCardLeave = () => {
+    hoveredRef.current = false;
+    setHoveredIdx(null);
+  };
+
+  const handleLoopTimeUpdate = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    const v = e.currentTarget;
+    if (v.currentTime >= LOOP_CLIP_LIMIT_SEC) {
+      v.currentTime = 0;
+    }
+  };
+
+  return (
+    <section
+      id="hero"
+      className="lobby-section"
+      aria-label="Sảnh Rạp Trình Chiếu 3D Kingfoodmart"
+    >
+      {/* Top Compact Editorial Header */}
+      <div className="layout-shell lobby-header">
+        <div className="lobby-badge type-mono-tag">
+          <span className="ac-rec-dot" aria-hidden="true" />
+          <span>DEMO THỰC CHIẾN · {spotlightItem.tag}</span>
+        </div>
+
+        <h1 className="lobby-title">
+          Từ 1 dữ liệu gốc →{' '}
+          <span className="type-editorial-accent">11 biến thể Video</span> &amp;{' '}
+          <span className="type-editorial-italic">3 tỷ lệ đa kênh.</span>
+        </h1>
+
+        <div className="lobby-metrics" role="list">
+          <div className="lobby-metric" role="listitem">
+            <span className="lobby-metric__val">11</span>
+            <span className="lobby-metric__label">Biến thể Video</span>
+          </div>
+          <div className="lobby-metric" role="listitem">
+            <span className="lobby-metric__val">3</span>
+            <span className="lobby-metric__label">Tỷ lệ Đa nền tảng</span>
+          </div>
+          <div className="lobby-metric" role="listitem">
+            <span className="lobby-metric__val">5 – 10</span>
+            <span className="lobby-metric__label">Phút / Bản</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Pure CSS 3D Full-Bleed Concave Cylinder Stage (No side vignettes) */}
+      <div className="cylinder-viewport">
+        <div className="cylinder-stage">
+          <div
+            ref={carouselRef}
+            className="cylinder-carousel"
+            data-slot-count={SLOT_COUNT}
+          >
+            {cylinderItems.map((item, idx) => {
+              const isHovered = hoveredIdx === idx;
+              return (
+                <div
+                  key={`${item.id}-${idx}`}
+                  ref={(el) => {
+                    slotRefs.current[idx] = el;
+                  }}
+                  className="cylinder-slot"
+                >
+                  <button
+                    type="button"
+                    className={`cylinder-card${isHovered ? ' is-hovered' : ''}`}
+                    aria-label={`${item.title} — Xem trọn clip`}
+                    data-variant-id={item.variantId}
+                    data-ratio={item.ratioKey}
+                    onMouseEnter={() => handleCardEnter(idx, item)}
+                    onMouseLeave={handleCardLeave}
+                    onFocus={() => handleCardEnter(idx, item)}
+                    onBlur={handleCardLeave}
+                    onTouchStart={() => handleCardEnter(idx, item)}
+                    onClick={() => onWatchFullClip(item.variantId, item.ratioKey)}
+                  >
+                    <video
+                      ref={(el) => {
+                        videoRefs.current[idx] = el;
+                      }}
+                      data-lobby-video="true"
+                      src={item.videoUrl}
+                      poster={item.posterUrl}
+                      muted
+                      playsInline
+                      loop
+                      autoPlay={!reducedMotion && isActive && idx < 8}
+                      preload="metadata"
+                      onTimeUpdate={handleLoopTimeUpdate}
+                      className="cylinder-card__video"
+                    />
+
+                    {/* Corner micro tag visible passively */}
+                    <div className="cylinder-card__corner">
+                      <span>{item.tag}</span>
+                    </div>
+
+                    {/* Hover / Touch / Focus Pause Overlay */}
+                    <div className={`cylinder-card__overlay${isHovered ? ' is-visible' : ''}`}>
+                      <div className="cylinder-card__badge">{item.badge}</div>
+                      <div className="cylinder-card__info">
+                        <div className="cylinder-card__title">{item.title}</div>
+                        <span className="cylinder-card__cta">▶ Xem trọn clip</span>
+                      </div>
+                    </div>
+                  </button>
+
+                  {/* Poster-backed static floor reflection (zero duplicate <video>) */}
+                  <div className="cylinder-reflection" aria-hidden="true">
+                    <img
+                      src={item.posterUrl}
+                      alt=""
+                      loading="lazy"
+                      className="cylinder-reflection__img"
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Subtle Bottom Scroll Cue */}
+      <div className="layout-shell lobby-footer">
+        <a href="#scrollytelling" className="lobby-scroll-cue">
+          <span className="lobby-scroll-cue__line" aria-hidden="true" />
+          <span className="type-mono-tag">Cuộn xuống để xem hành trình đóng gói tự động ↓</span>
+        </a>
+        <a href="#playground" className="lobby-skip-inline type-mono-tag">
+          Tới thẳng Trạm Thử Hook ↗
+        </a>
+      </div>
+    </section>
+  );
+};
+
+========================================
+FILE: ./src/demo/kingfoodmart/components/ComparisonWorkflowFooter.tsx
+========================================
+
+import React, { useState } from 'react';
+
+export const ComparisonWorkflowFooter: React.FC = () => {
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('mizu2711@gmail.com');
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2400);
+    } catch {
+      window.location.href = 'mailto:mizu2711@gmail.com';
+    }
+  };
+
+  return (
+    <>
+      {/* KHỐI 3: BẢNG SO SÁNH HIỆU SUẤT (TRƯỚC & SAU) */}
+      <section id="comparison" className="section-band">
+        <div className="layout-shell">
+          <div className="section-header">
+            <div>
+              <div className="section-eyebrow type-mono-tag">
+                <span>03 // SO SÁNH HIỆU SUẤT SẢN XUẤT</span>
+              </div>
+              <h2 className="section-title">
+                Tại sao làm tay chậm ở bản sửa thứ hai, còn cỗ máy thắng ở{' '}
+                <span className="type-editorial-accent">tốc độ nhân bản?</span>
+              </h2>
+            </div>
+            <p className="section-lead">
+              Video đầu tiên có thể dựng thủ công, nhưng khi cần 11 biến thể A/B Test và 3 tỷ lệ cho lịch khuyến mãi dày đặc, quy trình thủ công trở thành nút cổ chai.
+            </p>
+          </div>
+
+          <div className="comparison-table-wrap">
+            <table className="comparison-table">
+              <thead>
+                <tr>
+                  <th>Hạng mục</th>
+                  <th>Cách dựng thủ công hiện tại</th>
+                  <th className="col-engine">Hệ thống Tự động hóa (Plug-and-Play)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td className="col-criterion">Tốc độ ra biến thể mới</td>
+                  <td className="col-manual">
+                    <span className="comparison-muted-val">1 – 2 tiếng / clip</span>
+                    <br />
+                    Phải mở lại file gốc, thay từng hình sản phẩm, căn chỉnh lại chữ và chờ xuất file.
+                  </td>
+                  <td className="col-engine">
+                    <span className="comparison-highlight">5 – 10 phút / clip</span>
+                    <br />
+                    Chỉ cần nhập thông tin deal mới, hệ thống tự lắp ráp hoàn chỉnh.
+                  </td>
+                </tr>
+                <tr>
+                  <td className="col-criterion">Thử nghiệm A/B Test (Đổi tệp khách)</td>
+                  <td className="col-manual">
+                    Thường chỉ làm 1–2 bản vì tốn công sửa lại toàn bộ phần mở đầu cho từng nhóm khách.
+                  </td>
+                  <td className="col-engine">
+                    <strong>Tách riêng 3 giây đầu (Hook)</strong> — Dễ dàng nhân bản 10+ biến thể (đánh vào giá rẻ, combo gia đình, hàng tươi sống) trên cùng 1 phần thân.
+                  </td>
+                </tr>
+                <tr>
+                  <td className="col-criterion">Định dạng đa kênh (TikTok, FB, IG)</td>
+                  <td className="col-manual">
+                    Cắt khung thủ công hoặc thêm 2 dải nền mờ 2 bên làm giảm tính thẩm mỹ trên Facebook/IG.
+                  </td>
+                  <td className="col-engine">
+                    <strong>Tự động tái bố cục tràn viền 100% cho cả 9:16, 4:5 và 1:1</strong> — sắc nét ở mọi vị trí hiển thị.
+                  </td>
+                </tr>
+                <tr>
+                  <td className="col-criterion">Kiểm soát lỗi hiển thị (Safe-Zone)</td>
+                  <td className="col-manual">
+                    Kiểm tra bằng mắt thường nên dễ bị nút Like/Share của TikTok che mất bảng giá khi chạy gấp.
+                  </td>
+                  <td className="col-engine">
+                    <strong>Tự động khóa vùng an toàn &amp; quét lỗi định dạng trước khi xuất file</strong> — đảm bảo 0 lỗi chồng lấn.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* KHỐI 4: CƠ CHẾ "PLUG-AND-PLAY" — 3 BƯỚC VẬN HÀNH TINH GỌN */}
+      <section id="workflow" className="section-band">
+        <div className="layout-shell">
+          <div className="section-header">
+            <div>
+              <div className="section-eyebrow type-mono-tag">
+                <span>04 // QUY TRÌNH PLUG-AND-PLAY</span>
+              </div>
+              <h2 className="section-title">
+                Tương thích 100% với cách làm việc hiện tại của{' '}
+                <span className="type-editorial-italic">các Brand</span>
+              </h2>
+            </div>
+            <p className="section-lead">
+              Không yêu cầu team Marketing học phần mềm mới hay thay đổi quy trình duyệt bài — chỉ cần gửi tài nguyên vốn có.
+            </p>
+          </div>
+
+          <div className="steps-grid">
+            <article className="step-col">
+              <div className="step-numeral" aria-hidden="true">01</div>
+              <h3 className="step-title">Nhận đầu vào có sẵn</h3>
+              <p className="step-desc">
+                Tận dụng ngay file chương trình khuyến mãi, hình sản phẩm trên website Kingfoodmart hoặc clip quay điện thoại tại siêu thị mà team đang có.
+              </p>
+              <div className="step-tag type-mono-tag">KHÔNG CẦN QUAY DỰNG LẠI TỪ ĐẦU</div>
+            </article>
+
+            <article className="step-col">
+              <div className="step-numeral" aria-hidden="true">02</div>
+              <h3 className="step-title">Đóng gói &amp; Nhân bản (5–10 phút/bản)</h3>
+              <p className="step-desc">
+                Hệ thống tự lắp chuẩn khung nhận diện Kingfoodmart, sinh hàng loạt biến thể Hook A/B Test, tự quét lỗi đè chữ và xuất đủ 3 tỷ lệ đa kênh.
+              </p>
+              <div className="step-tag type-mono-tag">ĐỒNG BỘ NHẬN DIỆN · ĐỦ 3 TỶ LỆ</div>
+            </article>
+
+            <article className="step-col">
+              <div className="step-numeral" aria-hidden="true">03</div>
+              <h3 className="step-title">Bàn giao &amp; Tối ưu theo số liệu</h3>
+              <p className="step-desc">
+                Team chạy quảng cáo đo hiệu quả thực tế; thấy hướng Hook hoặc nhóm sản phẩm nào ra đơn tốt, nhân bản tiếp các biến thể mở rộng chỉ trong vài phút.
+              </p>
+              <div className="step-tag type-mono-tag">PHẢN ỨNG NHANH THEO DOANH THU</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* KHỐI 5: LỜI NHẮN KẾT & CTA CHỐT BUỔI TRAO ĐỔI */}
+      <section id="contact" className="closing-section">
+        <div className="layout-shell">
+          <div className="glass-panel hud-brackets closing-card">
+            <div className="type-mono-tag" style={{ color: 'var(--accent)', marginBottom: 14 }}>
+              05 // SẴN SÀNG TRIỂN KHAI THỰC TẾ
+            </div>
+
+            <h2 className="closing-title">
+              Sẵn sàng đưa vào chạy thử nghiệm ngay cho{' '}
+              <span className="type-editorial-accent">chiến dịch tiếp theo</span>
+            </h2>
+
+            <p className="closing-quote">
+              “Đây là bản thử nghiệm dựng từ dữ liệu công khai của chiến dịch Đại tiệc cuối năm Kingfoodmart. Khi đồng hành cùng team, hệ thống này sẽ đóng vai trò một{' '}
+              <strong style={{ color: 'var(--fg)', fontStyle: 'normal' }}>
+                trạm tăng tốc độc lập
+              </strong>
+              : không làm thay đổi quy trình hiện tại của các brand, nhưng giúp nhân bản nhanh các biến thể video để team liên tục chạy test và tối ưu doanh thu thực tế.”
+            </p>
+
+            <div className="closing-actions">
+              <a
+                href="https://thuy-vu-designer.framer.website/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-roll btn-roll--accent"
+              >
+                <span className="btn-roll__fill" aria-hidden="true" />
+                <span className="btn-roll__viewport">
+                  <span className="btn-roll__track">
+                    <span>Mở Portfolio chính</span>
+                    <span aria-hidden="true">Mở Portfolio chính</span>
+                  </span>
+                </span>
+                <span className="btn-roll__icon" aria-hidden="true">↗</span>
+              </a>
+
+              <a
+                href="https://mizublue2711.github.io/mizublue2711/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-roll btn-roll--ghost"
+              >
+                <span className="btn-roll__fill" aria-hidden="true" />
+                <span className="btn-roll__viewport">
+                  <span className="btn-roll__track">
+                    <span>Xem CV &amp; Liên hệ</span>
+                    <span aria-hidden="true">Xem CV &amp; Liên hệ</span>
+                  </span>
+                </span>
+                <span className="btn-roll__icon" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div className="closing-footnote">
+              <span className="type-mono-tag">KINGFOODMART CAMPAIGN ENGINE · DEMO BY THUY VU</span>
+              <button
+                type="button"
+                id="copy-email-btn"
+                className="copy-email-btn"
+                onClick={handleCopyEmail}
+              >
+                <span id="copy-email-label">
+                  {copiedEmail
+                    ? '✓ Đã sao chép: mizu2711@gmail.com'
+                    : 'Sao chép email: mizu2711@gmail.com'}
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+};
+
+========================================
+FILE: ./src/demo/kingfoodmart/components/PlaygroundSection.tsx
+========================================
+
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  HOOK_QUICK_PRESETS,
+  MASTER_RATIOS,
+  VARIANTS,
+  VARIANT_GROUPS,
+  type AspectRatioKey,
+  type HookTheme,
+  type VariantId,
+} from '../data';
+
+export interface PlaygroundRequest {
+  variantId: VariantId;
+  ratioKey: AspectRatioKey;
+  unmute?: boolean;
+  seq: number;
+}
+
+export interface PlaygroundSectionProps {
+  request: PlaygroundRequest | null;
+}
+
+const JELLY_SPRING = {
+  damping: 10,
+  stiffness: 185,
+  mass: 0.85,
+  durationSeconds: 0.9,
+};
+
+function clamp01(value: number): number {
+  if (!Number.isFinite(value) || value <= 0) return 0;
+  if (value >= 1) return 1;
+  return value;
+}
+
+function evaluateJellySpring(t: number): number {
+  const p = clamp01(t);
+  if (p === 0) return 0;
+  const tau = p * JELLY_SPRING.durationSeconds;
+  const omega0 = Math.sqrt(JELLY_SPRING.stiffness / JELLY_SPRING.mass);
+  const zeta =
+    JELLY_SPRING.damping /
+    (2 * Math.sqrt(JELLY_SPRING.stiffness * JELLY_SPRING.mass));
+  if (zeta < 1) {
+    const root = Math.sqrt(1 - zeta * zeta);
+    const omegaD = omega0 * root;
+    const envelope = Math.exp(-zeta * omega0 * tau);
+    return (
+      1 -
+      envelope *
+        (Math.cos(omegaD * tau) + (zeta / root) * Math.sin(omegaD * tau))
+    );
+  }
+  return 1 - Math.exp(-omega0 * tau) * (1 + omega0 * tau);
+}
+
+function formatTime(sec: number): string {
+  const s = Math.max(0, Math.floor(Number.isFinite(sec) ? sec : 0));
+  const mm = String(Math.floor(s / 60)).padStart(2, '0');
+  const ss = String(s % 60).padStart(2, '0');
+  return `${mm}:${ss}`;
+}
+
+const DEFAULT_PRESET = HOOK_QUICK_PRESETS[1]; // Combo tiết kiệm -> Master v03
+
+export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request }) => {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const scrubberFillRef = useRef<HTMLDivElement | null>(null);
+  const scrubberThumbRef = useRef<HTMLDivElement | null>(null);
+  const scrubberTrackRef = useRef<HTMLDivElement | null>(null);
+  const timecodeRef = useRef<HTMLSpanElement | null>(null);
+  const activeBeatReadoutRef = useRef<HTMLSpanElement | null>(null);
+  const timelinePillRef = useRef<HTMLDivElement | null>(null);
+  const beatBtnRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const beatFillRefs = useRef<Array<HTMLSpanElement | null>>([]);
+  const briefDrawerRef = useRef<HTMLDivElement | null>(null);
+
+  const isInViewRef = useRef<boolean>(false);
+  const userPausedRef = useRef<boolean>(false);
+  const draggingRef = useRef<boolean>(false);
+  const audioHintTimerRef = useRef<number | null>(null);
+  const copyHookTimerRef = useRef<number | null>(null);
+
+  const [activeVariantId, setActiveVariantId] = useState<VariantId>('v03');
+  const [activeRatio, setActiveRatio] = useState<AspectRatioKey>('9:16');
+  const [tiktokOverlayOn, setTiktokOverlayOn] = useState<boolean>(false);
+  const [isMuted, setIsMuted] = useState<boolean>(true);
+  const [showAudioHint, setShowAudioHint] = useState<boolean>(false);
+  const [loopHookOnly, setLoopHookOnly] = useState<boolean>(false);
+  const [isPaused, setIsPaused] = useState<boolean>(true);
+
+  const [activePresetId, setActivePresetId] = useState<string>(DEFAULT_PRESET.id);
+  const [customTitle, setCustomTitle] = useState<string>(DEFAULT_PRESET.eyebrow);
+  const [customOffer, setCustomOffer] = useState<string>(DEFAULT_PRESET.offer);
+  const [customSubline, setCustomSubline] = useState<string>(DEFAULT_PRESET.subline);
+  const [customTagSymbol, setCustomTagSymbol] = useState<string>(DEFAULT_PRESET.tagSymbol);
+  const [customTheme, setCustomTheme] = useState<HookTheme>(DEFAULT_PRESET.theme);
+
+  const [copiedHook, setCopiedHook] = useState<boolean>(false);
+  const [briefOpen, setBriefOpen] = useState<boolean>(false);
+  const [copiedBrief, setCopiedBrief] = useState<boolean>(false);
+
+  const activeVariant = VARIANTS[activeVariantId];
+  const currentMedia =
+    activeVariant.supportsMultiRatio && MASTER_RATIOS[activeRatio]
+      ? {
+          videoUrl: MASTER_RATIOS[activeRatio].videoUrl,
+          posterUrl: MASTER_RATIOS[activeRatio].posterUrl,
+          resolution: MASTER_RATIOS[activeRatio].resolution,
+          note: MASTER_RATIOS[activeRatio].note,
+        }
+      : {
+          videoUrl: activeVariant.videoUrl,
+          posterUrl: activeVariant.posterUrl,
+          resolution: '1080×1920',
+          note: `${activeVariant.code.toUpperCase()} (${activeVariant.hookLabel}) — ${activeVariant.shortDesc}`,
+        };
+
+  const showOverlay = tiktokOverlayOn && activeRatio === '9:16';
+
+  const safePlay = useCallback(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = isMuted;
+    const p = v.play();
+    if (p && typeof p.catch === 'function') p.catch(() => {});
+  }, [isMuted]);
+
+  const safePause = useCallback(() => {
+    const v = videoRef.current;
+    if (v && !v.paused) v.pause();
+  }, []);
+
+  const seekVideo = useCallback(
+    (targetSec: number, shouldPlay = false) => {
+      const v = videoRef.current;
+      if (!v) return;
+      const dur =
+        Number.isFinite(v.duration) && v.duration > 0
+          ? v.duration
+          : activeVariant.durationSec;
+      const clamped = Math.max(0, Math.min(dur - 0.05, targetSec));
+      if (v.readyState >= 1) {
+        try {
+          v.currentTime = clamped;
+        } catch {}
+      }
+      if (shouldPlay) {
+        userPausedRef.current = false;
+        safePlay();
+      }
+    },
+    [activeVariant.durationSec, safePlay]
+  );
+
+  // Sync imperative jump request from CinemaCylinderLobby or ScrollytellingRail
+  useEffect(() => {
+    if (!request) return;
+    const targetVariant = VARIANTS[request.variantId];
+    if (!targetVariant) return;
+
+    setActiveVariantId(request.variantId);
+    setActiveRatio(targetVariant.supportsMultiRatio ? request.ratioKey : '9:16');
+    if (request.ratioKey !== '9:16' && targetVariant.supportsMultiRatio) {
+      setTiktokOverlayOn(false);
+    }
+
+    setActivePresetId(targetVariant.presetId || '');
+    setCustomTitle(targetVariant.eyebrow);
+    setCustomOffer(targetVariant.badge);
+    setCustomSubline(targetVariant.subline);
+    setCustomTagSymbol(targetVariant.tagSymbol || '%');
+    setCustomTheme(targetVariant.theme);
+
+    if (request.unmute) {
+      setIsMuted(false);
+      setShowAudioHint(true);
+      if (audioHintTimerRef.current) window.clearTimeout(audioHintTimerRef.current);
+      audioHintTimerRef.current = window.setTimeout(() => setShowAudioHint(false), 3600);
+    }
+
+    userPausedRef.current = false;
+    window.setTimeout(() => {
+      const v = videoRef.current;
+      if (!v) return;
+      v.muted = request.unmute ? false : isMuted;
+      v.currentTime = 0;
+      const p = v.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }, 120);
+  }, [request]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Sync muted prop on DOM element
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.muted = isMuted;
+    }
+  }, [isMuted]);
+
+  // Reload media smoothly whenever active source changes
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.dataset.currentSrc === currentMedia.videoUrl) return;
+    v.dataset.currentSrc = currentMedia.videoUrl;
+    v.src = currentMedia.videoUrl;
+    v.poster = currentMedia.posterUrl;
+    v.muted = isMuted;
+    const onReady = () => {
+      if (!userPausedRef.current && isInViewRef.current) {
+        safePlay();
+      }
+    };
+    v.addEventListener('loadedmetadata', onReady, { once: true });
+    v.load();
+  }, [currentMedia.videoUrl, currentMedia.posterUrl, isMuted, safePlay]);
+
+  // Pause video outside viewport
+  useEffect(() => {
+    const vp = viewportRef.current;
+    if (!vp || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        const visible = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+        isInViewRef.current = visible;
+        if (visible) {
+          if (!userPausedRef.current) safePlay();
+        } else {
+          safePause();
+        }
+      },
+      { threshold: [0, 0.35, 0.6] }
+    );
+    io.observe(vp);
+    return () => io.disconnect();
+  }, [safePlay, safePause]);
+
+  // 60fps rAF loop updating scrubber + TimelineProgressPill directly in DOM (zero React re-renders)
+  useEffect(() => {
+    let rafId = 0;
+    const tick = () => {
+      const v = videoRef.current;
+      const beats = activeVariant.beats;
+      if (v) {
+        const dur =
+          Number.isFinite(v.duration) && v.duration > 0
+            ? v.duration
+            : activeVariant.durationSec;
+        const now = Number.isFinite(v.currentTime) ? v.currentTime : 0;
+
+        if (loopHookOnly && !v.paused) {
+          const hookEnd = beats[0]?.endSec ?? 3.1;
+          if (now >= hookEnd) {
+            v.currentTime = 0;
+          }
+        }
+
+        const pct = clamp01(now / dur) * 100;
+        if (scrubberFillRef.current) scrubberFillRef.current.style.width = `${pct.toFixed(2)}%`;
+        if (scrubberThumbRef.current) scrubberThumbRef.current.style.left = `${pct.toFixed(2)}%`;
+        if (scrubberTrackRef.current) scrubberTrackRef.current.setAttribute('aria-valuenow', String(Math.round(pct)));
+        if (timecodeRef.current) timecodeRef.current.textContent = `${formatTime(now)} / ${formatTime(dur)}`;
+
+        let activeIdx = beats.length - 1;
+        for (let i = 0; i < beats.length; i++) {
+          if (now < beats[i].endSec - 0.02 || i === beats.length - 1) {
+            activeIdx = i;
+            break;
+          }
+        }
+        const activeBeat = beats[activeIdx];
+        const beatSpan = Math.max(0.25, activeBeat.endSec - activeBeat.startSec);
+        const beatProgress = clamp01((now - activeBeat.startSec) / beatSpan);
+        const swell = evaluateJellySpring(Math.min(1, beatProgress * 2.2));
+        const activeFlexGrow = 1.15 + 0.55 * Math.min(1.15, swell);
+
+        if (timelinePillRef.current) {
+          timelinePillRef.current.setAttribute('aria-valuenow', String(activeIdx + 1));
+        }
+        if (activeBeatReadoutRef.current) {
+          activeBeatReadoutRef.current.textContent = `${activeBeat.label.toUpperCase()} · ${activeBeat.startSec}–${activeBeat.endSec}S`;
+        }
+
+        for (let i = 0; i < beats.length; i++) {
+          const btn = beatBtnRefs.current[i];
+          const fill = beatFillRefs.current[i];
+          if (!btn || !fill) continue;
+          const isCompleted = i < activeIdx;
+          const isActive = i === activeIdx;
+          btn.classList.toggle('is-completed', isCompleted);
+          btn.classList.toggle('is-active', isActive);
+          btn.style.flexGrow = isActive ? activeFlexGrow.toFixed(3) : '1';
+          fill.style.width = isCompleted
+            ? '100%'
+            : isActive
+              ? `${(beatProgress * 100).toFixed(2)}%`
+              : '0%';
+        }
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [activeVariant, loopHookOnly]);
+
+  const handleSelectRatio = (ratio: AspectRatioKey) => {
+    setActiveRatio(ratio);
+    if (ratio !== '9:16') {
+      setActiveVariantId('v03');
+      setTiktokOverlayOn(false);
+    }
+  };
+
+  const handleSelectVariant = (vId: VariantId, syncPlayground = true) => {
+    const v = VARIANTS[vId];
+    setActiveVariantId(vId);
+    if (!v.supportsMultiRatio && activeRatio !== '9:16') {
+      setActiveRatio('9:16');
+    }
+    if (syncPlayground) {
+      setActivePresetId(v.presetId || '');
+      setCustomTitle(v.eyebrow);
+      setCustomOffer(v.badge);
+      setCustomSubline(v.subline);
+      setCustomTagSymbol(v.tagSymbol || '%');
+      setCustomTheme(v.theme);
+    }
+    userPausedRef.current = false;
+    window.setTimeout(() => {
+      seekVideo(0, true);
+    }, 60);
+  };
+
+  const handleToggleTikTok = () => {
+    if (activeRatio !== '9:16') {
+      setActiveRatio('9:16');
+      setTiktokOverlayOn(true);
+      return;
+    }
+    setTiktokOverlayOn((prev) => !prev);
+  };
+
+  const handleToggleMute = () => {
+    const next = !isMuted;
+    setIsMuted(next);
+    if (!next) {
+      setShowAudioHint(true);
+      if (audioHintTimerRef.current) window.clearTimeout(audioHintTimerRef.current);
+      audioHintTimerRef.current = window.setTimeout(() => setShowAudioHint(false), 3600);
+    } else {
+      setShowAudioHint(false);
+    }
+  };
+
+  const handleTogglePlayPause = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      userPausedRef.current = false;
+      safePlay();
+    } else {
+      userPausedRef.current = true;
+      safePause();
+    }
+  };
+
+  const seekFromPointer = (clientX: number) => {
+    const track = scrubberTrackRef.current;
+    if (!track) return;
+    const rect = track.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const ratio = clamp01((clientX - rect.left) / rect.width);
+    const v = videoRef.current;
+    const dur =
+      v && Number.isFinite(v.duration) && v.duration > 0
+        ? v.duration
+        : activeVariant.durationSec;
+    seekVideo(ratio * dur, false);
+  };
+
+  const cleanTitle = (customTitle || 'MÂM TIỆC 5 NGƯỜI').trim();
+  const cleanOffer = (customOffer || 'GIẢM 50%').trim();
+  const activePreset = HOOK_QUICK_PRESETS.find((p) => p.id === activePresetId);
+
+  const handleCopyHook = async () => {
+    const payload = {
+      brand: 'KINGFOODMART',
+      preset: activePreset ? activePreset.label : 'Tùy chỉnh',
+      baseVariant: activeVariant.code,
+      hookTitle: cleanTitle,
+      offerBadge: cleanOffer,
+      subline: customSubline,
+      aspectRatios: ['9:16', '4:5', '1:1'],
+    };
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+    } catch {}
+    setCopiedHook(true);
+    if (copyHookTimerRef.current) window.clearTimeout(copyHookTimerRef.current);
+    copyHookTimerRef.current = window.setTimeout(() => setCopiedHook(false), 2000);
+  };
+
+  const handleCopyBrief = async () => {
+    const text = `Yêu cầu test KINGFOODMART Campaign Engine — Mẫu ${activeVariant.code.toUpperCase()} (${activePreset ? activePreset.label : 'Tùy chỉnh'}) | Tiêu đề Hook: "${cleanTitle}" | Mức giảm: "${cleanOffer}" | Dòng phụ: "${customSubline}" | Tỷ lệ: 9:16, 4:5, 1:1`;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {}
+    setCopiedBrief(true);
+    window.setTimeout(() => setCopiedBrief(false), 2000);
+  };
+
+  return (
+    <section id="playground" className="section-band">
+      <div className="layout-shell">
+        <div className="section-header">
+          <div>
+            <div className="section-eyebrow type-mono-tag">
+              <span>02 // TRẠM XEM TRỌN CLIP &amp; THỬ ĐỔI HOOK</span>
+            </div>
+            <h2 className="section-title">
+              Đổi tỷ lệ đa kênh &amp;{' '}
+              <span className="type-editorial-accent">thử đổi Hook 3 giây đầu</span>{' '}
+              ngay trên trình duyệt
+            </h2>
+          </div>
+          <p className="section-lead">
+            Dừng cuộn tại đây để xem trọn từng biến thể, bật/tắt tiếng, hoặc chủ động chọn 3 nút Hook mẫu / gõ tiêu đề riêng của chiến dịch.
+          </p>
+        </div>
+
+        <div className="playground-grid">
+          {/* CỤM A: FULL CLIP PLAYER */}
+          <div className="theater-col">
+            <div className="ratio-toolbar">
+              <div className="ratio-tabs" role="tablist" aria-label="Chọn tỷ lệ khung hình Master v03">
+                {(['9:16', '4:5', '1:1'] as AspectRatioKey[]).map((ratioKey) => {
+                  const cfg = MASTER_RATIOS[ratioKey];
+                  const active = activeRatio === ratioKey;
+                  return (
+                    <button
+                      key={ratioKey}
+                      type="button"
+                      role="tab"
+                      id={`ratio-btn-${cfg.slug}`}
+                      className={`ratio-tab${active ? ' is-active' : ''}`}
+                      data-ratio={ratioKey}
+                      aria-selected={active}
+                      onClick={() => handleSelectRatio(ratioKey)}
+                    >
+                      <span className="ratio-tab__ratio">{cfg.label}</span>
+                      <span className="ratio-tab__sub">{cfg.platform}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                id="tiktok-toggle"
+                className={`tiktok-switch${showOverlay ? ' is-on' : ''}`}
+                aria-pressed={showOverlay}
+                title="Phủ lớp giao diện TikTok lên khung 9:16 để kiểm tra vùng an toàn"
+                onClick={handleToggleTikTok}
+              >
+                <span>Mô phỏng giao diện TikTok</span>
+                <span className="tiktok-switch__track" aria-hidden="true">
+                  <span className="tiktok-switch__thumb" />
+                </span>
+              </button>
+            </div>
+
+            <div className="video-stage-recess hud-brackets">
+              <div className="video-stage-aura" aria-hidden="true" />
+
+              <div className="stage-meta-strip">
+                <span className="stage-meta-chip" id="active-video-chip">
+                  {activeVariant.code} · {activeRatio} · {currentMedia.resolution}
+                </span>
+                <span className="stage-safe-status" id="stage-safe-status">
+                  ✓ Safe-Zone TikTok: 0 lỗi đè chữ
+                </span>
+              </div>
+
+              <div
+                className="video-viewport"
+                id="video-viewport"
+                ref={viewportRef}
+                data-ratio={activeRatio}
+              >
+                <video
+                  ref={videoRef}
+                  id="demo-video"
+                  muted={isMuted}
+                  playsInline
+                  loop
+                  preload="metadata"
+                  poster={currentMedia.posterUrl}
+                  onClick={handleTogglePlayPause}
+                  onPlay={() => setIsPaused(false)}
+                  onPause={() => setIsPaused(true)}
+                />
+
+                <button
+                  type="button"
+                  id="mute-toggle-btn"
+                  className="video-mute-btn"
+                  aria-pressed={!isMuted}
+                  onClick={handleToggleMute}
+                >
+                  <span id="mute-toggle-icon" aria-hidden="true">{isMuted ? '🔇' : '🔊'}</span>
+                  <span id="mute-toggle-label">{isMuted ? 'Bật tiếng' : 'Đang bật tiếng'}</span>
+                </button>
+
+                <div
+                  className={`audio-hint-toast${showAudioHint ? ' is-visible' : ''}`}
+                  id="audio-hint-toast"
+                  role="status"
+                  aria-live="polite"
+                >
+                  Bản xuất sạch tách lớp âm thanh — sẵn sàng ghép nhạc trend TikTok hoặc lồng tiếng theo chiến dịch.
+                </div>
+
+                <div
+                  className={`tiktok-overlay${showOverlay ? ' is-visible' : ''}`}
+                  id="tiktok-overlay"
+                  aria-hidden={!showOverlay}
+                >
+                  <div className="tiktok-overlay__top">
+                    <span>Đang follow</span>
+                    <span className="tiktok-overlay__top-active">Dành cho bạn</span>
+                  </div>
+                  <div className="tiktok-overlay__body">
+                    <div className="tiktok-overlay__caption">
+                      <div className="tiktok-overlay__handle">@kingfoodmart.official</div>
+                      <div className="tiktok-overlay__desc">
+                        Đại tiệc cuối năm giảm đến 50% — Săn deal chỉ từ 9.9K, giao nhanh tận nhà! #Kingfoodmart
+                      </div>
+                      <div className="tiktok-overlay__music">
+                        <span>♪</span>
+                        <span>Nhạc gốc - Kingfoodmart Official</span>
+                      </div>
+                    </div>
+                    <div className="tiktok-overlay__rail">
+                      <div className="tiktok-rail-avatar">KFM</div>
+                      <div className="tiktok-rail-item"><span>♥</span><span>24.8K</span></div>
+                      <div className="tiktok-rail-item"><span>💬</span><span>412</span></div>
+                      <div className="tiktok-rail-item"><span>🔖</span><span>1.9K</span></div>
+                      <div className="tiktok-rail-item"><span>↗</span><span>856</span></div>
+                      <div className="tiktok-rail-disc" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="player-controls">
+                <div className="player-controls__row">
+                  <div className="player-btn-group">
+                    <button
+                      type="button"
+                      id="play-pause-btn"
+                      className="ctrl-btn"
+                      onClick={handleTogglePlayPause}
+                    >
+                      <span id="play-pause-label">{isPaused ? '▶ Phát video' : '⏸ Tạm dừng'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      id="loop-hook-btn"
+                      className={`ctrl-btn${loopHookOnly ? ' is-active' : ''}`}
+                      aria-pressed={loopHookOnly}
+                      onClick={() => {
+                        const next = !loopHookOnly;
+                        setLoopHookOnly(next);
+                        if (next) seekVideo(0, true);
+                      }}
+                    >
+                      <span>↻ Chỉ lặp 3s Hook</span>
+                    </button>
+                  </div>
+                  <span className="player-timecode" id="player-timecode">
+                    00:00 / {formatTime(activeVariant.durationSec)}
+                  </span>
+                </div>
+
+                <div
+                  ref={scrubberTrackRef}
+                  className="scrubber-track"
+                  id="scrubber-track"
+                  role="slider"
+                  tabIndex={0}
+                  aria-label="Thanh tiến trình video"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={0}
+                  onPointerDown={(e) => {
+                    draggingRef.current = true;
+                    e.currentTarget.setPointerCapture?.(e.pointerId);
+                    seekFromPointer(e.clientX);
+                  }}
+                  onPointerMove={(e) => {
+                    if (draggingRef.current) seekFromPointer(e.clientX);
+                  }}
+                  onPointerUp={() => {
+                    draggingRef.current = false;
+                  }}
+                >
+                  <div className="scrubber-rail">
+                    <div className="scrubber-fill" id="scrubber-fill" ref={scrubberFillRef} />
+                  </div>
+                  <div className="scrubber-thumb" id="scrubber-thumb" ref={scrubberThumbRef} />
+                </div>
+              </div>
+
+              <div className="timeline-pill-wrap">
+                <div className="timeline-pill-header">
+                  <span className="type-mono-tag" style={{ color: 'var(--fg-3)' }}>
+                    Cấu trúc kịch bản (bấm từng nhịp để tua nhanh)
+                  </span>
+                  <span className="type-mono-tag" id="active-beat-readout" ref={activeBeatReadoutRef} style={{ color: 'var(--accent)' }}>
+                    HOOK · 0–3S
+                  </span>
+                </div>
+                <div
+                  className="timeline-pill"
+                  id="timeline-progress-pill"
+                  ref={timelinePillRef}
+                  role="progressbar"
+                  aria-label="Tiến độ các nhịp nội dung video"
+                  aria-valuemin={0}
+                  aria-valuemax={4}
+                  aria-valuenow={1}
+                >
+                  {activeVariant.beats.map((beat, idx) => (
+                    <button
+                      key={`${activeVariant.id}-${beat.id}`}
+                      ref={(el) => {
+                        beatBtnRefs.current[idx] = el;
+                      }}
+                      type="button"
+                      className="timeline-pill__beat"
+                      data-beat-index={idx}
+                      title={`Tua đến nhịp ${beat.label} (${beat.startSec}s – ${beat.endSec}s)`}
+                      onClick={() => {
+                        if (loopHookOnly && idx > 0) setLoopHookOnly(false);
+                        seekVideo(beat.startSec, true);
+                      }}
+                    >
+                      <span
+                        ref={(el) => {
+                          beatFillRefs.current[idx] = el;
+                        }}
+                        className="timeline-pill__fill"
+                        aria-hidden="true"
+                      />
+                      <span className="timeline-pill__gloss" aria-hidden="true" />
+                      <span className="timeline-pill__label">{beat.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="ratio-caption">
+                <span id="ratio-note-text">{currentMedia.note}</span>
+                <a
+                  id="download-mp4-link"
+                  href={currentMedia.videoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Mở file MP4 gốc ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* CỤM B: VARIANT MATRIX + 3S HOOK LIVE PREVIEW */}
+          <div className="controls-col">
+            <div>
+              <div className="cluster-head">
+                <h3 className="cluster-head__title">Ma trận biến thể theo nhóm bán hàng</h3>
+                <span className="type-mono-tag" style={{ color: 'var(--fg-3)' }}>
+                  6 BẢN TIÊU BIỂU
+                </span>
+              </div>
+              <div className="variant-groups" id="variant-matrix">
+                {VARIANT_GROUPS.map((group) => (
+                  <div key={group.id} className="variant-group">
+                    <div className="variant-group__header">
+                      <div className="variant-group__title">
+                        <span className="variant-group__code">{group.code}</span>
+                        <span>{group.title}</span>
+                      </div>
+                      <span className="variant-group__sub">{group.subtitle}</span>
+                    </div>
+                    <div className="variant-list">
+                      {group.variantIds.map((vId) => {
+                        const v = VARIANTS[vId];
+                        const active = vId === activeVariantId;
+                        return (
+                          <button
+                            key={v.id}
+                            type="button"
+                            className={`variant-row${active ? ' is-active' : ''}`}
+                            data-variant-id={v.id}
+                            onClick={() => handleSelectVariant(v.id, true)}
+                          >
+                            <img
+                              className="variant-row__thumb"
+                              src={v.posterUrl}
+                              alt={`Thumbnail ${v.code}`}
+                              loading="lazy"
+                            />
+                            <div className="variant-row__meta">
+                              <div className="variant-row__top">
+                                <span className="variant-row__id">{v.code.toUpperCase()}</span>
+                                <span className="variant-row__hook">{v.hookLabel}</span>
+                              </div>
+                              <div className="variant-row__title">{v.title}</div>
+                              <div className="variant-row__desc">{v.shortDesc}</div>
+                            </div>
+                            <span className="variant-row__badge">{v.badge}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="hook-playground">
+              <div className="cluster-head">
+                <h3 className="cluster-head__title">Thử đổi Hook 3 giây đầu (1-Click)</h3>
+                <span className="type-mono-tag" style={{ color: 'var(--accent)' }}>
+                  LIVE PREVIEW · 3S HOOK
+                </span>
+              </div>
+
+              <div
+                className="hook-preset-menu"
+                id="hook-pills"
+                role="group"
+                aria-label="Chọn nhanh 3 nhóm Hook ngành siêu thị"
+              >
+                {HOOK_QUICK_PRESETS.map((preset) => {
+                  const active = activePresetId === preset.id;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      className={`kfm-preset-btn${active ? ' is-active' : ''}`}
+                      data-preset-id={preset.id}
+                      data-theme={preset.theme}
+                      aria-pressed={active}
+                      onClick={() => {
+                        setActivePresetId(preset.id);
+                        setCustomTitle(preset.eyebrow);
+                        setCustomOffer(preset.offer);
+                        setCustomSubline(preset.subline);
+                        setCustomTagSymbol(preset.tagSymbol);
+                        setCustomTheme(preset.theme);
+                        handleSelectVariant(preset.variantId, false);
+                      }}
+                    >
+                      <span className="kfm-mini-frame">
+                        <span className="kfm-mini-chevrons" aria-hidden="true">›</span>
+                        <span className="kfm-mini-core">
+                          <span className="kfm-mini-gloss" aria-hidden="true" />
+                          <span className="kfm-mini-eyebrow">{preset.label}</span>
+                          <span className="kfm-mini-offer">{preset.offer}</span>
+                        </span>
+                        <span className="kfm-mini-chevrons" aria-hidden="true">‹</span>
+                      </span>
+                      <span className="kfm-mini-sub">
+                        {preset.variantId.toUpperCase()} · {preset.eyebrow}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="hook-inputs">
+                <div className="field-group">
+                  <label htmlFor="hook-title-input">Tiêu đề chiến dịch trên Hook</label>
+                  <input
+                    id="hook-title-input"
+                    className="field-input"
+                    type="text"
+                    maxLength={36}
+                    value={customTitle}
+                    onChange={(e) => setCustomTitle(e.target.value)}
+                    placeholder="VD: ĐI CHỢ TIỆC CUỐI NĂM"
+                  />
+                </div>
+                <div className="field-group">
+                  <label htmlFor="hook-offer-input">Mức giảm / Giá sốc</label>
+                  <input
+                    id="hook-offer-input"
+                    className="field-input"
+                    type="text"
+                    maxLength={14}
+                    value={customOffer}
+                    onChange={(e) => setCustomOffer(e.target.value)}
+                    placeholder="VD: TỪ 9.9K"
+                  />
+                </div>
+              </div>
+
+              <div className="hook-preview-card" id="hook-preview-card" data-theme={customTheme}>
+                <div className="hook-preview-card__top">
+                  <div className="hook-preview-brand">
+                    <span className="hook-preview-brand-mark">KINGFOODMART</span>
+                    <span>Xem trước thẻ Hook</span>
+                  </div>
+                  <span className="type-mono-tag" id="hook-preview-tag" style={{ color: 'var(--accent)' }}>
+                    LIVE PREVIEW · 3S HOOK
+                  </span>
+                </div>
+
+                <div className="kfm-banner-wrap">
+                  <span
+                    className="kfm-breakout-tag kfm-breakout-tag--tl"
+                    id="hook-tag-tl"
+                    data-compact={customTagSymbol.length > 1 ? 'true' : 'false'}
+                    aria-hidden="true"
+                  >
+                    {customTagSymbol}
+                  </span>
+                  <span
+                    className="kfm-breakout-tag kfm-breakout-tag--br"
+                    id="hook-tag-br"
+                    data-compact={customTagSymbol.length > 1 ? 'true' : 'false'}
+                    aria-hidden="true"
+                  >
+                    {customTagSymbol}
+                  </span>
+
+                  <div className="kfm-pill-frame">
+                    <div className="kfm-chevrons kfm-chevrons--left" aria-hidden="true">
+                      <span>›</span><span>›</span>
+                    </div>
+
+                    <div className="kfm-pill-core">
+                      <div className="kfm-pill-gloss" aria-hidden="true" />
+                      <div className="kfm-eyebrow-pill" id="hook-preview-eyebrow">{cleanTitle}</div>
+                      <div
+                        className="kfm-offer-3d"
+                        id="hook-preview-offer"
+                        data-len={cleanOffer.length > 8 ? 'long' : 'short'}
+                      >
+                        {cleanOffer}
+                      </div>
+                    </div>
+
+                    <div className="kfm-chevrons kfm-chevrons--right" aria-hidden="true">
+                      <span>‹</span><span>‹</span>
+                    </div>
+                  </div>
+
+                  <div className="kfm-voucher-chip">
+                    <span className="kfm-voucher-star" aria-hidden="true">★</span>
+                    <span id="hook-preview-subline">{customSubline}</span>
+                    <span className="kfm-voucher-star" aria-hidden="true">★</span>
+                  </div>
+                </div>
+
+                <p className="hook-preview-caption">
+                  Xem trước trực tiếp bố cục 3 giây đầu — xuất file MP4 hoàn chỉnh trong 5–10 phút.
+                </p>
+              </div>
+
+              <div className="hook-action-row">
+                <button
+                  type="button"
+                  id="copy-hook-config-btn"
+                  className={`ctrl-btn hook-copy-btn${copiedHook ? ' is-copied' : ''}`}
+                  onClick={handleCopyHook}
+                >
+                  <span id="copy-hook-config-label">
+                    {copiedHook ? 'Đã sao chép' : 'Sao chép cấu hình Hook này'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  id="run-custom-campaign-btn"
+                  className="btn-roll btn-roll--accent hook-run-btn"
+                  onClick={() => {
+                    setBriefOpen(true);
+                    window.setTimeout(() => {
+                      briefDrawerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 60);
+                  }}
+                >
+                  <span className="btn-roll__fill" aria-hidden="true" />
+                  <span className="btn-roll__icon" aria-hidden="true">▶</span>
+                  <span className="btn-roll__viewport">
+                    <span className="btn-roll__track">
+                      <span>Chạy thử với dữ liệu chiến dịch của bạn</span>
+                      <span aria-hidden="true">Chạy thử với dữ liệu chiến dịch của bạn</span>
+                    </span>
+                  </span>
+                </button>
+              </div>
+
+              <div
+                ref={briefDrawerRef}
+                className={`glass-panel campaign-brief-drawer${briefOpen ? ' is-open' : ''}`}
+                id="campaign-brief-drawer"
+                aria-live="polite"
+              >
+                <div className="campaign-brief-drawer__head">
+                  <span className="type-mono-tag" style={{ color: 'var(--accent)' }}>
+                    ✓ ĐÃ KHÓA CẤU HÌNH CHẠY THỬ
+                  </span>
+                  <button
+                    type="button"
+                    id="close-brief-drawer"
+                    className="type-mono-tag"
+                    style={{ color: 'var(--fg-3)' }}
+                    onClick={() => setBriefOpen(false)}
+                  >
+                    ĐÓNG ✕
+                  </button>
+                </div>
+                <p className="campaign-brief-drawer__body" id="campaign-brief-summary">
+                  Mẫu nền: <strong>{activeVariant.code.toUpperCase()} ({activeVariant.hookLabel})</strong> · Nhóm Hook: <strong>{activePreset ? activePreset.label : 'Tùy chỉnh'}</strong> · Tiêu đề: <strong>{cleanTitle}</strong> · Điểm nhấn giá: <strong>{cleanOffer}</strong> · Tỷ lệ xuất đồng bộ: <strong>9:16, 4:5, 1:1</strong> · Thời gian dự kiến: <strong>5 – 10 phút</strong>.
+                </p>
+                <div className="campaign-brief-drawer__actions">
+                  <button
+                    type="button"
+                    id="copy-brief-btn"
+                    className="ctrl-btn is-active"
+                    onClick={handleCopyBrief}
+                  >
+                    {copiedBrief ? '✓ Đã sao chép tóm tắt' : 'Sao chép tóm tắt gửi team'}
+                  </button>
+                  <a href="#contact" className="ctrl-btn">Đặt lịch chạy thử ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+========================================
+FILE: ./src/demo/kingfoodmart/components/ScrollytellingRail.tsx
+========================================
+
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'motion/react';
+import {
+  ACT1_CALLOUTS,
+  ACT2_HOOK_STAGES,
+  ACT3_RATIO_STAGES,
+  CART_SEQUENCE_URLS,
+  HOOK05_STORE_BG_URL,
+  MASTER_RATIOS,
+  TIMELINE_BEATS_META,
+  type AspectRatioKey,
+  type VariantId,
+} from '../data';
+import { AlphaSequenceCanvas } from './AlphaSequenceCanvas';
+
+export interface ScrollytellingRailProps {
+  isActive: boolean;
+  reducedMotion: boolean;
+  onSkipToPlayground: () => void;
+  onWatchVariantUnmuted: (variantId: VariantId, ratioKey: AspectRatioKey) => void;
+}
+
+function clamp(v: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, v));
+}
+
+export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
+  isActive,
+  reducedMotion,
+  onSkipToPlayground,
+  onWatchVariantUnmuted,
+}) => {
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const act2VideoRef = useRef<HTMLVideoElement | null>(null);
+  const act3VideoRef = useRef<HTMLVideoElement | null>(null);
+
+  // Discrete boundary state (NEVER updated per scroll pixel)
+  const [activeAct, setActiveAct] = useState<0 | 1 | 2>(0);
+  const [activeHookIdx, setActiveHookIdx] = useState<number>(0);
+  const [activeBeatIdx, setActiveBeatIdx] = useState<number>(0);
+  const [activeRatioIdx, setActiveRatioIdx] = useState<number>(0);
+  const [progressPct, setProgressPct] = useState<number>(0);
+
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ['start start', 'end end'],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    mass: 0.35,
+  });
+
+  // Act 1 (0.00 -> 0.42): Hook 05 full-layer 2-layer parallax scrub progress
+  const cartSeqProgress = useTransform(smoothProgress, [0.0, 0.39], [0, 1], { clamp: true });
+  const act1BgScale = useTransform(cartSeqProgress, [0, 1], [1.0, 1.07]);
+
+  // Layer opacities & smooth vertical drifts (non-overlapping handoffs: zero ghosted text)
+  const act1Opacity = useTransform(smoothProgress, [0.0, 0.405, 0.422], [1, 1, 0], { clamp: true });
+  const act1Y = useTransform(smoothProgress, [0.405, 0.422], [0, -24], { clamp: true });
+
+  const act2Opacity = useTransform(smoothProgress, [0.424, 0.448, 0.698, 0.718], [0, 1, 1, 0], { clamp: true });
+  const act2Y = useTransform(smoothProgress, [0.424, 0.448, 0.698, 0.718], [24, 0, 0, -24], { clamp: true });
+
+  const act3Opacity = useTransform(smoothProgress, [0.720, 0.745, 1.0], [0, 1, 1], { clamp: true });
+  const act3Y = useTransform(smoothProgress, [0.720, 0.745], [24, 0], { clamp: true });
+
+  const railBarScaleX = useTransform(smoothProgress, [0, 1], [0, 1]);
+
+  // Individual Act 1 callout card scroll highlights
+  const c0Opacity = useTransform(smoothProgress, [0.0, 0.04, 0.13, 0.17], [1, 1, 1, 0.36], { clamp: true });
+  const c1Opacity = useTransform(smoothProgress, [0.11, 0.16, 0.27, 0.31], [0.32, 1, 1, 0.36], { clamp: true });
+  const c2Opacity = useTransform(smoothProgress, [0.25, 0.30, 0.41], [0.32, 1, 1], { clamp: true });
+  const calloutOpacities = [c0Opacity, c1Opacity, c2Opacity];
+
+  // Discrete boundary detection (only triggers setState when crossing a stage)
+  useMotionValueEvent(smoothProgress, 'change', (v) => {
+    const p = clamp(v, 0, 1);
+
+    const nextAct: 0 | 1 | 2 = p < 0.42 ? 0 : p < 0.72 ? 1 : 2;
+    setActiveAct((prev) => (prev !== nextAct ? nextAct : prev));
+
+    // Bucket progress percentage into 2% steps so HUD reads smoothly with minimal re-renders
+    const nextPct = Math.round(p * 50) * 2;
+    setProgressPct((prev) => (prev !== nextPct ? nextPct : prev));
+
+    if (p >= 0.40 && p < 0.74) {
+      const hookLocal = clamp((p - 0.42) / 0.30, 0, 0.9999);
+      const nextHook = Math.floor(hookLocal * ACT2_HOOK_STAGES.length);
+      const nextBeat = Math.floor(hookLocal * TIMELINE_BEATS_META.length);
+      setActiveHookIdx((prev) => (prev !== nextHook ? nextHook : prev));
+      setActiveBeatIdx((prev) => (prev !== nextBeat ? nextBeat : prev));
+    }
+
+    if (p >= 0.70) {
+      const ratioLocal = clamp((p - 0.72) / 0.28, 0, 0.9999);
+      const nextRatio = ratioLocal < 0.36 ? 0 : ratioLocal < 0.68 ? 1 : 2;
+      setActiveRatioIdx((prev) => (prev !== nextRatio ? nextRatio : prev));
+    }
+  });
+
+  // Sync Act 2 / Act 3 lightweight looping videos safely based on activeAct & IO gate
+  useEffect(() => {
+    const v2 = act2VideoRef.current;
+    const v3 = act3VideoRef.current;
+    if (!isActive || reducedMotion) {
+      v2?.pause();
+      v3?.pause();
+      return;
+    }
+
+    if (activeAct === 1) {
+      const p = v2?.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+      v3?.pause();
+    } else if (activeAct === 2) {
+      const p = v3?.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+      v2?.pause();
+    } else {
+      v2?.pause();
+      v3?.pause();
+    }
+  }, [activeAct, isActive, reducedMotion]);
+
+  const activeHook = ACT2_HOOK_STAGES[activeHookIdx] ?? ACT2_HOOK_STAGES[0];
+  const activeRatio = ACT3_RATIO_STAGES[activeRatioIdx] ?? ACT3_RATIO_STAGES[0];
+  const activeRatioMedia = MASTER_RATIOS[activeRatio.ratioKey];
+
+  // Reduced-motion static fallback: clean vertical 3-act showcase without sticky trapping
+  if (reducedMotion) {
+    return (
+      <section className="scroll-rail scroll-rail--static" aria-label="Hành trình tự động hóa 3 Hồi">
+        <div className="layout-shell scroll-rail-static__stack">
+          <div className="scroll-rail-static__card">
+            <div className="type-mono-tag" style={{ color: 'var(--accent)', marginBottom: 8 }}>
+              HỒI 01 // XE ĐẨY 3D TỰ ĐỘNG ĐÓNG GÓI
+            </div>
+            <h2 className="rail-heading">Tự tách nền, lắp sân khấu 3D &amp; khóa hóa đơn</h2>
+            <div className="act1-layout">
+              <div className="act1-stage-col">
+                <div className="act1-meta-top">
+                  <span className="stage-meta-chip">HỒI 01 · KFM-HOOK-05</span>
+                  <span className="stage-safe-status">100% LAYER · 9:16</span>
+                </div>
+                <div className="act1-phone-frame">
+                  <img
+                    src={HOOK05_STORE_BG_URL}
+                    alt=""
+                    aria-hidden="true"
+                    className="act1-bg-layer"
+                  />
+                  <AlphaSequenceCanvas
+                    frames={CART_SEQUENCE_URLS}
+                    progress={cartSeqProgress}
+                    maxDpr={2}
+                    priorityCount={1}
+                    concurrency={2}
+                    useImageBitmap={false}
+                    reducedMotion
+                    staticFrameIndex={90}
+                    className="act1-canvas-wrap"
+                    ariaLabel="Toàn bộ layer Hook 05 Kingfoodmart"
+                  />
+                </div>
+              </div>
+              <div className="act1-callouts">
+                {ACT1_CALLOUTS.map((c) => (
+                  <div key={c.id} className="act1-callout is-active">
+                    <div className="act1-callout__title">{c.title}</div>
+                    <p className="act1-callout__desc">{c.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="scroll-rail-static__card">
+            <div className="type-mono-tag" style={{ color: 'var(--accent)', marginBottom: 8 }}>
+              HỒI 02 // 5 BẢN SẮC HOOK &amp; 4 KHỐI NỘI DUNG
+            </div>
+            <h2 className="rail-heading">Tự động thay đổi 5 bản sắc Hook</h2>
+            <div className="act2-static-grid">
+              {ACT2_HOOK_STAGES.map((h) => (
+                <button
+                  key={h.id}
+                  type="button"
+                  className="act2-static-item"
+                  onClick={() => onWatchVariantUnmuted(h.variantId, '9:16')}
+                >
+                  <img src={h.posterUrl} alt={h.shortTitle} loading="lazy" />
+                  <span className="type-mono-tag">{h.hookNumber}</span>
+                  <strong>{h.shortTitle}</strong>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="scroll-rail-static__card">
+            <div className="type-mono-tag" style={{ color: 'var(--accent)', marginBottom: 8 }}>
+              HỒI 03 // TỰ ĐỘNG CO GIÃN 3 TỶ LỆ &amp; SAFE-ZONE
+            </div>
+            <h2 className="rail-heading">9:16 → 4:5 → 1:1 từ cùng 1 dữ liệu gốc</h2>
+            <div className="act3-static-grid">
+              {ACT3_RATIO_STAGES.map((r) => (
+                <div key={r.ratioKey} className="act3-static-item">
+                  <img src={MASTER_RATIOS[r.ratioKey].posterUrl} alt={r.label} loading="lazy" />
+                  <div className="type-mono-tag" style={{ color: 'var(--accent)' }}>{r.label} · {r.platform}</div>
+                  <p>{r.highlightChip || r.calloutNote}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section
+      ref={trackRef}
+      className="scroll-rail"
+      aria-label="Hành trình Scrollytelling Kingfoodmart"
+      data-active-act={activeAct + 1}
+      data-active-hook={activeHook.id}
+      data-active-ratio={activeRatio.ratioKey}
+    >
+      <div className="scroll-rail__sticky">
+        {/* Top Editorial Rail HUD */}
+        <div className="layout-shell rail-hud">
+          <div className="rail-hud__steps">
+            <span className={`rail-hud__step${activeAct === 0 ? ' is-active' : ''}`}>
+              01 · Xe đẩy 3D
+            </span>
+            <span className={`rail-hud__step${activeAct === 1 ? ' is-active' : ''}`}>
+              02 · 5 Hook
+            </span>
+            <span className={`rail-hud__step${activeAct === 2 ? ' is-active' : ''}`}>
+              03 · 3 Tỷ lệ
+            </span>
+          </div>
+
+          <div className="rail-hud__right">
+            <span className="type-mono-tag rail-hud__pct">{String(progressPct).padStart(2, '0')}%</span>
+          </div>
+
+          <div className="rail-hud__bar" aria-hidden="true">
+            <motion.div
+              className="rail-hud__bar-fill"
+              style={{ scaleX: railBarScaleX, transformOrigin: 'left center' }}
+            />
+          </div>
+        </div>
+
+        {/* STAGE CONTAINER */}
+        <div className="layout-shell rail-stage">
+          {/* ─── ACT 1 (0.00 -> 0.42): AlphaSequenceCanvas 3D Cart Packaging ─── */}
+          <motion.div
+            className="act-layer act1-layer"
+            style={{
+              opacity: act1Opacity,
+              y: act1Y,
+              pointerEvents: activeAct === 0 ? 'auto' : 'none',
+            }}
+            aria-hidden={activeAct !== 0}
+          >
+            <div className="act1-layout">
+              <div className="act1-stage-col">
+                <div className="video-stage-aura act1-aura" aria-hidden="true" />
+                <div className="act1-meta-top">
+                  <span className="stage-meta-chip">HỒI 01 · KFM-HOOK-05 · 100% LAYER</span>
+                  <span className="stage-safe-status">9:16 · 105 FRAMES</span>
+                </div>
+                <div className="act1-phone-frame">
+                  <motion.img
+                    src={HOOK05_STORE_BG_URL}
+                    alt=""
+                    aria-hidden="true"
+                    className="act1-bg-layer"
+                    style={{ scale: act1BgScale, transformOrigin: 'center bottom' }}
+                  />
+                  <AlphaSequenceCanvas
+                    frames={CART_SEQUENCE_URLS}
+                    progress={cartSeqProgress}
+                    maxDpr={2}
+                    priorityCount={30}
+                    concurrency={4}
+                    useImageBitmap={false}
+                    reducedMotion={false}
+                    className="act1-canvas-wrap"
+                    ariaLabel="Toàn bộ layer Hook 05 Kingfoodmart lắp ráp theo cuộn"
+                  />
+                </div>
+              </div>
+
+              <div className="act1-copy">
+                <div className="section-eyebrow type-mono-tag">
+                  <span>CUỘN ĐỂ XEM LẮP RÁP ĐẦY ĐỦ 100% LAYER HOOK 05</span>
+                </div>
+                <h2 className="rail-heading">
+                  Từ nền siêu thị →{' '}
+                  <span className="type-editorial-accent">Banner, Xe đẩy 3D &amp; Hóa đơn</span>
+                </h2>
+                <div className="act1-callouts">
+                  {ACT1_CALLOUTS.map((callout, idx) => (
+                    <motion.div
+                      key={callout.id}
+                      className="act1-callout"
+                      style={{ opacity: calloutOpacities[idx] }}
+                    >
+                      <div className="act1-callout__title">{callout.title}</div>
+                      <p className="act1-callout__desc">{callout.desc}</p>
+                    </motion.div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* ─── ACT 2 (0.42 -> 0.72): 5 Hook Identities + TimelineProgressPill ─── */}
+          <motion.div
+            className="act-layer act2-layer"
+            style={{
+              opacity: act2Opacity,
+              y: act2Y,
+              pointerEvents: activeAct === 1 ? 'auto' : 'none',
+            }}
+            aria-hidden={activeAct !== 1}
+          >
+            <div className="act2-layout">
+              {/* Left: Crisp Hook Preview Card (NO CSS filter: blur on <video>) */}
+              <div className="act2-preview-shell hud-brackets">
+                <div className="video-stage-aura" aria-hidden="true" />
+                <div className="act2-meta-top">
+                  <span className="stage-meta-chip">{activeHook.hookNumber} · {activeHook.variantId.toUpperCase()}</span>
+                  <span className="stage-safe-status">{activeHook.badge}</span>
+                </div>
+                <div className="act2-phone-frame">
+                  <video
+                    ref={act2VideoRef}
+                    key={activeHook.id}
+                    src={activeHook.videoUrl}
+                    poster={activeHook.posterUrl}
+                    muted
+                    playsInline
+                    loop
+                    preload="metadata"
+                    className="act2-phone-video"
+                    onTimeUpdate={(e) => {
+                      if (e.currentTarget.currentTime >= 3.5) {
+                        e.currentTarget.currentTime = 0;
+                      }
+                    }}
+                  />
+                </div>
+
+                {/* Click hint ONLY if viewer wants to stop scrolling and watch full clip with sound */}
+                <button
+                  type="button"
+                  id="rail-watch-hook-btn"
+                  className="rail-watch-btn"
+                  onClick={() => onWatchVariantUnmuted(activeHook.variantId, '9:16')}
+                >
+                  <span>▶ Bật tiếng &amp; Xem trọn bản đang hiển thị</span>
+                </button>
+              </div>
+
+              {/* Right: Auto-cycling 5 Hook List + 4-Beat TimelineProgressPill */}
+              <div className="act2-copy">
+                <div className="section-eyebrow type-mono-tag">
+                  <span>HỒI 02 // 5 BẢN SẮC HOOK &amp; GIẢI PHẪU 4 KHỐI</span>
+                </div>
+                <h2 className="rail-heading">
+                  Tự động đổi{' '}
+                  <span className="type-editorial-accent">5 bản sắc Hook</span> trên cùng bộ khung
+                </h2>
+
+                <div className="act2-hook-list">
+                  {ACT2_HOOK_STAGES.map((hook, idx) => {
+                    const isCurrent = idx === activeHookIdx;
+                    return (
+                      <div
+                        key={hook.id}
+                        className={`act2-hook-row${isCurrent ? ' is-active' : ''}`}
+                        data-hook-row={hook.id}
+                      >
+                        <span className="act2-hook-row__num">{hook.hookNumber}</span>
+                        <div className="act2-hook-row__body">
+                          <div className="act2-hook-row__title">{hook.shortTitle}</div>
+                          <div className="act2-hook-row__sub">{hook.subtitle}</div>
+                        </div>
+                        <span className="act2-hook-row__badge">{hook.badge}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {/* Scroll-Driven 4-Beat TimelineProgressPill */}
+                <div className="act2-timeline-wrap">
+                  <div className="timeline-pill-header">
+                    <span className="type-mono-tag" style={{ color: 'var(--fg-3)' }}>
+                      Cấu trúc 4 khối tự chạy theo cuộn
+                    </span>
+                    <span className="type-mono-tag" style={{ color: 'var(--accent)' }}>
+                      {activeHook.beatLabel.toUpperCase()}
+                    </span>
+                  </div>
+                  <div className="timeline-pill act2-timeline-pill">
+                    {TIMELINE_BEATS_META.map((beat, idx) => {
+                      const isDone = idx < activeBeatIdx;
+                      const isCurr = idx === activeBeatIdx;
+                      return (
+                        <div
+                          key={beat.id}
+                          className={`timeline-pill__beat${isCurr ? ' is-active' : ''}${isDone ? ' is-completed' : ''}`}
+                          style={{ flexGrow: isCurr ? 1.55 : 1 }}
+                        >
+                          <span
+                            className="timeline-pill__fill"
+                            style={{ width: isDone || isCurr ? '100%' : '0%' }}
+                          />
+                          <span className="timeline-pill__gloss" aria-hidden="true" />
+                          <span className="timeline-pill__label">{beat.label}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* ─── ACT 3 (0.72 -> 1.00): Master v03 Morph 9:16 -> 4:5 -> 1:1 ─── */}
+          <motion.div
+            className="act-layer act3-layer"
+            style={{
+              opacity: act3Opacity,
+              y: act3Y,
+              pointerEvents: activeAct === 2 ? 'auto' : 'none',
+            }}
+            aria-hidden={activeAct !== 2}
+          >
+            <div className="act3-layout">
+              <div className="act3-stage-wrap hud-brackets">
+                <div className="video-stage-aura" aria-hidden="true" />
+                <div className="act3-meta-top">
+                  <span className="stage-meta-chip">
+                    v03 MASTER · {activeRatio.label} · {activeRatio.resolution}
+                  </span>
+                  <span className="stage-safe-status">
+                    {activeRatio.showTikTokUi ? '● Đang bật giả lập TikTok UI' : `✓ Tỷ lệ ${activeRatio.label} sạch`}
+                  </span>
+                </div>
+
+                {/* Smoothly morphing aspect frame (zero blur on video) */}
+                <div
+                  className="act3-stage-frame"
+                  data-ratio={activeRatio.ratioKey}
+                >
+                  <video
+                    ref={act3VideoRef}
+                    key={activeRatio.ratioKey}
+                    src={activeRatioMedia.videoUrl}
+                    poster={activeRatioMedia.posterUrl}
+                    muted
+                    playsInline
+                    loop
+                    preload="metadata"
+                    className="act3-stage-video"
+                  />
+
+                  {/* Auto TikTok UI Safe-Zone Overlay during 9:16 phase */}
+                  <div
+                    className={`tiktok-overlay${activeRatio.showTikTokUi ? ' is-visible' : ''}`}
+                    aria-hidden={!activeRatio.showTikTokUi}
+                  >
+                    <div className="tiktok-overlay__top">
+                      <span>Đang follow</span>
+                      <span className="tiktok-overlay__top-active">Dành cho bạn</span>
+                    </div>
+                    <div className="tiktok-overlay__body">
+                      <div className="tiktok-overlay__caption">
+                        <div className="tiktok-overlay__handle">@kingfoodmart.official</div>
+                        <div className="tiktok-overlay__desc">
+                          Đại tiệc cuối năm giảm đến 50% — Săn deal chỉ từ 9.9K! #Kingfoodmart
+                        </div>
+                        <div className="tiktok-overlay__music">
+                          <span>♪</span>
+                          <span>Nhạc gốc - Kingfoodmart Official</span>
+                        </div>
+                      </div>
+                      <div className="tiktok-overlay__rail">
+                        <div className="tiktok-rail-avatar">KFM</div>
+                        <div className="tiktok-rail-item"><span>♥</span><span>24.8K</span></div>
+                        <div className="tiktok-rail-item"><span>💬</span><span>412</span></div>
+                        <div className="tiktok-rail-item"><span>🔖</span><span>1.9K</span></div>
+                        <div className="tiktok-rail-item"><span>↗</span><span>856</span></div>
+                        <div className="tiktok-rail-disc" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Special 1:1 Auto Annotation */}
+                <div className={`act3-square-chip${activeRatio.highlightChip ? ' is-visible' : ''}`}>
+                  <span>{activeRatio.highlightChip || 'Tự ẩn giỏ hàng dưới, thu gọn banner để không cắt chữ'}</span>
+                </div>
+              </div>
+
+              <div className="act3-copy">
+                <div className="section-eyebrow type-mono-tag">
+                  <span>HỒI 03 // TỰ ĐỘNG CO GIÃN ĐA NỀN TẢNG</span>
+                </div>
+                <h2 className="rail-heading">
+                  1 bản gốc → Tự biến hình{' '}
+                  <span className="type-editorial-accent">9:16 → 4:5 → 1:1</span>
+                </h2>
+
+                <div className="act3-ratio-pills" aria-live="polite">
+                  {ACT3_RATIO_STAGES.map((stage, idx) => (
+                    <div
+                      key={stage.ratioKey}
+                      className={`act3-ratio-pill${idx === activeRatioIdx ? ' is-active' : ''}`}
+                      data-ratio-indicator={stage.ratioKey}
+                    >
+                      <span className="act3-ratio-pill__key">{stage.label}</span>
+                      <span className="act3-ratio-pill__sub">{stage.platform}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="act3-callout-card">
+                  <div className="act3-callout-card__title">{activeRatio.calloutTitle}</div>
+                  <p className="act3-callout-card__desc">{activeRatio.calloutNote}</p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* Fixed Bottom-Right Skip Pill inside the Sticky Frame */}
+        <button
+          type="button"
+          id="rail-skip-btn"
+          className="rail-skip-btn type-mono-tag"
+          onClick={onSkipToPlayground}
+        >
+          <span>Bỏ qua tới Trạm Thử Hook ↓</span>
+        </button>
+      </div>
+    </section>
+  );
+};
+
+========================================
+FILE: ./src/demo/kingfoodmart/components/ViewportResourceGate.tsx
+========================================
+
+import React, { useEffect, useRef, useState } from 'react';
+
+export interface ViewportResourceGateProps {
+  /** IntersectionObserver rootMargin (default '120% 0px' for smooth pre-mount ahead of scroll). */
+  rootMargin?: string;
+  /** Optional className for outer height-locking container. */
+  className?: string;
+  /** Optional id for anchor navigation. */
+  id?: string;
+  /** Fallback min-height before first measurement. */
+  initialMinHeight?: string;
+  /** Render prop receiving whether the section is within the active RAM/GPU budget window. */
+  children: (isActive: boolean) => React.ReactNode;
+}
+
+/**
+ * Releases off-screen <canvas> and pauses <video> without collapsing layout height:
+ * - Outer container holds `minHeight` locked to the last measured inner height.
+ * - ResizeObserver is attached strictly to the INNER wrapper so unmounting children
+ *   never zeroes out the height lock or opens blank whitespace gaps.
+ */
+export const ViewportResourceGate: React.FC<ViewportResourceGateProps> = ({
+  rootMargin = '120% 0px',
+  className,
+  id,
+  initialMinHeight,
+  children,
+}) => {
+  const outerRef = useRef<HTMLDivElement | null>(null);
+  const innerRef = useRef<HTMLDivElement | null>(null);
+  const [isActive, setIsActive] = useState(true);
+  const [lockedHeight, setLockedHeight] = useState<number | null>(null);
+
+  useEffect(() => {
+    const outer = outerRef.current;
+    if (!outer || typeof IntersectionObserver === 'undefined') return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        setIsActive(entry.isIntersecting);
+      },
+      { rootMargin, threshold: 0 }
+    );
+
+    io.observe(outer);
+    return () => io.disconnect();
+  }, [rootMargin]);
+
+  useEffect(() => {
+    if (!isActive) return;
+    const inner = innerRef.current;
+    if (!inner || typeof ResizeObserver === 'undefined') return;
+
+    const measure = () => {
+      const h = Math.round(inner.getBoundingClientRect().height);
+      if (h > 40) {
+        setLockedHeight((prev) => (prev !== h ? h : prev));
+      }
+    };
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(inner);
+    return () => ro.disconnect();
+  }, [isActive]);
+
+  const outerStyle: React.CSSProperties = {
+    minHeight: lockedHeight !== null ? `${lockedHeight}px` : initialMinHeight,
+    overflowX: 'clip',
+  };
+
+  return (
+    <div id={id} ref={outerRef} className={className} style={outerStyle}>
+      {isActive ? (
+        <div ref={innerRef} style={{ width: '100%', overflowX: 'clip' }}>
+          {children(true)}
+        </div>
+      ) : (
+        <div
+          aria-hidden="true"
+          style={{
+            width: '100%',
+            height: lockedHeight !== null ? `${lockedHeight}px` : initialMinHeight,
+          }}
+        />
+      )}
+    </div>
+  );
+};
+
+========================================
+FILE: ./src/demo/kingfoodmart/data.ts
+========================================
+
+/**
+ * Single Source of Truth (TypeScript) for Kingfoodmart Campaign Engine Demo — Chặng 2
+ * - Original 1080px faststart MP4s & f68 posters served from Cloudflare R2 CDN
+ * - Contiguous 90-frame RGBA WebP cart sequence served from ./cart_sequence/
+ * - Exact 4-stage Hook | Body | Proof | CTA beat boundaries (30fps)
+ */
+
+export type AspectRatioKey = '9:16' | '4:5' | '1:1';
+export type VariantId = 'v03' | 'v01' | 'v05' | 'v06' | 'v08' | 'v11';
+export type HookTheme = 'orange' | 'flash';
+
+export interface BeatSegment {
+  id: 'hook' | 'body' | 'proof' | 'cta';
+  label: string;
+  startSec: number;
+  endSec: number;
+}
+
+export interface MasterRatioConfig {
+  ratioKey: AspectRatioKey;
+  slug: string;
+  label: string;
+  platform: string;
+  resolution: string;
+  aspectCss: string;
+  videoUrl: string;
+  posterUrl: string;
+  supportsTikTokOverlay: boolean;
+  note: string;
+}
+
+export interface VariantConfig {
+  id: VariantId;
+  code: string;
+  isMaster: boolean;
+  groupId: string;
+  presetId: string;
+  hookLabel: string;
+  title: string;
+  shortDesc: string;
+  badge: string;
+  eyebrow: string;
+  subline: string;
+  tagSymbol: string;
+  theme: HookTheme;
+  durationSec: number;
+  videoUrl: string;
+  posterUrl: string;
+  supportsMultiRatio: boolean;
+  beats: BeatSegment[];
+}
+
+export interface VariantGroup {
+  id: string;
+  code: string;
+  title: string;
+  subtitle: string;
+  variantIds: VariantId[];
+}
+
+export interface HookQuickPreset {
+  id: string;
+  label: string;
+  variantId: VariantId;
+  eyebrow: string;
+  offer: string;
+  subline: string;
+  tagSymbol: string;
+  theme: HookTheme;
+}
+
+export interface LobbyItem {
+  id: string;
+  variantId: VariantId;
+  ratioKey: AspectRatioKey;
+  title: string;
+  tag: string;
+  badge: string;
+  videoUrl: string;
+  posterUrl: string;
+}
+
+export interface Act1Callout {
+  id: string;
+  code: string;
+  title: string;
+  desc: string;
+  range: [number, number];
+}
+
+export interface Act2HookStage {
+  id: string;
+  hookNumber: string;
+  shortTitle: string;
+  subtitle: string;
+  variantId: VariantId;
+  badge: string;
+  theme: HookTheme;
+  posterUrl: string;
+  videoUrl: string;
+  beatLabel: string;
+}
+
+export interface Act3RatioStage {
+  ratioKey: AspectRatioKey;
+  label: string;
+  platform: string;
+  resolution: string;
+  showTikTokUi: boolean;
+  calloutTitle: string;
+  calloutNote: string;
+  highlightChip?: string;
+}
+
+export const R2_BASE =
+  'https://pub-b61e4ba5294d47b594f0d427db0aa7b5.r2.dev/kingfoodmart-demo';
+
+export const BRAND_LOGO_URL = `${R2_BASE}/assets/kingfoodmart_logo_wide.png`;
+
+export const CART_SEQUENCE_FRAME_COUNT = 105;
+
+export const HOOK05_STORE_BG_URL = './assets/hook05_store_bg.webp';
+
+/** Single contiguous array — never split across phases to prevent flicker on scrub */
+export const CART_SEQUENCE_URLS: readonly string[] = Array.from(
+  { length: CART_SEQUENCE_FRAME_COUNT },
+  (_, idx) => `./cart_sequence/frame_${String(idx).padStart(3, '0')}.webp`
+);
+
+export const MASTER_RATIOS: Record<AspectRatioKey, MasterRatioConfig> = {
+  '9:16': {
+    ratioKey: '9:16',
+    slug: '9x16',
+    label: '9:16',
+    platform: 'TikTok / Reels',
+    resolution: '1080×1920',
+    aspectCss: '9 / 16',
+    videoUrl: `${R2_BASE}/videos/9x16/v03.mp4`,
+    posterUrl: `${R2_BASE}/posters/9x16/v03.jpg`,
+    supportsTikTokOverlay: true,
+    note: 'Khung dọc toàn màn hình, giữ trọn Safe-Zone né thanh nút TikTok/Reels.',
+  },
+  '4:5': {
+    ratioKey: '4:5',
+    slug: '4x5',
+    label: '4:5',
+    platform: 'FB / IG Feed',
+    resolution: '1080×1350',
+    aspectCss: '4 / 5',
+    videoUrl: `${R2_BASE}/videos/4x5/v03.mp4`,
+    posterUrl: `${R2_BASE}/posters/4x5/v03.jpg`,
+    supportsTikTokOverlay: false,
+    note: 'Tự căn lại bố cục tràn viền cho bảng tin Facebook/Instagram, không viền mờ 2 bên.',
+  },
+  '1:1': {
+    ratioKey: '1:1',
+    slug: '1x1',
+    label: '1:1',
+    platform: 'Square',
+    resolution: '1080×1080',
+    aspectCss: '1 / 1',
+    videoUrl: `${R2_BASE}/videos/1x1/v03.mp4`,
+    posterUrl: `${R2_BASE}/posters/1x1/v03.jpg`,
+    supportsTikTokOverlay: false,
+    note: 'Bố cục vuông sắc nét cho bài đăng đa kênh, giá và xe đẩy 3D tự co gọn cân đối.',
+  },
+};
+
+export const VARIANT_GROUPS: VariantGroup[] = [
+  {
+    id: 'deal-shock',
+    code: '01',
+    title: 'Giá & Deal sốc',
+    subtitle: 'Đánh thẳng tâm lý săn sale chớp nhoáng & mức giảm sâu',
+    variantIds: ['v01', 'v05'],
+  },
+  {
+    id: 'market-party',
+    code: '02',
+    title: 'Nhu cầu đi chợ / Tiệc cuối năm',
+    subtitle: 'Gợi giỏ hàng đầy ắp & không gian siêu thị quen thuộc',
+    variantIds: ['v03', 'v11', 'v08'],
+  },
+  {
+    id: 'gift-savings',
+    code: '03',
+    title: 'Mở quà & Tiết kiệm sâu',
+    subtitle: 'Kích thích tò mò mở hộp quà lì xì & con số tiết kiệm cụ thể',
+    variantIds: ['v06'],
+  },
+];
+
+export const VARIANTS: Record<VariantId, VariantConfig> = {
+  v03: {
+    id: 'v03',
+    code: 'v03',
+    isMaster: true,
+    groupId: 'market-party',
+    presetId: 'combo-save',
+    hookLabel: 'Master · 3 tỷ lệ',
+    title: 'Xe đẩy 3D Đại tiệc Combo -50%',
+    shortDesc: 'Phiên bản Master xuất đủ 3 tỷ lệ 9:16 · 4:5 · 1:1 từ cùng 1 dữ liệu gốc.',
+    badge: 'GIẢM 50%',
+    eyebrow: 'MÂM TIỆC 5 NGƯỜI',
+    subline: 'ĐỦ MÓN NGON · KHÔNG LO ĐẮT ĐỎ',
+    tagSymbol: '%',
+    theme: 'orange',
+    durationSec: 22,
+    videoUrl: `${R2_BASE}/videos/9x16/v03.mp4`,
+    posterUrl: `${R2_BASE}/posters/9x16/v03.jpg`,
+    supportsMultiRatio: true,
+    beats: [
+      { id: 'hook', label: 'Hook', startSec: 0, endSec: 3 },
+      { id: 'body', label: 'Body', startSec: 3, endSec: 13 },
+      { id: 'proof', label: 'Proof', startSec: 13, endSec: 18 },
+      { id: 'cta', label: 'CTA', startSec: 18, endSec: 22 },
+    ],
+  },
+  v01: {
+    id: 'v01',
+    code: 'v01',
+    isMaster: false,
+    groupId: 'deal-shock',
+    presetId: 'price-shock',
+    hookLabel: 'Hook 02 · Flash Sale',
+    title: 'Đồng hồ đếm ngược 3D Flash Sale 30/12',
+    shortDesc: 'Tạo cảm giác gấp rút với đồng hồ 3D đếm ngược, mở bán từ 9.9K.',
+    badge: 'TỪ 9.9K',
+    eyebrow: 'ĐI CHỢ TIỆC CUỐI NĂM',
+    subline: 'THỊT TƯƠI · RAU SẠCH · GIAO NHANH 2H',
+    tagSymbol: 'HOT',
+    theme: 'flash',
+    durationSec: 22,
+    videoUrl: `${R2_BASE}/videos/9x16/v01.mp4`,
+    posterUrl: `${R2_BASE}/posters/9x16/v01.jpg`,
+    supportsMultiRatio: false,
+    beats: [
+      { id: 'hook', label: 'Hook', startSec: 0, endSec: 3 },
+      { id: 'body', label: 'Body', startSec: 3, endSec: 12 },
+      { id: 'proof', label: 'Proof', startSec: 12, endSec: 17 },
+      { id: 'cta', label: 'CTA', startSec: 17, endSec: 22 },
+    ],
+  },
+  v05: {
+    id: 'v05',
+    code: 'v05',
+    isMaster: false,
+    groupId: 'deal-shock',
+    presetId: 'price-shock',
+    hookLabel: 'Hook 01 · Online',
+    title: 'Xe đẩy 3D nền #FFD2BB -50%',
+    shortDesc: 'Nền kem ấm thương hiệu KINGFOODMART, nổi bật mức giảm -50% & Freeship.',
+    badge: '-50%',
+    eyebrow: 'ĐẠI TIỆC CUỐI NĂM',
+    subline: 'GIẢM ĐẾN 50% · FREESHIP ONLINE',
+    tagSymbol: '%',
+    theme: 'orange',
+    durationSec: 26,
+    videoUrl: `${R2_BASE}/videos/9x16/v05.mp4`,
+    posterUrl: `${R2_BASE}/posters/9x16/v05.jpg`,
+    supportsMultiRatio: false,
+    beats: [
+      { id: 'hook', label: 'Hook', startSec: 0, endSec: 3 },
+      { id: 'body', label: 'Body', startSec: 3, endSec: 12 },
+      { id: 'proof', label: 'Proof', startSec: 12, endSec: 22 },
+      { id: 'cta', label: 'CTA', startSec: 22, endSec: 26 },
+    ],
+  },
+  v06: {
+    id: 'v06',
+    code: 'v06',
+    isMaster: false,
+    groupId: 'gift-savings',
+    presetId: 'gift-tet',
+    hookLabel: 'Hook 04 · Hộp quà',
+    title: 'Hộp quà 3D lớn + Hoa mai 46K',
+    shortDesc: 'Bung hộp quà 3D kèm bao lì xì -50% & hóa đơn tiết kiệm ngay 46.000đ.',
+    badge: 'DEAL HỜI',
+    eyebrow: 'TRÁI CÂY & QUÀ TẾT',
+    subline: 'CHUẨN TƯƠI NGON · SĂN NGAY HÔM NAY',
+    tagSymbol: '★',
+    theme: 'orange',
+    durationSec: 18,
+    videoUrl: `${R2_BASE}/videos/9x16/v06.mp4`,
+    posterUrl: `${R2_BASE}/posters/9x16/v06.jpg`,
+    supportsMultiRatio: false,
+    beats: [
+      { id: 'hook', label: 'Hook', startSec: 0, endSec: 4 },
+      { id: 'body', label: 'Body', startSec: 4, endSec: 9 },
+      { id: 'proof', label: 'Proof', startSec: 9, endSec: 14 },
+      { id: 'cta', label: 'CTA', startSec: 14, endSec: 18 },
+    ],
+  },
+  v08: {
+    id: 'v08',
+    code: 'v08',
+    isMaster: false,
+    groupId: 'market-party',
+    presetId: 'combo-save',
+    hookLabel: 'Hook 03 · Giỏ cam',
+    title: 'Giỏ xách cam + Mặt tiền siêu thị -40%',
+    shortDesc: 'Phối cảnh mặt tiền KINGFOODMART kèm giỏ cam 3D đầy món tiệc Cá Saba -40%.',
+    badge: '-40%',
+    eyebrow: 'MÓN NGON BÀN TIỆC · CÁ SABA',
+    subline: 'TIẾT KIỆM 46.000Đ · GIÁ SỐC 69K',
+    tagSymbol: '%',
+    theme: 'orange',
+    durationSec: 20,
+    videoUrl: `${R2_BASE}/videos/9x16/v08.mp4`,
+    posterUrl: `${R2_BASE}/posters/9x16/v08.jpg`,
+    supportsMultiRatio: false,
+    beats: [
+      { id: 'hook', label: 'Hook', startSec: 0, endSec: 4 },
+      { id: 'body', label: 'Body', startSec: 4, endSec: 10 },
+      { id: 'proof', label: 'Proof', startSec: 10, endSec: 16 },
+      { id: 'cta', label: 'CTA', startSec: 16, endSec: 20 },
+    ],
+  },
+  v11: {
+    id: 'v11',
+    code: 'v11',
+    isMaster: false,
+    groupId: 'market-party',
+    presetId: 'combo-save',
+    hookLabel: 'Hook 05 · Siêu thị',
+    title: 'Xe đẩy 3D + Mặt tiền kingfood.png -50%',
+    shortDesc: 'Nhấn nhận diện điểm bán KINGFOODMART kết hợp xe đẩy combo cuối năm -50%.',
+    badge: '-50%',
+    eyebrow: 'GIỎ HÀNG ĐẠI TIỆC',
+    subline: 'CHỐT ĐƠN HÔM NAY · ĐỦ ĐẦY MÓN',
+    tagSymbol: '%',
+    theme: 'orange',
+    durationSec: 22,
+    videoUrl: `${R2_BASE}/videos/9x16/v11.mp4`,
+    posterUrl: `${R2_BASE}/posters/9x16/v11.jpg`,
+    supportsMultiRatio: false,
+    beats: [
+      { id: 'hook', label: 'Hook', startSec: 0, endSec: 3 },
+      { id: 'body', label: 'Body', startSec: 3, endSec: 13 },
+      { id: 'proof', label: 'Proof', startSec: 13, endSec: 18 },
+      { id: 'cta', label: 'CTA', startSec: 18, endSec: 22 },
+    ],
+  },
+};
+
+export const HOOK_QUICK_PRESETS: HookQuickPreset[] = [
+  {
+    id: 'price-shock',
+    label: 'Giá sốc',
+    variantId: 'v01',
+    eyebrow: 'ĐI CHỢ TIỆC CUỐI NĂM',
+    offer: 'TỪ 9.9K',
+    subline: 'THỊT TƯƠI · RAU SẠCH · GIAO NHANH 2H',
+    tagSymbol: 'HOT',
+    theme: 'flash',
+  },
+  {
+    id: 'combo-save',
+    label: 'Combo tiết kiệm',
+    variantId: 'v03',
+    eyebrow: 'MÂM TIỆC 5 NGƯỜI',
+    offer: 'GIẢM 50%',
+    subline: 'ĐỦ MÓN NGON · KHÔNG LO ĐẮT ĐỎ',
+    tagSymbol: '%',
+    theme: 'orange',
+  },
+  {
+    id: 'gift-tet',
+    label: 'Biếu tặng',
+    variantId: 'v06',
+    eyebrow: 'TRÁI CÂY & QUÀ TẾT',
+    offer: 'DEAL HỜI',
+    subline: 'CHUẨN TƯƠI NGON · SĂN NGAY HÔM NAY',
+    tagSymbol: '★',
+    theme: 'orange',
+  },
+];
+
+/**
+ * 8 finished outputs shown across the 12-slot CSS 3D cylinder lobby
+ * (v03 Master in 9:16, 4:5, 1:1 + 5 Replica variants v01, v05, v06, v08, v11).
+ */
+export const LOBBY_ITEMS: LobbyItem[] = [
+  {
+    id: 'lobby-v03-9x16',
+    variantId: 'v03',
+    ratioKey: '9:16',
+    title: 'Xe đẩy 3D Đại tiệc Combo -50%',
+    tag: 'MASTER · 9:16',
+    badge: 'GIẢM 50%',
+    videoUrl: MASTER_RATIOS['9:16'].videoUrl,
+    posterUrl: MASTER_RATIOS['9:16'].posterUrl,
+  },
+  {
+    id: 'lobby-v01-9x16',
+    variantId: 'v01',
+    ratioKey: '9:16',
+    title: 'Đồng hồ LED 3D Flash Sale 30/12',
+    tag: 'V01 · HOOK 02',
+    badge: 'TỪ 9.9K',
+    videoUrl: VARIANTS.v01.videoUrl,
+    posterUrl: VARIANTS.v01.posterUrl,
+  },
+  {
+    id: 'lobby-v05-9x16',
+    variantId: 'v05',
+    ratioKey: '9:16',
+    title: 'Xe đẩy 3D nền kem #FFD2BB',
+    tag: 'V05 · HOOK 01',
+    badge: '-50%',
+    videoUrl: VARIANTS.v05.videoUrl,
+    posterUrl: VARIANTS.v05.posterUrl,
+  },
+  {
+    id: 'lobby-v03-4x5',
+    variantId: 'v03',
+    ratioKey: '4:5',
+    title: 'Master v03 · Bảng tin FB / IG',
+    tag: 'MASTER · 4:5',
+    badge: '4:5 FEED',
+    videoUrl: MASTER_RATIOS['4:5'].videoUrl,
+    posterUrl: MASTER_RATIOS['4:5'].posterUrl,
+  },
+  {
+    id: 'lobby-v06-9x16',
+    variantId: 'v06',
+    ratioKey: '9:16',
+    title: 'Hộp quà 3D lớn + Hoa mai 46K',
+    tag: 'V06 · HOOK 04',
+    badge: 'DEAL HỜI',
+    videoUrl: VARIANTS.v06.videoUrl,
+    posterUrl: VARIANTS.v06.posterUrl,
+  },
+  {
+    id: 'lobby-v08-9x16',
+    variantId: 'v08',
+    ratioKey: '9:16',
+    title: 'Giỏ xách cam + Mặt tiền -40%',
+    tag: 'V08 · HOOK 03',
+    badge: '-40%',
+    videoUrl: VARIANTS.v08.videoUrl,
+    posterUrl: VARIANTS.v08.posterUrl,
+  },
+  {
+    id: 'lobby-v03-1x1',
+    variantId: 'v03',
+    ratioKey: '1:1',
+    title: 'Master v03 · Khung vuông đa kênh',
+    tag: 'MASTER · 1:1',
+    badge: '1:1 SQUARE',
+    videoUrl: MASTER_RATIOS['1:1'].videoUrl,
+    posterUrl: MASTER_RATIOS['1:1'].posterUrl,
+  },
+  {
+    id: 'lobby-v11-9x16',
+    variantId: 'v11',
+    ratioKey: '9:16',
+    title: 'Xe đẩy 3D + Mặt tiền siêu thị',
+    tag: 'V11 · HOOK 05',
+    badge: '-50%',
+    videoUrl: VARIANTS.v11.videoUrl,
+    posterUrl: VARIANTS.v11.posterUrl,
+  },
+];
+
+export const ACT1_CALLOUTS: Act1Callout[] = [
+  {
+    id: 'header-banner',
+    code: '01',
+    title: '01. Nền siêu thị & Banner -50%',
+    desc: 'Nền kingfood.png zoom parallax kết hợp header KINGFOODMART, lồng đèn DEAL và cụm banner đa tầng GIỎ HÀNG ĐẠI TIỆC -50% đập vào.',
+    range: [0.0, 0.14],
+  },
+  {
+    id: 'cart-drops',
+    code: '02',
+    title: '02. Xe đẩy 3D & 7 món hàng rơi',
+    desc: '7 sản phẩm tách nền sạch (CART_LAYOUT_B) rơi nối tiếp vào giỏ hàng xe đẩy 3D trước khi hộp quà hạ xuống.',
+    range: [0.14, 0.28],
+  },
+  {
+    id: 'gift-firework-bill',
+    code: '03',
+    title: '03. Mở quà, pháo hoa & hóa đơn',
+    desc: 'Hộp quà bật nắp lộ logo KINGFOODMART cùng 4 bao lì xì -50%, pháo hoa 2D/confetti bung sáng và tờ bill COMBO ĐẠI TIỆC trượt lên.',
+    range: [0.28, 0.42],
+  },
+];
+
+export const ACT2_HOOK_STAGES: Act2HookStage[] = [
+  {
+    id: 'hook-01',
+    hookNumber: 'HOOK 01',
+    shortTitle: 'Xe đẩy nền kem',
+    subtitle: 'v05 · Nền #FFD2BB · Freeship Online',
+    variantId: 'v05',
+    badge: '-50%',
+    theme: 'orange',
+    posterUrl: VARIANTS.v05.posterUrl,
+    videoUrl: VARIANTS.v05.videoUrl,
+    beatLabel: 'Hook · 0–3S',
+  },
+  {
+    id: 'hook-02',
+    hookNumber: 'HOOK 02',
+    shortTitle: 'Đồng hồ LED 30/12',
+    subtitle: 'v01 · Flash Sale 00:00 · Mở bán 9.9K',
+    variantId: 'v01',
+    badge: 'TỪ 9.9K',
+    theme: 'flash',
+    posterUrl: VARIANTS.v01.posterUrl,
+    videoUrl: VARIANTS.v01.videoUrl,
+    beatLabel: 'Hook → Body',
+  },
+  {
+    id: 'hook-03',
+    hookNumber: 'HOOK 03',
+    shortTitle: 'Giỏ cam siêu thị',
+    subtitle: 'v08 · Cá Saba Nauy · Tiết kiệm 46K',
+    variantId: 'v08',
+    badge: '-40%',
+    theme: 'orange',
+    posterUrl: VARIANTS.v08.posterUrl,
+    videoUrl: VARIANTS.v08.videoUrl,
+    beatLabel: 'Body · 3–12S',
+  },
+  {
+    id: 'hook-04',
+    hookNumber: 'HOOK 04',
+    shortTitle: 'Hộp quà hoa mai',
+    subtitle: 'v06 · Bung hộp quà 3D · Bao lì xì',
+    variantId: 'v06',
+    badge: 'DEAL HỜI',
+    theme: 'orange',
+    posterUrl: VARIANTS.v06.posterUrl,
+    videoUrl: VARIANTS.v06.videoUrl,
+    beatLabel: 'Proof · 12–18S',
+  },
+  {
+    id: 'hook-05',
+    hookNumber: 'HOOK 05',
+    shortTitle: 'Xe đẩy siêu thị',
+    subtitle: 'v11 · Mặt tiền điểm bán · Combo Tết',
+    variantId: 'v11',
+    badge: '-50%',
+    theme: 'orange',
+    posterUrl: VARIANTS.v11.posterUrl,
+    videoUrl: VARIANTS.v11.videoUrl,
+    beatLabel: 'CTA · 18–22S',
+  },
+];
+
+export const ACT3_RATIO_STAGES: Act3RatioStage[] = [
+  {
+    ratioKey: '9:16',
+    label: '9:16',
+    platform: 'TikTok / Reels',
+    resolution: '1080×1920',
+    showTikTokUi: true,
+    calloutTitle: 'Khung dọc + Kiểm chứng Safe-Zone TikTok',
+    calloutNote: 'Lớp phủ giả lập nút Tim / Bình luận / Mô tả tự động bật để chứng minh bảng giá và tiêu đề nằm gọn trong vùng an toàn.',
+  },
+  {
+    ratioKey: '4:5',
+    label: '4:5',
+    platform: 'FB / IG Feed',
+    resolution: '1080×1350',
+    showTikTokUi: false,
+    calloutTitle: 'Tự tái bố cục tràn viền cho bảng tin',
+    calloutNote: 'Không cắt mất đầu chữ, không chèn 2 dải mờ xấu 2 bên — giữ nguyên tỷ lệ sắc nét cho Facebook & Instagram Feed.',
+  },
+  {
+    ratioKey: '1:1',
+    label: '1:1',
+    platform: 'Square Đa Kênh',
+    resolution: '1080×1080',
+    showTikTokUi: false,
+    calloutTitle: 'Khung vuông cân đối từng lớp 3D',
+    calloutNote: 'Hệ thống tự co biên và khóa khoảng thở an toàn để hiển thị sạch trên mọi ô vuông quảng cáo.',
+    highlightChip: 'Tự ẩn giỏ hàng dưới, thu gọn banner để không cắt chữ',
+  },
+];
+
+export const TIMELINE_BEATS_META: Array<{ id: 'hook' | 'body' | 'proof' | 'cta'; label: string; desc: string }> = [
+  { id: 'hook', label: 'Hook', desc: '0–3s mở đầu giữ chân' },
+  { id: 'body', label: 'Body', desc: 'Trình bày món ngon & deal' },
+  { id: 'proof', label: 'Proof', desc: 'Chứng minh mức tiết kiệm' },
+  { id: 'cta', label: 'CTA', desc: 'Kêu gọi đặt đơn ngay' },
+];
+
+========================================
+FILE: ./src/demo/kingfoodmart/main.tsx
+========================================
+
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { KingfoodmartDemoApp } from './KingfoodmartDemoApp';
+
+const container = document.getElementById('root');
+if (container) {
+  createRoot(container).render(
+    <React.StrictMode>
+      <KingfoodmartDemoApp />
+    </React.StrictMode>
+  );
+}

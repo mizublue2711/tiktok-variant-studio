@@ -2,10 +2,15 @@ tiktok-variant-studio/
 ├── docs/
 │   └── walkthough/
 │       ├── Walkthrough — Bao Lì Xì -50% 3D & Logo KINGFOODmart trên Nắp Hộp Quà.pdf
+│       ├── Walkthrough — Chặng 2- Sảnh Rạp 3D (CinemaCylinderLobby) & Hành Trình Scrollytelling (AlphaSequenceCanvas).pdf
 │       ├── Walkthrough — Fix Tràn Giỏ Hàng 3D, Cắt Mép 1-1, Điện Thoại CTA & qa_overlap_probe.mjs.pdf
+│       ├── Walkthrough — Full-Screen Sảnh Rạp 3D & 100% Layer Hook 05 (KFM-Hook-05) cho Hồi Roll 1.pdf
+│       ├── Walkthrough — Kingfoodmart Campaign Engine Landing Page Demo.pdf
 │       ├── Walkthrough — Lượt 1- Bộ Lego Icon Năm Mới & Giỏ Hàng 3D Nhô Nửa (9-16).pdf
 │       ├── Walkthrough — Lượt 2- CTA Điện Thoại 3D, Menu Năm Mới & Xuất Trọn Bộ Master + 5 Replica.pdf
 │       ├── Walkthrough — Tắt Menu Thạch, Đổi Transition Lỗi & qa_overlap_probe.mjs.pdf
+│       ├── Walkthrough — Tinh chỉnh Nội dung & Nâng cấp UX Landing Page Demo Kingfoodmart.pdf
+│       ├── Walkthrough- Ánh xạ cố định Hook cho từng Variant (variantHookMap).pdf
 │       ├── Walkthrough- Bản Sắc Riêng cho 5 Hook (kingfoodmart_dai_tiec).pdf
 │       ├── Walkthrough- Bộ Lego Banner Đa Tầng & Motion Controller Độc Lập (Giai đoạn 1 & 2).pdf
 │       ├── Walkthrough- Giai đoạn 3 — Lắp PromoKineticBanner vào Hook 3D & Đồng bộ Body : Proof.pdf
@@ -26,16 +31,23 @@ tiktok-variant-studio/
 │   ├── src_engine.txt
 │   └── src_lego.txt
 ├── scripts/
+│   ├── build_demo.mjs
 │   ├── cutout_kfm_products.py
+│   ├── export_cart_sequence.mjs
 │   ├── fetch_clean_kfm_products.py
 │   ├── generate_repo_tree.py
 │   ├── ingest_campaign.mjs
 │   ├── new_campaign.mjs
+│   ├── prepare_demo_media.mjs
 │   ├── qa_overlap_probe.mjs
 │   ├── qa_safezone_probe.mjs
 │   ├── render_variants.mjs
+│   ├── serve_demo.mjs
 │   ├── swap_hook.mjs
-│   └── validate_variants.ts
+│   ├── upload_demo_to_r2.mjs
+│   ├── validate_variants.ts
+│   └── verify_demo_page.mjs
+├── .gitignore
 ├── package-lock.json
 ├── package.json
 └── TREE.txt

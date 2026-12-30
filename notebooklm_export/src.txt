@@ -34,6 +34,8 @@ import {
   Hook03Giam40CaSaba,
   Hook04TietKiem46K,
   Hook05DaiTiecCombo,
+  Hook05AlphaForeground,
+  Hook05StoreBackgroundStill,
 } from './campaigns/kingfoodmart_dai_tiec/HookClips';
 import {
   Body01TiecNgonDuMon,
@@ -51,6 +53,7 @@ import {
   Cta02FreeshipSieuThi,
 } from './campaigns/kingfoodmart_dai_tiec/CtaClips';
 import { BannerLegoTestScene } from './lego/banner/BannerLegoTestScene';
+import { CartAlphaSequence } from './campaigns/kingfoodmart_dai_tiec/CartAlphaSequence';
 
 const RAW_PRESETS = [
   v01Preset,
@@ -273,6 +276,30 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
         />
+        <Composition
+          id="KFM-CartAlphaSequence"
+          component={CartAlphaSequence}
+          durationInFrames={90}
+          fps={30}
+          width={720}
+          height={1280}
+        />
+        <Composition
+          id="KFM-Hook05-AlphaForeground"
+          component={Hook05AlphaForeground}
+          durationInFrames={105}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
+        <Composition
+          id="KFM-Hook05-StoreBg"
+          component={Hook05StoreBackgroundStill}
+          durationInFrames={1}
+          fps={30}
+          width={1080}
+          height={1920}
+        />
       </Folder>
 
       {/* Banner Lego & Ratio Crop verification compositions */}
@@ -328,6 +355,22 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="KFM-Hook-01-1x1"
           component={Hook01OnlineFreeship}
+          durationInFrames={105}
+          fps={30}
+          width={1080}
+          height={1080}
+        />
+        <Composition
+          id="KFM-Hook-05-4x5"
+          component={Hook05DaiTiecCombo}
+          durationInFrames={105}
+          fps={30}
+          width={1080}
+          height={1350}
+        />
+        <Composition
+          id="KFM-Hook-05-1x1"
+          component={Hook05DaiTiecCombo}
           durationInFrames={105}
           fps={30}
           width={1080}

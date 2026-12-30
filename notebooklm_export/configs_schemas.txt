@@ -121,6 +121,7 @@ export const CampaignConfigSchema = z.object({
   beatSubtitles: BeatSubtitlesSchema.optional(),
   beatOverrides: z.record(z.string(), BeatOverridesSchema).optional(),
   hooksBank: HooksBankSchema.optional(),
+  variantHookMap: z.record(z.string(), z.string().min(1)).optional(),
   uiOverlays: UiOverlaysSchema.optional(),
 });
 
