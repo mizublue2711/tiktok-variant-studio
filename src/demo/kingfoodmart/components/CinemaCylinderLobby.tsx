@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import type { AspectRatioKey, LobbyItem, VariantId } from '../data';
+import { useDemoLocale } from '../i18n/context';
 
 export interface CinemaCylinderLobbyProps {
   items: readonly LobbyItem[];
@@ -18,6 +19,7 @@ export const CinemaCylinderLobby: React.FC<CinemaCylinderLobbyProps> = ({
   reducedMotion,
   onWatchFullClip,
 }) => {
+  const { t } = useDemoLocale();
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const slotRefs = useRef<Array<HTMLDivElement | null>>([]);
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
@@ -134,38 +136,38 @@ export const CinemaCylinderLobby: React.FC<CinemaCylinderLobbyProps> = ({
     }
   };
 
+  const spotlightCopy = t.lobby.items[spotlightItem.id] ?? {
+    title: spotlightItem.title,
+    tag: spotlightItem.tag,
+    badge: spotlightItem.badge,
+  };
+
   return (
     <section
       id="hero"
       className="lobby-section"
-      aria-label="Sảnh Rạp Trình Chiếu 3D Kingfoodmart"
+      aria-label={t.lobby.ariaLabel}
     >
       {/* Top Compact Editorial Header */}
       <div className="layout-shell lobby-header">
         <div className="lobby-badge type-mono-tag">
           <span className="ac-rec-dot" aria-hidden="true" />
-          <span>DEMO THỰC CHIẾN · {spotlightItem.tag}</span>
+          <span>{t.lobby.badgePrefix} · {spotlightCopy.tag}</span>
         </div>
 
         <h1 className="lobby-title">
-          Từ 1 dữ liệu gốc →{' '}
-          <span className="type-editorial-accent">11 biến thể Video</span> &amp;{' '}
-          <span className="type-editorial-italic">3 tỷ lệ đa kênh.</span>
+          {t.lobby.titlePrefix}{' '}
+          <span className="type-editorial-accent">{t.lobby.titleAccent}</span> {t.lobby.titleJoin}{' '}
+          <span className="type-editorial-italic">{t.lobby.titleItalic}</span>
         </h1>
 
         <div className="lobby-metrics" role="list">
-          <div className="lobby-metric" role="listitem">
-            <span className="lobby-metric__val">11</span>
-            <span className="lobby-metric__label">Biến thể Video</span>
-          </div>
-          <div className="lobby-metric" role="listitem">
-            <span className="lobby-metric__val">3</span>
-            <span className="lobby-metric__label">Tỷ lệ Đa nền tảng</span>
-          </div>
-          <div className="lobby-metric" role="listitem">
-            <span className="lobby-metric__val">5 – 10</span>
-            <span className="lobby-metric__label">Phút / Bản</span>
-          </div>
+          {t.lobby.metrics.map((metric) => (
+            <div key={metric.label} className="lobby-metric" role="listitem">
+              <span className="lobby-metric__val">{metric.val}</span>
+              <span className="lobby-metric__label">{metric.label}</span>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -179,6 +181,11 @@ export const CinemaCylinderLobby: React.FC<CinemaCylinderLobbyProps> = ({
           >
             {cylinderItems.map((item, idx) => {
               const isHovered = hoveredIdx === idx;
+              const itemCopy = t.lobby.items[item.id] ?? {
+                title: item.title,
+                tag: item.tag,
+                badge: item.badge,
+              };
               return (
                 <div
                   key={`${item.id}-${idx}`}
@@ -190,7 +197,7 @@ export const CinemaCylinderLobby: React.FC<CinemaCylinderLobbyProps> = ({
                   <button
                     type="button"
                     className={`cylinder-card${isHovered ? ' is-hovered' : ''}`}
-                    aria-label={`${item.title} — Xem trọn clip`}
+                    aria-label={`${itemCopy.title} — ${t.lobby.cardAriaSuffix}`}
                     data-variant-id={item.variantId}
                     data-ratio={item.ratioKey}
                     onMouseEnter={() => handleCardEnter(idx, item)}
@@ -218,15 +225,15 @@ export const CinemaCylinderLobby: React.FC<CinemaCylinderLobbyProps> = ({
 
                     {/* Corner micro tag visible passively */}
                     <div className="cylinder-card__corner">
-                      <span>{item.tag}</span>
+                      <span>{itemCopy.tag}</span>
                     </div>
 
                     {/* Hover / Touch / Focus Pause Overlay */}
                     <div className={`cylinder-card__overlay${isHovered ? ' is-visible' : ''}`}>
-                      <div className="cylinder-card__badge">{item.badge}</div>
+                      <div className="cylinder-card__badge">{itemCopy.badge}</div>
                       <div className="cylinder-card__info">
-                        <div className="cylinder-card__title">{item.title}</div>
-                        <span className="cylinder-card__cta">▶ Xem trọn clip</span>
+                        <div className="cylinder-card__title">{itemCopy.title}</div>
+                        <span className="cylinder-card__cta">{t.lobby.cardCta}</span>
                       </div>
                     </div>
                   </button>
@@ -251,10 +258,10 @@ export const CinemaCylinderLobby: React.FC<CinemaCylinderLobbyProps> = ({
       <div className="layout-shell lobby-footer">
         <a href="#scrollytelling" className="lobby-scroll-cue">
           <span className="lobby-scroll-cue__line" aria-hidden="true" />
-          <span className="type-mono-tag">Cuộn xuống để xem hành trình đóng gói tự động ↓</span>
+          <span className="type-mono-tag">{t.lobby.scrollCue}</span>
         </a>
         <a href="#playground" className="lobby-skip-inline type-mono-tag">
-          Tới thẳng Trạm Thử Hook ↗
+          {t.lobby.skipInline}
         </a>
       </div>
     </section>

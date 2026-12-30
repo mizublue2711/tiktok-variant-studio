@@ -8,6 +8,7 @@ import {
   type HookTheme,
   type VariantId,
 } from '../data';
+import { useDemoLocale } from '../i18n/context';
 
 export interface PlaygroundRequest {
   variantId: VariantId;
@@ -18,6 +19,7 @@ export interface PlaygroundRequest {
 
 export interface PlaygroundSectionProps {
   request: PlaygroundRequest | null;
+  reducedMotion?: boolean;
 }
 
 const JELLY_SPRING = {
@@ -72,11 +74,18 @@ const MOBILE_VARIANT_CHIPS: ReadonlyArray<{ id: VariantId; label: string }> = [
   { id: 'v11', label: 'v11 · Siêu thị' },
 ];
 
-export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request }) => {
+export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({
+  request,
+  reducedMotion = false,
+}) => {
+  const { t } = useDemoLocale();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const stageRecessRef = useRef<HTMLDivElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const mobileStripRef = useRef<HTMLDivElement | null>(null);
+  const stage1Ref = useRef<HTMLDivElement | null>(null);
+  const stage2Ref = useRef<HTMLDivElement | null>(null);
+  const stage3Ref = useRef<HTMLDivElement | null>(null);
   const scrubberFillRef = useRef<HTMLDivElement | null>(null);
   const scrubberThumbRef = useRef<HTMLDivElement | null>(null);
   const scrubberTrackRef = useRef<HTMLDivElement | null>(null);
@@ -90,9 +99,13 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
   const isInViewRef = useRef<boolean>(false);
   const userPausedRef = useRef<boolean>(false);
   const draggingRef = useRef<boolean>(false);
+  const isManualOverrideRef = useRef<boolean>(false);
+  const activeScrollStageRef = useRef<1 | 2 | 3 | null>(null);
   const audioHintTimerRef = useRef<number | null>(null);
   const copyHookTimerRef = useRef<number | null>(null);
   const stageFlashTimerRef = useRef<number | null>(null);
+
+  const [isManualOverride, setIsManualOverride] = useState<boolean>(false);
 
   const [activeVariantId, setActiveVariantId] = useState<VariantId>('v03');
   const [activeRatio, setActiveRatio] = useState<AspectRatioKey>('9:16');
@@ -115,19 +128,21 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
   const [copiedBrief, setCopiedBrief] = useState<boolean>(false);
 
   const activeVariant = VARIANTS[activeVariantId];
+  const activeVariantCopy = t.playground.variants[activeVariantId];
+  const activeRatioCopy = t.playground.ratios[activeRatio];
   const currentMedia =
     activeVariant.supportsMultiRatio && MASTER_RATIOS[activeRatio]
       ? {
           videoUrl: MASTER_RATIOS[activeRatio].videoUrl,
           posterUrl: MASTER_RATIOS[activeRatio].posterUrl,
           resolution: MASTER_RATIOS[activeRatio].resolution,
-          note: MASTER_RATIOS[activeRatio].note,
+          note: activeRatioCopy.note,
         }
       : {
           videoUrl: activeVariant.videoUrl,
           posterUrl: activeVariant.posterUrl,
           resolution: '1080×1920',
-          note: `${activeVariant.code.toUpperCase()} (${activeVariant.hookLabel}) — ${activeVariant.shortDesc}`,
+          note: `${activeVariant.code.toUpperCase()} (${activeVariantCopy.hookLabel}) — ${activeVariantCopy.shortDesc}`,
         };
 
   const showOverlay = tiktokOverlayOn && activeRatio === '9:16';
@@ -167,12 +182,26 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
     [activeVariant.durationSec, safePlay]
   );
 
+  const lockManualOverride = useCallback(() => {
+    if (!isManualOverrideRef.current) {
+      isManualOverrideRef.current = true;
+      setIsManualOverride(true);
+    }
+  }, []);
+
+  const resumeScrollSync = useCallback(() => {
+    isManualOverrideRef.current = false;
+    activeScrollStageRef.current = null;
+    setIsManualOverride(false);
+  }, []);
+
   // Sync imperative jump request from CinemaCylinderLobby or ScrollytellingRail
   useEffect(() => {
     if (!request) return;
     const targetVariant = VARIANTS[request.variantId];
     if (!targetVariant) return;
 
+    lockManualOverride();
     setActiveVariantId(request.variantId);
     setActiveRatio(targetVariant.supportsMultiRatio ? request.ratioKey : '9:16');
     if (request.ratioKey !== '9:16' && targetVariant.supportsMultiRatio) {
@@ -319,7 +348,78 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
     return () => window.cancelAnimationFrame(rafId);
   }, [activeVariant, loopHookOnly]);
 
+  // Desktop scroll-driven auto-preview ("Roll tự diễn, Bấm là khóa")
+  useEffect(() => {
+    if (reducedMotion || typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+    const mq = window.matchMedia('(min-width: 1025px)');
+    let io: IntersectionObserver | null = null;
+
+    const applyStage = (stage: 1 | 2 | 3) => {
+      if (isManualOverrideRef.current || activeScrollStageRef.current === stage) return;
+      activeScrollStageRef.current = stage;
+      if (stage === 1) {
+        setActiveVariantId('v03');
+        setActiveRatio('9:16');
+        setTiktokOverlayOn(false);
+      } else if (stage === 2) {
+        setActiveVariantId('v06');
+        setActiveRatio('9:16');
+        setTiktokOverlayOn(true);
+      } else {
+        setActiveVariantId('v03');
+        setActiveRatio('4:5');
+        setTiktokOverlayOn(false);
+        setActivePresetId('combo-save');
+      }
+    };
+
+    const setup = () => {
+      io?.disconnect();
+      io = null;
+      if (!mq.matches) return;
+
+      const stageNodes: Array<{ el: HTMLDivElement | null; stage: 1 | 2 | 3 }> = [
+        { el: stage1Ref.current, stage: 1 },
+        { el: stage2Ref.current, stage: 2 },
+        { el: stage3Ref.current, stage: 3 },
+      ];
+
+      io = new IntersectionObserver(
+        (entries) => {
+          if (isManualOverrideRef.current) return;
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const match = stageNodes.find((item) => item.el === entry.target);
+            if (match) applyStage(match.stage);
+          }
+        },
+        { rootMargin: '-35% 0px -35% 0px', threshold: 0.05 }
+      );
+
+      stageNodes.forEach(({ el }) => {
+        if (el) io?.observe(el);
+      });
+    };
+
+    setup();
+    if (typeof mq.addEventListener === 'function') {
+      mq.addEventListener('change', setup);
+      return () => {
+        mq.removeEventListener('change', setup);
+        io?.disconnect();
+      };
+    }
+    mq.addListener(setup);
+    return () => {
+      mq.removeListener(setup);
+      io?.disconnect();
+    };
+  }, [reducedMotion]);
+
   const handleSelectRatio = (ratio: AspectRatioKey) => {
+    lockManualOverride();
     setActiveRatio(ratio);
     if (ratio !== '9:16') {
       setActiveVariantId('v03');
@@ -362,6 +462,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
     syncPlayground = true,
     autoScrollIfHidden = syncPlayground
   ) => {
+    lockManualOverride();
     const v = VARIANTS[vId];
     setActiveVariantId(vId);
     if (!v.supportsMultiRatio && activeRatio !== '9:16') {
@@ -398,6 +499,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
   };
 
   const handleToggleTikTok = () => {
+    lockManualOverride();
     if (activeRatio !== '9:16') {
       setActiveRatio('9:16');
       setTiktokOverlayOn(true);
@@ -407,6 +509,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
   };
 
   const handleToggleMute = () => {
+    lockManualOverride();
     const next = !isMuted;
     setIsMuted(next);
     if (!next) {
@@ -419,6 +522,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
   };
 
   const handleTogglePlayPause = () => {
+    lockManualOverride();
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
@@ -444,14 +548,18 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
     seekVideo(ratio * dur, false);
   };
 
-  const cleanTitle = (customTitle || 'MÂM TIỆC 5 NGƯỜI').trim();
-  const cleanOffer = (customOffer || 'GIẢM 50%').trim();
+  const cleanTitle = (customTitle || t.playground.previewFallbackTitle).trim();
+  const cleanOffer = (customOffer || t.playground.previewFallbackOffer).trim();
   const activePreset = HOOK_QUICK_PRESETS.find((p) => p.id === activePresetId);
+  const activePresetLabel = activePreset
+    ? t.playground.presets[activePreset.id as 'price-shock' | 'combo-save' | 'gift-tet'].label
+    : t.playground.briefCustomLabel;
 
   const handleCopyHook = async () => {
+    lockManualOverride();
     const payload = {
-      brand: 'KINGFOODMART',
-      preset: activePreset ? activePreset.label : 'Tùy chỉnh',
+      brand: 'Kingfoodmart',
+      preset: activePresetLabel,
       baseVariant: activeVariant.code,
       hookTitle: cleanTitle,
       offerBadge: cleanOffer,
@@ -467,7 +575,13 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
   };
 
   const handleCopyBrief = async () => {
-    const text = `Yêu cầu test KINGFOODMART Campaign Engine — Mẫu ${activeVariant.code.toUpperCase()} (${activePreset ? activePreset.label : 'Tùy chỉnh'}) | Tiêu đề Hook: "${cleanTitle}" | Mức giảm: "${cleanOffer}" | Dòng phụ: "${customSubline}" | Tỷ lệ: 9:16, 4:5, 1:1`;
+    const text = t.playground.briefClipboardText({
+      code: activeVariant.code,
+      presetLabel: activePresetLabel,
+      title: cleanTitle,
+      offer: cleanOffer,
+      subline: customSubline,
+    });
     try {
       await navigator.clipboard.writeText(text);
     } catch {}
@@ -476,21 +590,25 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
   };
 
   return (
-    <section id="playground" className="section-band">
+    <section
+      id="playground"
+      className="section-band"
+      data-manual-override={isManualOverride ? 'true' : 'false'}
+    >
       <div className="layout-shell">
         <div className="section-header">
           <div>
             <div className="section-eyebrow type-mono-tag">
-              <span>02 // TRẠM XEM TRỌN CLIP &amp; THỬ ĐỔI HOOK</span>
+              <span>{t.playground.eyebrow}</span>
             </div>
             <h2 className="section-title">
-              Đổi tỷ lệ đa kênh &amp;{' '}
-              <span className="type-editorial-accent">thử đổi Hook 3 giây đầu</span>{' '}
-              ngay trên trình duyệt
+              {t.playground.titlePrefix}{' '}
+              <span className="type-editorial-accent">{t.playground.titleAccent}</span>{' '}
+              {t.playground.titleSuffix}
             </h2>
           </div>
           <p className="section-lead">
-            Dừng cuộn tại đây để xem trọn từng biến thể, bật/tắt tiếng, hoặc chủ động chọn 3 nút Hook mẫu / gõ tiêu đề riêng của chiến dịch.
+            {t.playground.lead}
           </p>
         </div>
 
@@ -498,9 +616,10 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
           {/* CỤM A: FULL CLIP PLAYER */}
           <div className="theater-col">
             <div className="ratio-toolbar">
-              <div className="ratio-tabs" role="tablist" aria-label="Chọn tỷ lệ khung hình Master v03">
+              <div className="ratio-tabs" role="tablist" aria-label={t.playground.ratioTablistAria}>
                 {(['9:16', '4:5', '1:1'] as AspectRatioKey[]).map((ratioKey) => {
                   const cfg = MASTER_RATIOS[ratioKey];
+                  const ratioCopy = t.playground.ratios[ratioKey];
                   const active = activeRatio === ratioKey;
                   return (
                     <button
@@ -514,7 +633,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                       onClick={() => handleSelectRatio(ratioKey)}
                     >
                       <span className="ratio-tab__ratio">{cfg.label}</span>
-                      <span className="ratio-tab__sub">{cfg.platform}</span>
+                      <span className="ratio-tab__sub">{ratioCopy.platform}</span>
                     </button>
                   );
                 })}
@@ -525,10 +644,10 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                 id="tiktok-toggle"
                 className={`tiktok-switch${showOverlay ? ' is-on' : ''}`}
                 aria-pressed={showOverlay}
-                title="Phủ lớp giao diện TikTok lên khung 9:16 để kiểm tra vùng an toàn"
+                title={t.playground.tiktokToggleTitle}
                 onClick={handleToggleTikTok}
               >
-                <span>Mô phỏng giao diện TikTok</span>
+                <span>{t.playground.tiktokToggle}</span>
                 <span className="tiktok-switch__track" aria-hidden="true">
                   <span className="tiktok-switch__thumb" />
                 </span>
@@ -542,14 +661,28 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
               <div className="video-stage-aura" aria-hidden="true" />
 
               <div className="stage-meta-strip">
-                <span
-                  className={`stage-meta-chip${stageFlash ? ' is-flashing' : ''}`}
-                  id="active-video-chip"
-                >
-                  {activeVariant.code} · {activeRatio} · {currentMedia.resolution}
-                </span>
+                <div className="stage-meta-left">
+                  <span
+                    className={`stage-meta-chip${stageFlash ? ' is-flashing' : ''}`}
+                    id="active-video-chip"
+                  >
+                    {activeVariant.code} · {activeRatio} · {currentMedia.resolution}
+                  </span>
+                  {isManualOverride && !reducedMotion && (
+                    <button
+                      type="button"
+                      className="stage-sync-btn"
+                      data-resume-scroll-sync="true"
+                      onClick={resumeScrollSync}
+                    >
+                      {t.playground.resumeScrollSync}
+                    </button>
+                  )}
+                </div>
                 <span className="stage-safe-status" id="stage-safe-status">
-                  ✓ Safe-Zone TikTok: 0 lỗi đè chữ
+                  {activeRatio === '9:16'
+                    ? t.playground.safeZoneTikTok
+                    : t.playground.safeZoneGeneral}
                 </span>
               </div>
 
@@ -580,7 +713,9 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                   onClick={handleToggleMute}
                 >
                   <span id="mute-toggle-icon" aria-hidden="true">{isMuted ? '🔇' : '🔊'}</span>
-                  <span id="mute-toggle-label">{isMuted ? 'Bật tiếng' : 'Đang bật tiếng'}</span>
+                  <span id="mute-toggle-label">
+                    {isMuted ? t.playground.muteLabel : t.playground.unmuteLabel}
+                  </span>
                 </button>
 
                 <div
@@ -589,7 +724,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                   role="status"
                   aria-live="polite"
                 >
-                  Bản xuất sạch tách lớp âm thanh — sẵn sàng ghép nhạc trend TikTok hoặc lồng tiếng theo chiến dịch.
+                  {t.playground.audioHint}
                 </div>
 
                 <div
@@ -598,18 +733,18 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                   aria-hidden={!showOverlay}
                 >
                   <div className="tiktok-overlay__top">
-                    <span>Đang follow</span>
-                    <span className="tiktok-overlay__top-active">Dành cho bạn</span>
+                    <span>{t.playground.tiktokFollowing}</span>
+                    <span className="tiktok-overlay__top-active">{t.playground.tiktokForYou}</span>
                   </div>
                   <div className="tiktok-overlay__body">
                     <div className="tiktok-overlay__caption">
                       <div className="tiktok-overlay__handle">@kingfoodmart.official</div>
                       <div className="tiktok-overlay__desc">
-                        Đại tiệc cuối năm giảm đến 50% — Săn deal chỉ từ 9.9K, giao nhanh tận nhà! #Kingfoodmart
+                        {t.playground.tiktokCaption}
                       </div>
                       <div className="tiktok-overlay__music">
                         <span>♪</span>
-                        <span>Nhạc gốc - Kingfoodmart Official</span>
+                        <span>{t.playground.tiktokMusic}</span>
                       </div>
                     </div>
                     <div className="tiktok-overlay__rail">
@@ -628,7 +763,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                 ref={mobileStripRef}
                 className="mobile-variant-strip"
                 role="tablist"
-                aria-label="Chọn nhanh 6 biến thể video"
+                aria-label={t.playground.mobileStripAria}
               >
                 {MOBILE_VARIANT_CHIPS.map((chip) => {
                   const active = chip.id === activeVariantId;
@@ -642,7 +777,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                       data-mobile-variant={chip.id}
                       onClick={() => handleSelectVariant(chip.id, true, true)}
                     >
-                      {chip.label}
+                      {t.playground.variants[chip.id].mobileChipLabel}
                     </button>
                   );
                 })}
@@ -657,7 +792,9 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                       className="ctrl-btn"
                       onClick={handleTogglePlayPause}
                     >
-                      <span id="play-pause-label">{isPaused ? '▶ Phát video' : '⏸ Tạm dừng'}</span>
+                      <span id="play-pause-label">
+                        {isPaused ? t.playground.playLabel : t.playground.pauseLabel}
+                      </span>
                     </button>
                     <button
                       type="button"
@@ -665,12 +802,13 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                       className={`ctrl-btn${loopHookOnly ? ' is-active' : ''}`}
                       aria-pressed={loopHookOnly}
                       onClick={() => {
+                        lockManualOverride();
                         const next = !loopHookOnly;
                         setLoopHookOnly(next);
                         if (next) seekVideo(0, true);
                       }}
                     >
-                      <span>↻ Chỉ lặp 3s Hook</span>
+                      <span>{t.playground.loopHookLabel}</span>
                     </button>
                   </div>
                   <span className="player-timecode" id="player-timecode">
@@ -684,11 +822,12 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                   id="scrubber-track"
                   role="slider"
                   tabIndex={0}
-                  aria-label="Thanh tiến trình video"
+                  aria-label={t.playground.scrubberAria}
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={0}
                   onPointerDown={(e) => {
+                    lockManualOverride();
                     draggingRef.current = true;
                     e.currentTarget.setPointerCapture?.(e.pointerId);
                     seekFromPointer(e.clientX);
@@ -710,7 +849,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
               <div className="timeline-pill-wrap">
                 <div className="timeline-pill-header">
                   <span className="type-mono-tag" style={{ color: 'var(--fg-3)' }}>
-                    Cấu trúc kịch bản (bấm từng nhịp để tua nhanh)
+                    {t.playground.timelineHeader}
                   </span>
                   <span className="type-mono-tag" id="active-beat-readout" ref={activeBeatReadoutRef} style={{ color: 'var(--accent)' }}>
                     HOOK · 0–3S
@@ -721,7 +860,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                   id="timeline-progress-pill"
                   ref={timelinePillRef}
                   role="progressbar"
-                  aria-label="Tiến độ các nhịp nội dung video"
+                  aria-label={t.playground.timelineAria}
                   aria-valuemin={0}
                   aria-valuemax={4}
                   aria-valuenow={1}
@@ -735,8 +874,9 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                       type="button"
                       className="timeline-pill__beat"
                       data-beat-index={idx}
-                      title={`Tua đến nhịp ${beat.label} (${beat.startSec}s – ${beat.endSec}s)`}
+                      title={t.playground.beatJumpTitle(beat.label, beat.startSec, beat.endSec)}
                       onClick={() => {
+                        lockManualOverride();
                         if (loopHookOnly && idx > 0) setLoopHookOnly(false);
                         seekVideo(beat.startSec, true);
                       }}
@@ -763,7 +903,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Mở file MP4 gốc ↗
+                  {t.playground.openOriginalMp4}
                 </a>
               </div>
             </div>
@@ -773,62 +913,93 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
           <div className="controls-col">
             <div>
               <div className="cluster-head">
-                <h3 className="cluster-head__title">Ma trận biến thể theo nhóm bán hàng</h3>
+                <h3 className="cluster-head__title">{t.playground.matrixTitle}</h3>
                 <span className="type-mono-tag" style={{ color: 'var(--fg-3)' }}>
-                  6 BẢN TIÊU BIỂU
+                  {t.playground.matrixTag}
                 </span>
               </div>
               <div className="variant-groups" id="variant-matrix">
-                {VARIANT_GROUPS.map((group) => (
-                  <div key={group.id} className="variant-group">
-                    <div className="variant-group__header">
-                      <div className="variant-group__title">
-                        <span className="variant-group__code">{group.code}</span>
-                        <span>{group.title}</span>
+                {VARIANT_GROUPS.map((group) => {
+                  const groupCopy = t.playground.groups[group.id as 'deal-shock' | 'market-party' | 'gift-savings'];
+                  const groupStageRef =
+                    group.id === 'deal-shock'
+                      ? stage1Ref
+                      : group.id === 'market-party'
+                        ? stage2Ref
+                        : undefined;
+                  return (
+                    <div
+                      key={group.id}
+                      ref={groupStageRef}
+                      data-scroll-stage={
+                        group.id === 'deal-shock'
+                          ? '1'
+                          : group.id === 'market-party'
+                            ? '2'
+                            : undefined
+                      }
+                      className="variant-group"
+                    >
+                      <div className="variant-group__header">
+                        <div className="variant-group__title">
+                          <span className="variant-group__code">{group.code}</span>
+                          <span>{groupCopy.title}</span>
+                        </div>
+                        <span className="variant-group__sub">{groupCopy.subtitle}</span>
                       </div>
-                      <span className="variant-group__sub">{group.subtitle}</span>
-                    </div>
-                    <div className="variant-list">
-                      {group.variantIds.map((vId) => {
-                        const v = VARIANTS[vId];
-                        const active = vId === activeVariantId;
-                        return (
-                          <button
-                            key={v.id}
-                            type="button"
-                            className={`variant-row${active ? ' is-active' : ''}`}
-                            data-variant-id={v.id}
-                            onClick={() => handleSelectVariant(v.id, true)}
-                          >
-                            <img
-                              className="variant-row__thumb"
-                              src={v.posterUrl}
-                              alt={`Thumbnail ${v.code}`}
-                              loading="lazy"
-                            />
-                            <div className="variant-row__meta">
-                              <div className="variant-row__top">
-                                <span className="variant-row__id">{v.code.toUpperCase()}</span>
-                                <span className="variant-row__hook">{v.hookLabel}</span>
+                      <div className="variant-list">
+                        {group.variantIds.map((vId) => {
+                          const v = VARIANTS[vId];
+                          const vCopy = t.playground.variants[vId];
+                          const active = vId === activeVariantId;
+                          return (
+                            <button
+                              key={v.id}
+                              type="button"
+                              className={`variant-row${active ? ' is-active' : ''}`}
+                              data-variant-id={v.id}
+                              onClick={() => handleSelectVariant(v.id, true)}
+                            >
+                              <img
+                                className="variant-row__thumb"
+                                src={v.posterUrl}
+                                alt={`Thumbnail ${v.code}`}
+                                loading="lazy"
+                              />
+                              <div className="variant-row__meta">
+                                <div className="variant-row__top">
+                                  <span className="variant-row__id">{v.code.toUpperCase()}</span>
+                                  <span className="variant-row__hook">{vCopy.hookLabel}</span>
+                                </div>
+                                <div className="variant-row__title">{vCopy.title}</div>
+                                <div className="variant-row__desc">{vCopy.shortDesc}</div>
                               </div>
-                              <div className="variant-row__title">{v.title}</div>
-                              <div className="variant-row__desc">{v.shortDesc}</div>
-                            </div>
-                            <span className="variant-row__badge">{v.badge}</span>
-                          </button>
-                        );
-                      })}
+                              <span className="variant-row__badge">{vCopy.badge}</span>
+                              {!active && (
+                                <span className="variant-row__hover-pill" aria-hidden="true">
+                                  <span className="variant-row__hover-pill-icon">▶</span>
+                                  <span>{t.playground.variantHoverSelect}</span>
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
-            <div className="hook-playground">
+            <div
+              ref={stage3Ref}
+              data-scroll-stage="3"
+              className="hook-playground"
+            >
               <div className="cluster-head">
-                <h3 className="cluster-head__title">Thử đổi Hook 3 giây đầu (1-Click)</h3>
+                <h3 className="cluster-head__title">{t.playground.hookTitle}</h3>
                 <span className="type-mono-tag" style={{ color: 'var(--accent)' }}>
-                  LIVE PREVIEW · 3S HOOK
+                  {t.playground.hookTag}
                 </span>
               </div>
 
@@ -836,9 +1007,10 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                 className="hook-preset-menu"
                 id="hook-pills"
                 role="group"
-                aria-label="Chọn nhanh 3 nhóm Hook ngành siêu thị"
+                aria-label={t.playground.hookPresetsAria}
               >
                 {HOOK_QUICK_PRESETS.map((preset) => {
+                  const presetCopy = t.playground.presets[preset.id as 'price-shock' | 'combo-save' | 'gift-tet'];
                   const active = activePresetId === preset.id;
                   return (
                     <button
@@ -850,9 +1022,9 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                       aria-pressed={active}
                       onClick={() => {
                         setActivePresetId(preset.id);
-                        setCustomTitle(preset.eyebrow);
-                        setCustomOffer(preset.offer);
-                        setCustomSubline(preset.subline);
+                        setCustomTitle(presetCopy.eyebrow);
+                        setCustomOffer(presetCopy.offer);
+                        setCustomSubline(presetCopy.subline);
                         setCustomTagSymbol(preset.tagSymbol);
                         setCustomTheme(preset.theme);
                         handleSelectVariant(preset.variantId, false, false);
@@ -862,13 +1034,13 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                         <span className="kfm-mini-chevrons" aria-hidden="true">›</span>
                         <span className="kfm-mini-core">
                           <span className="kfm-mini-gloss" aria-hidden="true" />
-                          <span className="kfm-mini-eyebrow">{preset.label}</span>
-                          <span className="kfm-mini-offer">{preset.offer}</span>
+                          <span className="kfm-mini-eyebrow">{presetCopy.label}</span>
+                          <span className="kfm-mini-offer">{presetCopy.offer}</span>
                         </span>
                         <span className="kfm-mini-chevrons" aria-hidden="true">‹</span>
                       </span>
                       <span className="kfm-mini-sub">
-                        {preset.variantId.toUpperCase()} · {preset.eyebrow}
+                        {preset.variantId.toUpperCase()} · {presetCopy.eyebrow}
                       </span>
                     </button>
                   );
@@ -877,27 +1049,33 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
 
               <div className="hook-inputs">
                 <div className="field-group">
-                  <label htmlFor="hook-title-input">Tiêu đề chiến dịch trên Hook</label>
+                  <label htmlFor="hook-title-input">{t.playground.inputTitleLabel}</label>
                   <input
                     id="hook-title-input"
                     className="field-input"
                     type="text"
                     maxLength={36}
                     value={customTitle}
-                    onChange={(e) => setCustomTitle(e.target.value)}
-                    placeholder="VD: ĐI CHỢ TIỆC CUỐI NĂM"
+                    onChange={(e) => {
+                      lockManualOverride();
+                      setCustomTitle(e.target.value);
+                    }}
+                    placeholder={t.playground.inputTitlePlaceholder}
                   />
                 </div>
                 <div className="field-group">
-                  <label htmlFor="hook-offer-input">Mức giảm / Giá sốc</label>
+                  <label htmlFor="hook-offer-input">{t.playground.inputOfferLabel}</label>
                   <input
                     id="hook-offer-input"
                     className="field-input"
                     type="text"
                     maxLength={14}
                     value={customOffer}
-                    onChange={(e) => setCustomOffer(e.target.value)}
-                    placeholder="VD: TỪ 9.9K"
+                    onChange={(e) => {
+                      lockManualOverride();
+                      setCustomOffer(e.target.value);
+                    }}
+                    placeholder={t.playground.inputOfferPlaceholder}
                   />
                 </div>
               </div>
@@ -906,10 +1084,10 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                 <div className="hook-preview-card__top">
                   <div className="hook-preview-brand">
                     <span className="hook-preview-brand-mark">KINGFOODMART</span>
-                    <span>Xem trước thẻ Hook</span>
+                    <span>{t.playground.previewLabel}</span>
                   </div>
                   <span className="type-mono-tag" id="hook-preview-tag" style={{ color: 'var(--accent)' }}>
-                    LIVE PREVIEW · 3S HOOK
+                    {t.playground.previewTag}
                   </span>
                 </div>
 
@@ -961,7 +1139,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                 </div>
 
                 <p className="hook-preview-caption">
-                  Xem trước trực tiếp bố cục 3 giây đầu — xuất file MP4 hoàn chỉnh trong 5–10 phút.
+                  {t.playground.previewCaption}
                 </p>
               </div>
 
@@ -973,7 +1151,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                   onClick={handleCopyHook}
                 >
                   <span id="copy-hook-config-label">
-                    {copiedHook ? 'Đã sao chép' : 'Sao chép cấu hình Hook này'}
+                    {copiedHook ? t.playground.copyHookDone : t.playground.copyHookBtn}
                   </span>
                 </button>
 
@@ -982,6 +1160,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                   id="run-custom-campaign-btn"
                   className="btn-roll btn-roll--accent hook-run-btn"
                   onClick={() => {
+                    lockManualOverride();
                     setBriefOpen(true);
                     window.setTimeout(() => {
                       briefDrawerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -992,8 +1171,8 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                   <span className="btn-roll__icon" aria-hidden="true">▶</span>
                   <span className="btn-roll__viewport">
                     <span className="btn-roll__track">
-                      <span>Chạy thử với dữ liệu chiến dịch của bạn</span>
-                      <span aria-hidden="true">Chạy thử với dữ liệu chiến dịch của bạn</span>
+                      <span>{t.playground.runCampaignBtn}</span>
+                      <span aria-hidden="true">{t.playground.runCampaignBtn}</span>
                     </span>
                   </span>
                 </button>
@@ -1007,7 +1186,7 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
               >
                 <div className="campaign-brief-drawer__head">
                   <span className="type-mono-tag" style={{ color: 'var(--accent)' }}>
-                    ✓ ĐÃ KHÓA CẤU HÌNH CHẠY THỬ
+                    {t.playground.briefLockedTag}
                   </span>
                   <button
                     type="button"
@@ -1016,11 +1195,22 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                     style={{ color: 'var(--fg-3)' }}
                     onClick={() => setBriefOpen(false)}
                   >
-                    ĐÓNG ✕
+                    {t.playground.briefClose}
                   </button>
                 </div>
                 <p className="campaign-brief-drawer__body" id="campaign-brief-summary">
-                  Mẫu nền: <strong>{activeVariant.code.toUpperCase()} ({activeVariant.hookLabel})</strong> · Nhóm Hook: <strong>{activePreset ? activePreset.label : 'Tùy chỉnh'}</strong> · Tiêu đề: <strong>{cleanTitle}</strong> · Điểm nhấn giá: <strong>{cleanOffer}</strong> · Tỷ lệ xuất đồng bộ: <strong>9:16, 4:5, 1:1</strong> · Thời gian dự kiến: <strong>5 – 10 phút</strong>.
+                  {t.playground.briefSummaryParts.base}{' '}
+                  <strong>{activeVariant.code.toUpperCase()} ({activeVariantCopy.hookLabel})</strong> ·{' '}
+                  {t.playground.briefSummaryParts.hookGroup}{' '}
+                  <strong>{activePresetLabel}</strong> ·{' '}
+                  {t.playground.briefSummaryParts.title}{' '}
+                  <strong>{cleanTitle}</strong> ·{' '}
+                  {t.playground.briefSummaryParts.offer}{' '}
+                  <strong>{cleanOffer}</strong> ·{' '}
+                  {t.playground.briefSummaryParts.ratios}{' '}
+                  <strong>9:16, 4:5, 1:1</strong> ·{' '}
+                  {t.playground.briefSummaryParts.eta}{' '}
+                  <strong>{t.playground.briefSummaryParts.etaValue}</strong>.
                 </p>
                 <div className="campaign-brief-drawer__actions">
                   <button
@@ -1029,9 +1219,9 @@ export const PlaygroundSection: React.FC<PlaygroundSectionProps> = ({ request })
                     className="ctrl-btn is-active"
                     onClick={handleCopyBrief}
                   >
-                    {copiedBrief ? '✓ Đã sao chép tóm tắt' : 'Sao chép tóm tắt gửi team'}
+                    {copiedBrief ? t.playground.copyBriefDone : t.playground.copyBriefBtn}
                   </button>
-                  <a href="#contact" className="ctrl-btn">Đặt lịch chạy thử ↗</a>
+                  <a href="#contact" className="ctrl-btn">{t.playground.contactForTrialBtn}</a>
                 </div>
               </div>
             </div>

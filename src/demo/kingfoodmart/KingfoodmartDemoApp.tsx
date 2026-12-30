@@ -8,8 +8,10 @@ import {
 } from './components/PlaygroundSection';
 import { ComparisonWorkflowFooter } from './components/ComparisonWorkflowFooter';
 import { ViewportResourceGate } from './components/ViewportResourceGate';
+import { useDemoLocale } from './i18n/context';
 
 export const KingfoodmartDemoApp: React.FC = () => {
+  const { locale, setLocale, t } = useDemoLocale();
   const [reducedMotion, setReducedMotion] = useState<boolean>(false);
   const [playRequest, setPlayRequest] = useState<PlaygroundRequest | null>(null);
 
@@ -70,29 +72,55 @@ export const KingfoodmartDemoApp: React.FC = () => {
         <div className="layout-shell site-nav__inner">
           <a href="#hero" className="site-nav__brand">
             <span className="ac-rec-dot" aria-hidden="true" />
-            <span className="site-nav__brand-name">Kingfoodmart Campaign Engine</span>
+            <span className="site-nav__brand-name">{t.nav.brandName}</span>
           </a>
 
-          <nav className="site-nav__links" aria-label="Điều hướng chính">
-            <a href="#hero" className="site-nav__link">Sảnh 3D</a>
-            <a href="#scrollytelling" className="site-nav__link">Hành trình</a>
-            <a href="#playground" className="site-nav__link">Thử Hook</a>
-            <a href="#comparison" className="site-nav__link">So sánh</a>
-            <a href="#contact" className="site-nav__link">Liên hệ</a>
+          <nav className="site-nav__links" aria-label={t.nav.ariaLabel}>
+            <a href="#hero" className="site-nav__link">{t.nav.links.lobby}</a>
+            <a href="#scrollytelling" className="site-nav__link">{t.nav.links.journey}</a>
+            <a href="#playground" className="site-nav__link">{t.nav.links.playground}</a>
+            <a href="#comparison" className="site-nav__link">{t.nav.links.comparison}</a>
+            <a href="#contact" className="site-nav__link">{t.nav.links.contact}</a>
           </nav>
 
-          <a href="#playground" className="btn-roll btn-roll--accent btn-roll--sm btn-roll--nav">
-            <span className="btn-roll__fill" aria-hidden="true" />
-            <span className="btn-roll__icon" aria-hidden="true">▶</span>
-            <span className="btn-roll__viewport">
-              <span className="btn-roll__track">
-                <span className="nav-cta-desktop">Bấm chạy thử ngay</span>
-                <span className="nav-cta-mobile">Chạy thử ngay</span>
-                <span className="nav-cta-desktop" aria-hidden="true">Bấm chạy thử ngay</span>
-                <span className="nav-cta-mobile" aria-hidden="true">Chạy thử ngay</span>
+          <div className="site-nav__actions">
+            <div
+              className="lang-switch"
+              role="group"
+              aria-label={t.nav.langToggleAria}
+            >
+              <button
+                type="button"
+                className={`lang-switch__btn${locale === 'vi' ? ' is-active' : ''}`}
+                data-lang-btn="vi"
+                aria-pressed={locale === 'vi'}
+                onClick={() => setLocale('vi')}
+              >
+                VI
+              </button>
+              <span className="lang-switch__sep" aria-hidden="true">|</span>
+              <button
+                type="button"
+                className={`lang-switch__btn${locale === 'en' ? ' is-active' : ''}`}
+                data-lang-btn="en"
+                aria-pressed={locale === 'en'}
+                onClick={() => setLocale('en')}
+              >
+                EN
+              </button>
+            </div>
+
+            <a href="#playground" className="btn-roll btn-roll--accent btn-roll--sm btn-roll--nav">
+              <span className="btn-roll__fill" aria-hidden="true" />
+              <span className="btn-roll__icon" aria-hidden="true">▶</span>
+              <span className="btn-roll__viewport">
+                <span className="btn-roll__track">
+                  <span>{t.nav.cta}</span>
+                  <span aria-hidden="true">{t.nav.cta}</span>
+                </span>
               </span>
-            </span>
-          </a>
+            </a>
+          </div>
         </div>
       </header>
 
@@ -128,27 +156,11 @@ export const KingfoodmartDemoApp: React.FC = () => {
           )}
         </ViewportResourceGate>
 
-        {/* DẢI NGẮT NHỊP KHỔ LỚN MỞ ĐẦU TRẠM THỬ #playground */}
-        <section className="playground-interlude" aria-label="Chuyển sang trạm tương tác">
-          <div className="layout-shell playground-interlude__inner">
-            <div className="type-mono-tag playground-interlude__tag">
-              <span className="ac-rec-dot" aria-hidden="true" />
-              <span>100% · KẾT THÚC PHẦN XEM TỰ ĐỘNG</span>
-            </div>
-            <h2 className="playground-interlude__title">
-              Đã xong phần xem tự động —{' '}
-              <span className="type-editorial-accent">
-                Dừng tay bấm thử tỷ lệ &amp; đổi Hook trực tiếp bên dưới
-              </span>
-            </h2>
-            <p className="playground-interlude__sub">
-              Tự do chuyển 9:16 · 4:5 · 1:1, bật giả lập nút TikTok, nghe âm thanh hoặc gõ tiêu đề Hook riêng cho chiến dịch.
-            </p>
-          </div>
-        </section>
+        {/* Đường phân tách mảnh nối thẳng từ ScrollytellingRail vào Mục 02 */}
+        <div className="playground-divider" aria-hidden="true" />
 
         {/* PHẦN 4: ĐIỂM DỪNG CUỐI TRANG (TƯƠNG TÁC BẮT BUỘC + SO SÁNH + WORKFLOW + CTA) */}
-        <PlaygroundSection request={playRequest} />
+        <PlaygroundSection request={playRequest} reducedMotion={reducedMotion} />
         <ComparisonWorkflowFooter reducedMotion={reducedMotion} />
       </main>
     </div>

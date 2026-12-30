@@ -364,19 +364,193 @@ async function auditViewport(client, url, vp) {
       receiptOpacity: receipt ? Number(parseFloat(getComputedStyle(receipt).opacity).toFixed(2)) : 0,
       receiptWidth: receipt ? Math.round(receipt.getBoundingClientRect().width) : 0,
       interludePresent: Boolean(document.querySelector('.playground-interlude')),
+      dividerPresent: Boolean(document.querySelector('.playground-divider')),
       overflowPx: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
     };
   })()`);
   await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-05-step4-90pct.png`));
 
-  // 7. PLAYGROUND MOBILE QUICK-STRIP & AUTO-SCROLL CHECK
+  // 7. PLAYGROUND STICKY + AUTO-SCROLL / MANUAL-OVERRIDE CHECK
   let playgroundUx = { ok: true, stripDisplay: 'none' };
   if (!vp.mobile) {
-    const stripDisplay = await client.evaluate(`(() => {
-      const strip = document.querySelector('.mobile-variant-strip');
-      return strip ? getComputedStyle(strip).display : 'missing';
+    // Capture transition straight from ScrollytellingRail into #playground
+    await client.evaluate(`(() => {
+      const div = document.querySelector('.playground-divider');
+      if (div) {
+        const top = div.getBoundingClientRect().top + window.scrollY - 64;
+        window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: 'instant' });
+      }
     })()`);
-    playgroundUx = { ok: stripDisplay === 'none', stripDisplay };
+    await sleep(450);
+    await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-06-playground-transition.png`));
+
+    const stickyInfo = await client.evaluate(`(() => {
+      const strip = document.querySelector('.mobile-variant-strip');
+      const theater = document.querySelector('.theater-col');
+      const badOverflowAncestors = [];
+      if (theater) {
+        let cur = theater.parentElement;
+        while (cur) {
+          const cs = getComputedStyle(cur);
+          if (cs.overflowX === 'hidden' || cs.overflowY === 'hidden') {
+            badOverflowAncestors.push({ tag: cur.tagName, cls: cur.className });
+          }
+          cur = cur.parentElement;
+        }
+      }
+      return {
+        stripDisplay: strip ? getComputedStyle(strip).display : 'missing',
+        theaterPosition: theater ? getComputedStyle(theater).position : 'missing',
+        badOverflowAncestors,
+      };
+    })()`);
+
+    // Scroll Stage 2 into center viewport (auto-switch -> v06 + TikTok UI)
+    await client.evaluate(`(() => {
+      const s2 = document.querySelector('[data-scroll-stage="2"]');
+      if (s2) s2.scrollIntoView({ behavior: 'instant', block: 'center' });
+    })()`);
+    await sleep(650);
+    const stage2Auto = await client.evaluate(`(() => {
+      const theater = document.querySelector('.theater-col');
+      const chip = document.getElementById('active-video-chip')?.textContent || '';
+      const overlay = document.getElementById('tiktok-overlay');
+      return {
+        theaterTop: theater ? Math.round(theater.getBoundingClientRect().top) : -999,
+        chip,
+        tiktokOn: Boolean(overlay && overlay.classList.contains('is-visible')),
+        manualOverride: document.getElementById('playground')?.dataset.manualOverride || '',
+      };
+    })()`);
+    await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-06b-sticky-stage2.png`));
+
+    // Scroll Stage 3 into center viewport (auto-switch -> v03 4:5)
+    await client.evaluate(`(() => {
+      const s3 = document.querySelector('[data-scroll-stage="3"]');
+      if (s3) s3.scrollIntoView({ behavior: 'instant', block: 'center' });
+    })()`);
+    await sleep(650);
+    const stage3Auto = await client.evaluate(`(() => {
+      const theater = document.querySelector('.theater-col');
+      const chip = document.getElementById('active-video-chip')?.textContent || '';
+      const ratio = document.getElementById('video-viewport')?.dataset.ratio || '';
+      return {
+        theaterTop: theater ? Math.round(theater.getBoundingClientRect().top) : -999,
+        chip,
+        ratio,
+      };
+    })()`);
+    await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-06c-sticky-stage3.png`));
+
+    // Click v01 -> locks manualOverride=true, then scroll back through Stage 2 & 3 -> must NOT override v01
+    await client.evaluate(`(() => {
+      const row = document.querySelector('.variant-row[data-variant-id="v01"]');
+      if (row) row.click();
+    })()`);
+    await sleep(450);
+    await client.evaluate(`(() => {
+      const s2 = document.querySelector('[data-scroll-stage="2"]');
+      if (s2) s2.scrollIntoView({ behavior: 'instant', block: 'center' });
+    })()`);
+    await sleep(500);
+    const afterLockScrollS2 = await client.evaluate(`({
+      manualOverride: document.getElementById('playground')?.dataset.manualOverride || '',
+      chip: document.getElementById('active-video-chip')?.textContent || '',
+      resumeBtnVisible: Boolean(document.querySelector('[data-resume-scroll-sync="true"]')),
+    })`);
+    await client.evaluate(`(() => {
+      const s3 = document.querySelector('[data-scroll-stage="3"]');
+      if (s3) s3.scrollIntoView({ behavior: 'instant', block: 'center' });
+    })()`);
+    await sleep(500);
+    const afterLockScrollS3 = await client.evaluate(`({
+      chip: document.getElementById('active-video-chip')?.textContent || '',
+    })`);
+
+    // Hover non-active .variant-row check (VI + EN)
+    await client.evaluate(`(() => {
+      const target = document.querySelector('.variant-row:not(.is-active)');
+      if (target) target.scrollIntoView({ behavior: 'instant', block: 'center' });
+    })()`);
+    await sleep(350);
+    const hoverTarget = await client.evaluate(`(() => {
+      const el = document.querySelector('.variant-row:not(.is-active)');
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), h: Math.round(r.height) };
+    })()`);
+    let hoverAudit = { ok: false };
+    if (hoverTarget) {
+      await client.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: hoverTarget.x, y: hoverTarget.y });
+      await sleep(260);
+      const viHover = await client.evaluate(`(() => {
+        const el = document.querySelector('.variant-row:not(.is-active)');
+        const pill = el?.querySelector('.variant-row__hover-pill');
+        return {
+          text: pill?.textContent?.trim() || '',
+          opacity: pill ? getComputedStyle(pill).opacity : '0',
+          h: el ? Math.round(el.getBoundingClientRect().height) : 0,
+        };
+      })()`);
+      await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-06d-variant-hover-vi.png`));
+
+      await client.evaluate(`document.querySelector('[data-lang-btn="en"]')?.click()`);
+      await sleep(250);
+      await client.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: hoverTarget.x, y: hoverTarget.y });
+      await sleep(260);
+      const enHover = await client.evaluate(`(() => {
+        const el = document.querySelector('.variant-row:not(.is-active)');
+        const pill = el?.querySelector('.variant-row__hover-pill');
+        return {
+          text: pill?.textContent?.trim() || '',
+          opacity: pill ? getComputedStyle(pill).opacity : '0',
+        };
+      })()`);
+      await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-06e-variant-hover-en.png`));
+
+      await client.evaluate(`document.querySelector('[data-lang-btn="vi"]')?.click()`);
+      await client.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 5 });
+      await sleep(150);
+
+      hoverAudit = {
+        ok:
+          viHover.opacity === '1' &&
+          viHover.text.includes('Nhấn chọn') &&
+          viHover.h === hoverTarget.h &&
+          enHover.opacity === '1' &&
+          enHover.text.includes('Select'),
+        viHover,
+        enHover,
+      };
+    }
+
+    // Reset scroll sync for clean state
+    await client.evaluate(`document.querySelector('[data-resume-scroll-sync="true"]')?.click()`);
+    await sleep(150);
+
+    playgroundUx = {
+      ok:
+        stickyInfo.stripDisplay === 'none' &&
+        stickyInfo.theaterPosition === 'sticky' &&
+        stickyInfo.badOverflowAncestors.length === 0 &&
+        stage2Auto.manualOverride === 'false' &&
+        stage2Auto.chip.startsWith('v06') &&
+        stage2Auto.tiktokOn &&
+        Math.abs(stage2Auto.theaterTop - 82) <= 12 &&
+        stage3Auto.chip.startsWith('v03') &&
+        stage3Auto.ratio === '4:5' &&
+        afterLockScrollS2.manualOverride === 'true' &&
+        afterLockScrollS2.resumeBtnVisible &&
+        afterLockScrollS2.chip.startsWith('v01') &&
+        afterLockScrollS3.chip.startsWith('v01') &&
+        hoverAudit.ok,
+      stickyInfo,
+      stage2Auto,
+      stage3Auto,
+      afterLockScrollS2,
+      afterLockScrollS3,
+      hoverAudit,
+    };
   } else {
     // Scroll theater recess nicely beneath 64px fixed navbar
     await client.evaluate(`(() => {
@@ -389,11 +563,13 @@ async function auditViewport(client, url, vp) {
 
     const stripInfo = await client.evaluate(`(() => {
       const strip = document.querySelector('.mobile-variant-strip');
+      const theater = document.querySelector('.theater-col');
       const vpv = document.getElementById('video-viewport');
       const sr = strip ? strip.getBoundingClientRect() : null;
       const vr = vpv ? vpv.getBoundingClientRect() : null;
       return {
         stripDisplay: strip ? getComputedStyle(strip).display : 'missing',
+        theaterPosition: theater ? getComputedStyle(theater).position : 'missing',
         chipCount: strip ? strip.querySelectorAll('.mobile-variant-chip').length : 0,
         viewportTop: vr ? Math.round(vr.top) : -1,
         viewportBottom: vr ? Math.round(vr.bottom) : -1,
@@ -437,6 +613,7 @@ async function auditViewport(client, url, vp) {
     playgroundUx = {
       ok:
         stripInfo.stripDisplay === 'flex' &&
+        stripInfo.theaterPosition === 'static' &&
         stripInfo.chipCount === 6 &&
         stripInfo.viewportTop >= 60 &&
         stripInfo.stripBottom <= vp.height &&
@@ -645,6 +822,114 @@ async function auditViewport(client, url, vp) {
     };
   })()`);
 
+  // 9. i18n VI forbidden copy check & EN switch check + screenshots
+  const viForbiddenAudit = await client.evaluate(`(() => {
+    const txt = (document.body.innerText || '').toLowerCase();
+    const html = (document.body.innerHTML || '').toLowerCase();
+    const forbidden = [
+      'thực chiến',
+      'cách dựng thủ công hiện tại',
+      'kingfood.png',
+      '#ffd2bb',
+      'đỉnh bg',
+      'xuất xưởng',
+    ];
+    const found = forbidden.filter((term) => txt.includes(term) || html.includes(term));
+    return { ok: found.length === 0, found, lang: document.documentElement.lang };
+  })()`);
+
+  await client.evaluate(`window.scrollTo({ top: 0, behavior: 'instant' })`);
+  await sleep(300);
+  await client.evaluate(`(() => {
+    const enBtn = document.querySelector('[data-lang-btn="en"]');
+    if (enBtn) enBtn.click();
+  })()`);
+  await sleep(600);
+
+  const enLobbyAudit = await client.evaluate(`(() => {
+    const h1 = document.querySelector('.lobby-title')?.textContent || '';
+    const cta = document.querySelector('.btn-roll--nav')?.textContent || '';
+    const overflowPx = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+    const navRect = document.querySelector('.site-nav__inner')?.getBoundingClientRect();
+    const brandRect = document.querySelector('.site-nav__brand')?.getBoundingClientRect();
+    const actionsRect = document.querySelector('.site-nav__actions')?.getBoundingClientRect();
+    const navOverlap = Boolean(
+      brandRect && actionsRect && brandRect.right > actionsRect.left + 2
+    );
+    return {
+      lang: document.documentElement.lang,
+      title: document.title,
+      h1,
+      cta,
+      overflowPx,
+      navHeight: navRect ? Math.round(navRect.height) : 0,
+      navOverlap,
+    };
+  })()`);
+  await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-en-01-lobby.png`));
+
+  await client.evaluate(`document.getElementById('comparison')?.scrollIntoView({ behavior: 'instant', block: 'start' })`);
+  await sleep(450);
+  const enCompAudit = await client.evaluate(`(() => {
+    const ths = Array.from(document.querySelectorAll('.comparison-table th')).map((el) => el.textContent?.trim() || '');
+    const overflowPx = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+    return { ths, overflowPx };
+  })()`);
+  await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-en-02-comparison.png`));
+
+  await client.evaluate(`document.querySelector('.workflow-stack-card[data-step="02"]')?.scrollIntoView({ behavior: 'instant', block: 'start' })`);
+  await sleep(550);
+  const enSvgAudit = await client.evaluate(`(() => {
+    const svgs = Array.from(document.querySelectorAll('.workflow-card__visual svg'));
+    const svg02Texts = svgs[1] ? Array.from(svgs[1].querySelectorAll('text')).map((t) => t.textContent?.trim() || '') : [];
+    const overflowPx = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+    const svgBBoxOk = svgs.every((svg) => {
+      const vb = svg.viewBox?.baseVal;
+      if (!vb) return false;
+      const texts = Array.from(svg.querySelectorAll('text'));
+      return texts.every((t) => {
+        try {
+          const b = t.getBBox();
+          return b.x >= -2 && b.x + b.width <= vb.width + 2;
+        } catch {
+          return true;
+        }
+      });
+    });
+    return {
+      svgCount: svgs.length,
+      svgBBoxOk,
+      hasBuildSpeed: svg02Texts.some((t) => t.toUpperCase().includes('BUILD SPEED')),
+      has0Overlaps: svg02Texts.some((t) => t.toLowerCase().includes('0 overlaps')),
+      overflowPx,
+    };
+  })()`);
+  await client.screenshot(path.join(SCREENSHOT_DIR, `${vp.prefix}-en-03-workflow-svg.png`));
+
+  // Reset back to VI
+  await client.evaluate(`document.querySelector('[data-lang-btn="vi"]')?.click()`);
+  await sleep(200);
+
+  const i18nAudit = {
+    ok:
+      viForbiddenAudit.ok &&
+      enLobbyAudit.lang === 'en' &&
+      enLobbyAudit.overflowPx === 0 &&
+      !enLobbyAudit.navOverlap &&
+      enLobbyAudit.h1.toLowerCase().includes('11 video variants') &&
+      enCompAudit.overflowPx === 0 &&
+      enCompAudit.ths.some((th) => th.includes('Legacy Manual Editing')) &&
+      enSvgAudit.svgCount === 3 &&
+      enSvgAudit.svgBBoxOk &&
+      enSvgAudit.hasBuildSpeed &&
+      enSvgAudit.has0Overlaps &&
+      enSvgAudit.overflowPx === 0,
+    viForbiddenAudit,
+    enLobbyAudit,
+    enCompAudit,
+    enSvgAudit,
+  };
+
   const passed =
     lobbyAndStickyAudit.overflowPx === 0 &&
     lobbyAndStickyAudit.badOverflowAncestors.length === 0 &&
@@ -675,10 +960,12 @@ async function auditViewport(client, url, vp) {
     step4.headerOpacity > 0.9 &&
     step4.bannerOpacity > 0.9 &&
     step4.receiptOpacity > 0.9 &&
-    step4.interludePresent &&
+    !step4.interludePresent &&
+    step4.dividerPresent &&
     step4.overflowPx === 0 &&
     playgroundUx.ok &&
     workflowAudit.ok &&
+    i18nAudit.ok &&
     resourceRelease.allLobbyPausedOrUnmounted &&
     resourceRelease.railGateMinHeight.length > 0 &&
     consoleErrors.length === 0 &&
@@ -697,6 +984,7 @@ async function auditViewport(client, url, vp) {
     step4,
     playgroundUx,
     workflowAudit,
+    i18nAudit,
     resourceRelease,
   };
 }
@@ -732,6 +1020,7 @@ async function main() {
           ` | s3(step=${r.step3.activeStep},bot=${r.step3.bgBottom},f=${r.step3.frameIndex})` +
           ` | s4(step=${r.step4.activeStep},bot=${r.step4.bgBottom}/${r.step4.vh},bannerW=${r.step4.bannerWidth},recW=${r.step4.receiptWidth})` +
           ` | wf=${r.workflowAudit.ok ? 'OK' : 'FAIL'}` +
+          ` | i18n=${r.i18nAudit.ok ? 'OK' : 'FAIL'}` +
           ` | overflow=${r.step4.overflowPx}px` +
           ` | consoleErrors=${r.consoleErrors.length}`
       );

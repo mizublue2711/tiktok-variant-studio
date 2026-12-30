@@ -6,63 +6,20 @@ import {
   useTransform,
   type MotionValue,
 } from 'motion/react';
+import { useDemoLocale } from '../i18n/context';
+import type { DemoDictionary, WorkflowCardCopy } from '../i18n/types';
 
 export interface WorkflowStackingSectionProps {
   reducedMotion: boolean;
 }
 
-interface WorkflowCardItem {
-  step: '01' | '02' | '03';
-  spineLabel: string;
-  monoTag: string;
-  title: string;
-  description: string;
-  footerTag: string;
-  visualAriaLabel: string;
-}
-
-const WORKFLOW_CARDS: readonly WorkflowCardItem[] = [
-  {
-    step: '01',
-    spineLabel: '01 · NHẬN ĐẦU VÀO',
-    monoTag: 'INPUT · TÀI NGUYÊN SẴN CÓ',
-    title: 'Nhận đầu vào có sẵn',
-    description:
-      'Tận dụng ngay file chương trình khuyến mãi, hình sản phẩm trên website Kingfoodmart hoặc clip quay điện thoại tại siêu thị mà team đang có.',
-    footerTag: 'KHÔNG CẦN QUAY DỰNG LẠI TỪ ĐẦU',
-    visualAriaLabel:
-      'Sơ đồ luồng nhận 3 nguồn đầu vào gồm File Deal, Ảnh SP Web và Clip Điện thoại hội tụ về Dữ liệu Chuẩn hóa và sẵn sàng lắp ráp',
-  },
-  {
-    step: '02',
-    spineLabel: '02 · ĐÓNG GÓI & NHÂN BẢN',
-    monoTag: 'ENGINE · TỰ ĐỘNG HÓA 1-RA-NHIỀU',
-    title: 'Đóng gói & Nhân bản (5–10 phút/bản)',
-    description:
-      'Hệ thống tự lắp chuẩn khung nhận diện Kingfoodmart, sinh hàng loạt biến thể Hook A/B Test, tự quét lỗi đè chữ và xuất đủ 3 tỷ lệ đa kênh.',
-    footerTag: 'ĐỒNG BỘ NHẬN DIỆN · ĐỦ 3 TỶ LỆ',
-    visualAriaLabel:
-      'Sơ đồ đóng gói từ 1 dữ liệu gốc qua bộ lọc nhận diện Kingfoodmart và kiểm định Safe-Zone 0 lỗi, xuất ra 5 Hook A/B Test và 3 tỷ lệ 9:16, 4:5, 1:1',
-  },
-  {
-    step: '03',
-    spineLabel: '03 · BÀN GIAO & TỐI ƯU',
-    monoTag: 'FEEDBACK LOOP · TỐI ƯU DOANH THU',
-    title: 'Bàn giao & Tối ưu theo số liệu',
-    description:
-      'Team chạy quảng cáo đo hiệu quả thực tế; thấy hướng Hook hoặc nhóm sản phẩm nào ra đơn tốt, nhân bản tiếp các biến thể mở rộng chỉ trong vài phút.',
-    footerTag: 'PHẢN ỨNG NHANH THEO DOANH THU',
-    visualAriaLabel:
-      'Biểu đồ cột tỷ lệ giữ chân 3 giây đầu với biến thể thắng cuộc nổi bật Top Hook nối vòng lặp sang khối Nhân bản biến thể mở rộng',
-  },
-];
-
 /* ──────────────────────────────────────────────────────────────────────────
  * INFOGRAPHIC 01: 3 Nguồn Đầu Vào → Dữ Liệu Chuẩn Hóa → Sẵn Sàng Lắp Ráp
  * ────────────────────────────────────────────────────────────────────────── */
-const WorkflowInfographicStep01: React.FC<{ animateActive: boolean }> = ({
-  animateActive,
-}) => {
+const WorkflowInfographicStep01: React.FC<{
+  animateActive: boolean;
+  copy: DemoDictionary['workflow']['svg01'];
+}> = ({ animateActive, copy }) => {
   const pathTop = 'M 174 68 C 204 68, 204 148, 232 148';
   const pathMid = 'M 174 158 L 232 158';
   const pathBot = 'M 174 248 C 204 248, 204 168, 232 168';
@@ -72,8 +29,8 @@ const WorkflowInfographicStep01: React.FC<{ animateActive: boolean }> = ({
     {
       id: 'deal',
       y: 38,
-      title: 'File Deal',
-      sub: 'Excel · Bảng giá deal',
+      title: copy.sources[0].title,
+      sub: copy.sources[0].sub,
       path: pathTop,
       delay: 0,
       glyph: (
@@ -98,8 +55,8 @@ const WorkflowInfographicStep01: React.FC<{ animateActive: boolean }> = ({
     {
       id: 'web',
       y: 128,
-      title: 'Ảnh SP Web',
-      sub: 'PNG · Packshot web',
+      title: copy.sources[1].title,
+      sub: copy.sources[1].sub,
       path: pathMid,
       delay: 0.45,
       glyph: (
@@ -125,8 +82,8 @@ const WorkflowInfographicStep01: React.FC<{ animateActive: boolean }> = ({
     {
       id: 'clip',
       y: 218,
-      title: 'Clip Điện thoại',
-      sub: 'Quay tại siêu thị',
+      title: copy.sources[2].title,
+      sub: copy.sources[2].sub,
       path: pathBot,
       delay: 0.9,
       glyph: (
@@ -185,10 +142,10 @@ const WorkflowInfographicStep01: React.FC<{ animateActive: boolean }> = ({
 
       {/* Top technical header inside SVG */}
       <text x="16" y="22" className="wf-svg-meta">
-        PIPELINE // 01 · DATA INGEST
+        {copy.topLeft}
       </text>
       <text x="544" y="22" textAnchor="end" className="wf-svg-meta-accent">
-        3 INPUTS → 1 SCHEMA
+        {copy.topRight}
       </text>
 
       {/* Connector Base Paths */}
@@ -316,13 +273,13 @@ const WorkflowInfographicStep01: React.FC<{ animateActive: boolean }> = ({
         />
         <circle cx="249" cy="119" r="3.5" fill="#FF7600" />
         <text x="259" y="122" className="wf-svg-meta-accent">
-          NORMALIZED
+          {copy.hubTag}
         </text>
         <text x="307" y="150" textAnchor="middle" className="wf-svg-title-lg">
-          Dữ liệu
+          {copy.hubLine1}
         </text>
         <text x="307" y="170" textAnchor="middle" className="wf-svg-title-lg">
-          Chuẩn hóa
+          {copy.hubLine2}
         </text>
         {/* JSON Schema Pill */}
         <rect
@@ -336,7 +293,7 @@ const WorkflowInfographicStep01: React.FC<{ animateActive: boolean }> = ({
           strokeWidth="1"
         />
         <text x="307" y="197.5" textAnchor="middle" className="wf-svg-pill-text">
-          price · img · hook
+          {copy.hubPill}
         </text>
       </g>
 
@@ -369,13 +326,13 @@ const WorkflowInfographicStep01: React.FC<{ animateActive: boolean }> = ({
           strokeLinejoin="round"
         />
         <text x="489" y="164" textAnchor="middle" className="wf-svg-label">
-          Sẵn sàng
+          {copy.outLine1}
         </text>
         <text x="489" y="180" textAnchor="middle" className="wf-svg-label">
-          lắp ráp
+          {copy.outLine2}
         </text>
         <text x="489" y="196" textAnchor="middle" className="wf-svg-sub">
-          Zero re-shoot
+          {copy.outSub}
         </text>
       </g>
 
@@ -389,10 +346,10 @@ const WorkflowInfographicStep01: React.FC<{ animateActive: boolean }> = ({
         strokeWidth="1"
       />
       <text x="16" y="309" className="wf-svg-sub">
-        Nguồn đầu vào giữ nguyên từ team Marketing
+        {copy.bottomLeft}
       </text>
       <text x="544" y="309" textAnchor="end" className="wf-svg-meta">
-        FORMAT: CSV / PNG / MP4
+        {copy.bottomRight}
       </text>
     </svg>
   );
@@ -401,14 +358,15 @@ const WorkflowInfographicStep01: React.FC<{ animateActive: boolean }> = ({
 /* ──────────────────────────────────────────────────────────────────────────
  * INFOGRAPHIC 02: 1 Dữ Liệu Gốc → Nhận Diện + Safe-Zone → 5 Hook & 3 Tỷ Lệ
  * ────────────────────────────────────────────────────────────────────────── */
-const WorkflowInfographicStep02: React.FC<{ animateActive: boolean }> = ({
-  animateActive,
-}) => {
+const WorkflowInfographicStep02: React.FC<{
+  animateActive: boolean;
+  copy: DemoDictionary['workflow']['svg02'];
+}> = ({ animateActive, copy }) => {
   const hookItems = ['H01', 'H02', 'H03', 'H04', 'H05'];
   const ratioItems = [
-    { label: '9:16', platform: 'TikTok', x: 400, y: 179, w: 30, h: 48 },
-    { label: '4:5', platform: 'FB/IG', x: 444, y: 187, w: 34, h: 40 },
-    { label: '1:1', platform: 'Square', x: 492, y: 193, w: 34, h: 34 },
+    { label: '9:16', platform: copy.ratioPlatforms[0], x: 400, y: 179, w: 30, h: 48 },
+    { label: '4:5', platform: copy.ratioPlatforms[1], x: 444, y: 187, w: 34, h: 40 },
+    { label: '1:1', platform: copy.ratioPlatforms[2], x: 492, y: 193, w: 34, h: 34 },
   ];
 
   return (
@@ -438,10 +396,10 @@ const WorkflowInfographicStep02: React.FC<{ animateActive: boolean }> = ({
 
       {/* Top metadata */}
       <text x="16" y="22" className="wf-svg-meta">
-        PIPELINE // 02 · BATCH CLONE &amp; QA
+        {copy.topLeft}
       </text>
       <text x="544" y="22" textAnchor="end" className="wf-svg-meta-accent">
-        1 → 15 OUTPUTS
+        {copy.topRight}
       </text>
 
       {/* Connector: Input -> Filter */}
@@ -524,13 +482,13 @@ const WorkflowInfographicStep02: React.FC<{ animateActive: boolean }> = ({
           1×
         </text>
         <text x="28" y="156" className="wf-svg-label">
-          Dữ liệu
+          {copy.leftLine1}
         </text>
         <text x="28" y="172" className="wf-svg-label">
-          gốc
+          {copy.leftLine2}
         </text>
         <text x="28" y="186" className="wf-svg-sub">
-          Master Spec
+          {copy.leftSub}
         </text>
       </g>
 
@@ -580,10 +538,10 @@ const WorkflowInfographicStep02: React.FC<{ animateActive: boolean }> = ({
           <path d="M 308 168 L 308 175 L 301 175" fill="none" stroke="#FF7600" strokeWidth="1.5" />
 
           <text x="246" y="142" textAnchor="middle" className="wf-svg-label">
-            Quét Safe-Zone
+            {copy.scanTitle}
           </text>
           <text x="246" y="159" textAnchor="middle" className="wf-svg-sub">
-            Font · Layout · Biên
+            {copy.scanSub}
           </text>
 
           <motion.rect
@@ -613,7 +571,7 @@ const WorkflowInfographicStep02: React.FC<{ animateActive: boolean }> = ({
           strokeWidth="1"
         />
         <text x="246" y="209" textAnchor="middle" className="wf-svg-pass">
-          ✓ 0 lỗi đè chữ
+          {copy.passBadge}
         </text>
       </g>
 
@@ -630,10 +588,10 @@ const WorkflowInfographicStep02: React.FC<{ animateActive: boolean }> = ({
           strokeWidth="1"
         />
         <text x="400" y="64" className="wf-svg-label">
-          5 Hook A/B Test
+          {copy.clusterATitle}
         </text>
         <text x="400" y="79" className="wf-svg-sub">
-          Tách riêng 3 giây đầu
+          {copy.clusterASub}
         </text>
         {hookItems.map((h, i) => (
           <motion.g
@@ -693,7 +651,7 @@ const WorkflowInfographicStep02: React.FC<{ animateActive: boolean }> = ({
           strokeWidth="1"
         />
         <text x="400" y="172" className="wf-svg-label">
-          3 Tỷ lệ đa kênh
+          {copy.clusterBTitle}
         </text>
         {ratioItems.map((r, i) => (
           <g key={r.label}>
@@ -755,7 +713,7 @@ const WorkflowInfographicStep02: React.FC<{ animateActive: boolean }> = ({
           strokeWidth="1"
         />
         <text x="28" y="293" className="wf-svg-meta">
-          TỐC ĐỘ XUẤT XƯỞNG
+          {copy.speedLabel}
         </text>
         <rect x="176" y="285" width="244" height="8" rx="4" fill="rgba(255,255,255,0.1)" />
         <motion.rect
@@ -774,7 +732,7 @@ const WorkflowInfographicStep02: React.FC<{ animateActive: boolean }> = ({
           }
         />
         <text x="532" y="293" textAnchor="end" className="wf-svg-speed">
-          5–10 phút/bản
+          {copy.speedValue}
         </text>
       </g>
     </svg>
@@ -784,9 +742,10 @@ const WorkflowInfographicStep02: React.FC<{ animateActive: boolean }> = ({
 /* ──────────────────────────────────────────────────────────────────────────
  * INFOGRAPHIC 03: Biểu Đồ Giữ Chân 3s + TOP HOOK → Vòng Lặp Nhân Bản Mở Rộng
  * ────────────────────────────────────────────────────────────────────────── */
-const WorkflowInfographicStep03: React.FC<{ animateActive: boolean }> = ({
-  animateActive,
-}) => {
+const WorkflowInfographicStep03: React.FC<{
+  animateActive: boolean;
+  copy: DemoDictionary['workflow']['svg03'];
+}> = ({ animateActive, copy }) => {
   const baselineY = 228;
   const bars = [
     { id: 'H01', x: 54, hBase: 56, hAlt: 46, pct: '38%', win: false },
@@ -824,10 +783,10 @@ const WorkflowInfographicStep03: React.FC<{ animateActive: boolean }> = ({
 
       {/* Top meta */}
       <text x="16" y="22" className="wf-svg-meta">
-        PIPELINE // 03 · 3S RETENTION &amp; SCALE LOOP
+        {copy.topLeft}
       </text>
       <text x="544" y="22" textAnchor="end" className="wf-svg-meta-accent">
-        ITERATE &amp; WIN
+        {copy.topRight}
       </text>
 
       {/* Left Panel: 3-Second Retention Bar Chart */}
@@ -842,10 +801,10 @@ const WorkflowInfographicStep03: React.FC<{ animateActive: boolean }> = ({
         strokeWidth="1"
       />
       <text x="32" y="61" className="wf-svg-label">
-        Giữ chân 3 giây đầu
+        {copy.chartTitle}
       </text>
       <text x="32" y="76" className="wf-svg-sub">
-        Tỷ lệ 4 hướng Hook
+        {copy.chartSub}
       </text>
 
       {/* Chart grid lines */}
@@ -930,7 +889,7 @@ const WorkflowInfographicStep03: React.FC<{ animateActive: boolean }> = ({
           fill="#FF7600"
         />
         <text x="179" y="91.5" textAnchor="middle" className="wf-svg-badge-dark">
-          TOP HOOK
+          {copy.topHookBadge}
         </text>
       </motion.g>
 
@@ -970,17 +929,17 @@ const WorkflowInfographicStep03: React.FC<{ animateActive: boolean }> = ({
         />
         <circle cx="380" cy="98" r="3.5" fill="#FF7600" />
         <text x="390" y="101" className="wf-svg-meta-accent">
-          SCALE WINNER
+          {copy.scaleTag}
         </text>
         <text x="378" y="124" className="wf-svg-label">
-          Nhân bản biến thể
+          {copy.scaleLine1}
         </text>
         <text x="378" y="140" className="wf-svg-label">
-          mở rộng
+          {copy.scaleLine2}
         </text>
 
         {/* Derived winning variations */}
-        {['H03 · Giá sốc', 'H03 · Combo nhà', 'H03 · Flash 2H'].map((lbl, idx) => (
+        {copy.derivedLabels.map((lbl, idx) => (
           <motion.g
             key={lbl}
             animate={
@@ -1044,15 +1003,15 @@ const WorkflowInfographicStep03: React.FC<{ animateActive: boolean }> = ({
       <polygon points="165,254 170,245 175,254" fill="#FF7600" />
       <rect x="221" y="270" width="192" height="20" rx="999" fill="#0B0B0D" stroke="rgba(255,118,0,0.42)" strokeWidth="1" />
       <text x="317" y="283.5" textAnchor="middle" className="wf-svg-pill-text">
-        Vòng lặp tối ưu doanh thu
+        {copy.loopPill}
       </text>
 
       {/* Bottom meta caption */}
       <text x="16" y="309" className="wf-svg-sub">
-        Phản ứng nhanh theo số liệu quảng cáo thực tế
+        {copy.bottomLeft}
       </text>
       <text x="544" y="309" textAnchor="end" className="wf-svg-meta">
-        ROAS &amp; RETENTION LOOP
+        {copy.bottomRight}
       </text>
     </svg>
   );
@@ -1062,7 +1021,9 @@ const WorkflowInfographicStep03: React.FC<{ animateActive: boolean }> = ({
  * SINGLE STACKING CARD WRAPPER
  * ────────────────────────────────────────────────────────────────────────── */
 interface StackingCardProps {
-  item: WorkflowCardItem;
+  step: '01' | '02' | '03';
+  copy: WorkflowCardCopy;
+  workflowCopy: DemoDictionary['workflow'];
   index: 0 | 1 | 2;
   scaleMV: MotionValue<number>;
   scrimOpacityMV: MotionValue<number>;
@@ -1071,7 +1032,9 @@ interface StackingCardProps {
 }
 
 const WorkflowStackCard: React.FC<StackingCardProps> = ({
-  item,
+  step,
+  copy,
+  workflowCopy,
   index,
   scaleMV,
   scrimOpacityMV,
@@ -1085,7 +1048,7 @@ const WorkflowStackCard: React.FC<StackingCardProps> = ({
   return (
     <article
       className="workflow-stack-card"
-      data-step={item.step}
+      data-step={step}
       style={{ '--stack-idx': index } as React.CSSProperties}
     >
       <motion.div
@@ -1105,11 +1068,11 @@ const WorkflowStackCard: React.FC<StackingCardProps> = ({
           <div className="workflow-card__spine-left">
             <span className="workflow-card__spine-dot" aria-hidden="true" />
             <span className="type-mono-tag workflow-card__spine-label">
-              {item.spineLabel}
+              {copy.spineLabel}
             </span>
           </div>
           <span className="type-mono-tag workflow-card__spine-index">
-            STEP {item.step} / 03
+            {copy.spineIndex}
           </span>
         </div>
 
@@ -1117,31 +1080,40 @@ const WorkflowStackCard: React.FC<StackingCardProps> = ({
         <div className="workflow-card__body">
           <div className="workflow-card__copy">
             <div className="step-numeral" aria-hidden="true">
-              {item.step}
+              {step}
             </div>
             <div className="type-mono-tag workflow-card__mono">
-              {item.monoTag}
+              {copy.monoTag}
             </div>
-            <h3 className="step-title workflow-card__title">{item.title}</h3>
-            <p className="step-desc workflow-card__desc">{item.description}</p>
+            <h3 className="step-title workflow-card__title">{copy.title}</h3>
+            <p className="step-desc workflow-card__desc">{copy.description}</p>
             <div className="step-tag type-mono-tag workflow-card__tag">
-              {item.footerTag}
+              {copy.footerTag}
             </div>
           </div>
 
           <div
             className="workflow-card__visual"
             role="img"
-            aria-label={item.visualAriaLabel}
+            aria-label={copy.visualAriaLabel}
           >
-            {item.step === '01' && (
-              <WorkflowInfographicStep01 animateActive={animateActive} />
+            {step === '01' && (
+              <WorkflowInfographicStep01
+                animateActive={animateActive}
+                copy={workflowCopy.svg01}
+              />
             )}
-            {item.step === '02' && (
-              <WorkflowInfographicStep02 animateActive={animateActive} />
+            {step === '02' && (
+              <WorkflowInfographicStep02
+                animateActive={animateActive}
+                copy={workflowCopy.svg02}
+              />
             )}
-            {item.step === '03' && (
-              <WorkflowInfographicStep03 animateActive={animateActive} />
+            {step === '03' && (
+              <WorkflowInfographicStep03
+                animateActive={animateActive}
+                copy={workflowCopy.svg03}
+              />
             )}
           </div>
         </div>
@@ -1165,6 +1137,7 @@ const WorkflowStackCard: React.FC<StackingCardProps> = ({
 export const WorkflowStackingSection: React.FC<WorkflowStackingSectionProps> = ({
   reducedMotion,
 }) => {
+  const { t } = useDemoLocale();
   const [isMobile, setIsMobile] = useState<boolean>(false);
 
   // Non-sticky 0px anchors placed immediately before Card 02 and Card 03
@@ -1224,15 +1197,15 @@ export const WorkflowStackingSection: React.FC<WorkflowStackingSectionProps> = (
         <div className="section-header">
           <div>
             <div className="section-eyebrow type-mono-tag">
-              <span>04 // QUY TRÌNH PLUG-AND-PLAY</span>
+              <span>{t.workflow.eyebrow}</span>
             </div>
             <h2 className="section-title">
-              Tương thích 100% với cách làm việc hiện tại của{' '}
-              <span className="type-editorial-italic">các Brand</span>
+              {t.workflow.titlePrefix}{' '}
+              <span className="type-editorial-italic">{t.workflow.titleItalic}</span>
             </h2>
           </div>
           <p className="section-lead">
-            Không yêu cầu team Marketing học phần mềm mới hay thay đổi quy trình duyệt bài — chỉ cần gửi tài nguyên vốn có.
+            {t.workflow.lead}
           </p>
         </div>
 
@@ -1242,7 +1215,9 @@ export const WorkflowStackingSection: React.FC<WorkflowStackingSectionProps> = (
           }`}
         >
           <WorkflowStackCard
-            item={WORKFLOW_CARDS[0]}
+            step="01"
+            copy={t.workflow.cards[0]}
+            workflowCopy={t.workflow}
             index={0}
             scaleMV={scale01}
             scrimOpacityMV={scrim01}
@@ -1258,7 +1233,9 @@ export const WorkflowStackingSection: React.FC<WorkflowStackingSectionProps> = (
           />
 
           <WorkflowStackCard
-            item={WORKFLOW_CARDS[1]}
+            step="02"
+            copy={t.workflow.cards[1]}
+            workflowCopy={t.workflow}
             index={1}
             scaleMV={scale02}
             scrimOpacityMV={scrim02}
@@ -1274,7 +1251,9 @@ export const WorkflowStackingSection: React.FC<WorkflowStackingSectionProps> = (
           />
 
           <WorkflowStackCard
-            item={WORKFLOW_CARDS[2]}
+            step="03"
+            copy={t.workflow.cards[2]}
+            workflowCopy={t.workflow}
             index={2}
             scaleMV={scale03}
             scrimOpacityMV={scrim03}

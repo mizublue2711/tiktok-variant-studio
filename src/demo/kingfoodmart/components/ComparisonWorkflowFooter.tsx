@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { WorkflowStackingSection } from './WorkflowStackingSection';
+import { useDemoLocale } from '../i18n/context';
 
 export interface ComparisonWorkflowFooterProps {
   reducedMotion: boolean;
@@ -8,6 +9,7 @@ export interface ComparisonWorkflowFooterProps {
 export const ComparisonWorkflowFooter: React.FC<ComparisonWorkflowFooterProps> = ({
   reducedMotion,
 }) => {
+  const { t } = useDemoLocale();
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleCopyEmail = async () => {
@@ -28,15 +30,15 @@ export const ComparisonWorkflowFooter: React.FC<ComparisonWorkflowFooterProps> =
           <div className="section-header">
             <div>
               <div className="section-eyebrow type-mono-tag">
-                <span>03 // SO SÁNH HIỆU SUẤT SẢN XUẤT</span>
+                <span>{t.comparison.eyebrow}</span>
               </div>
               <h2 className="section-title">
-                Tại sao làm tay chậm ở bản sửa thứ hai, còn cỗ máy thắng ở{' '}
-                <span className="type-editorial-accent">tốc độ nhân bản?</span>
+                {t.comparison.titlePrefix}{' '}
+                <span className="type-editorial-accent">{t.comparison.titleAccent}</span>
               </h2>
             </div>
             <p className="section-lead">
-              Video đầu tiên có thể dựng thủ công, nhưng khi cần 11 biến thể A/B Test và 3 tỷ lệ cho lịch khuyến mãi dày đặc, quy trình thủ công trở thành nút cổ chai.
+              {t.comparison.lead}
             </p>
           </div>
 
@@ -44,52 +46,39 @@ export const ComparisonWorkflowFooter: React.FC<ComparisonWorkflowFooterProps> =
             <table className="comparison-table">
               <thead>
                 <tr>
-                  <th>Hạng mục</th>
-                  <th>Cách dựng thủ công hiện tại</th>
-                  <th className="col-engine">Hệ thống Tự động hóa (Plug-and-Play)</th>
+                  <th>{t.comparison.headers.criterion}</th>
+                  <th>{t.comparison.headers.manual}</th>
+                  <th className="col-engine">{t.comparison.headers.engine}</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td className="col-criterion">Tốc độ ra biến thể mới</td>
-                  <td className="col-manual">
-                    <span className="comparison-muted-val">1 – 2 tiếng / clip</span>
-                    <br />
-                    Phải mở lại file gốc, thay từng hình sản phẩm, căn chỉnh lại chữ và chờ xuất file.
-                  </td>
-                  <td className="col-engine">
-                    <span className="comparison-highlight">5 – 10 phút / clip</span>
-                    <br />
-                    Chỉ cần nhập thông tin deal mới, hệ thống tự lắp ráp hoàn chỉnh.
-                  </td>
-                </tr>
-                <tr>
-                  <td className="col-criterion">Thử nghiệm A/B Test (Đổi tệp khách)</td>
-                  <td className="col-manual">
-                    Thường chỉ làm 1–2 bản vì tốn công sửa lại toàn bộ phần mở đầu cho từng nhóm khách.
-                  </td>
-                  <td className="col-engine">
-                    <strong>Tách riêng 3 giây đầu (Hook)</strong> — Dễ dàng nhân bản 10+ biến thể (đánh vào giá rẻ, combo gia đình, hàng tươi sống) trên cùng 1 phần thân.
-                  </td>
-                </tr>
-                <tr>
-                  <td className="col-criterion">Định dạng đa kênh (TikTok, FB, IG)</td>
-                  <td className="col-manual">
-                    Cắt khung thủ công hoặc thêm 2 dải nền mờ 2 bên làm giảm tính thẩm mỹ trên Facebook/IG.
-                  </td>
-                  <td className="col-engine">
-                    <strong>Tự động tái bố cục tràn viền 100% cho cả 9:16, 4:5 và 1:1</strong> — sắc nét ở mọi vị trí hiển thị.
-                  </td>
-                </tr>
-                <tr>
-                  <td className="col-criterion">Kiểm soát lỗi hiển thị (Safe-Zone)</td>
-                  <td className="col-manual">
-                    Kiểm tra bằng mắt thường nên dễ bị nút Like/Share của TikTok che mất bảng giá khi chạy gấp.
-                  </td>
-                  <td className="col-engine">
-                    <strong>Tự động khóa vùng an toàn &amp; quét lỗi định dạng trước khi xuất file</strong> — đảm bảo 0 lỗi chồng lấn.
-                  </td>
-                </tr>
+                {t.comparison.rows.map((row, idx) => (
+                  <tr key={row.criterion}>
+                    <td className="col-criterion">{row.criterion}</td>
+                    <td className="col-manual" data-label={t.comparison.headers.manual}>
+                      {row.manualValue && (
+                        <>
+                          <span className="comparison-muted-val">{row.manualValue}</span>
+                          <br />
+                        </>
+                      )}
+                      {row.manualBody}
+                    </td>
+                    <td className="col-engine" data-label={t.comparison.headers.engine}>
+                      {idx === 0 ? (
+                        <>
+                          <span className="comparison-highlight">{row.engineStrong}</span>
+                          <br />
+                          {row.engineBody}
+                        </>
+                      ) : (
+                        <>
+                          <strong>{row.engineStrong}</strong> {row.engineBody}
+                        </>
+                      )}
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -104,20 +93,20 @@ export const ComparisonWorkflowFooter: React.FC<ComparisonWorkflowFooterProps> =
         <div className="layout-shell">
           <div className="glass-panel hud-brackets closing-card">
             <div className="type-mono-tag" style={{ color: 'var(--accent)', marginBottom: 14 }}>
-              05 // SẴN SÀNG TRIỂN KHAI THỰC TẾ
+              {t.closing.eyebrow}
             </div>
 
             <h2 className="closing-title">
-              Sẵn sàng đưa vào chạy thử nghiệm ngay cho{' '}
-              <span className="type-editorial-accent">chiến dịch tiếp theo</span>
+              {t.closing.titlePrefix}{' '}
+              <span className="type-editorial-accent">{t.closing.titleAccent}</span>
             </h2>
 
             <p className="closing-quote">
-              “Đây là bản thử nghiệm dựng từ dữ liệu công khai của chiến dịch Đại tiệc cuối năm Kingfoodmart. Khi đồng hành cùng team, hệ thống này sẽ đóng vai trò một{' '}
+              {t.closing.quoteBefore}{' '}
               <strong style={{ color: 'var(--fg)', fontStyle: 'normal' }}>
-                trạm tăng tốc độc lập
+                {t.closing.quoteHighlight}
               </strong>
-              : không làm thay đổi quy trình hiện tại của các brand, nhưng giúp nhân bản nhanh các biến thể video để team liên tục chạy test và tối ưu doanh thu thực tế.”
+              {t.closing.quoteAfter}
             </p>
 
             <div className="closing-actions">
@@ -130,8 +119,8 @@ export const ComparisonWorkflowFooter: React.FC<ComparisonWorkflowFooterProps> =
                 <span className="btn-roll__fill" aria-hidden="true" />
                 <span className="btn-roll__viewport">
                   <span className="btn-roll__track">
-                    <span>Mở Portfolio chính</span>
-                    <span aria-hidden="true">Mở Portfolio chính</span>
+                    <span>{t.closing.portfolioBtn}</span>
+                    <span aria-hidden="true">{t.closing.portfolioBtn}</span>
                   </span>
                 </span>
                 <span className="btn-roll__icon" aria-hidden="true">↗</span>
@@ -146,8 +135,8 @@ export const ComparisonWorkflowFooter: React.FC<ComparisonWorkflowFooterProps> =
                 <span className="btn-roll__fill" aria-hidden="true" />
                 <span className="btn-roll__viewport">
                   <span className="btn-roll__track">
-                    <span>Xem CV &amp; Liên hệ</span>
-                    <span aria-hidden="true">Xem CV &amp; Liên hệ</span>
+                    <span>{t.closing.cvBtn}</span>
+                    <span aria-hidden="true">{t.closing.cvBtn}</span>
                   </span>
                 </span>
                 <span className="btn-roll__icon" aria-hidden="true">↗</span>
@@ -155,7 +144,7 @@ export const ComparisonWorkflowFooter: React.FC<ComparisonWorkflowFooterProps> =
             </div>
 
             <div className="closing-footnote">
-              <span className="type-mono-tag">KINGFOODMART CAMPAIGN ENGINE · DEMO BY THUY VU</span>
+              <span className="type-mono-tag">{t.closing.footnoteTag}</span>
               <button
                 type="button"
                 id="copy-email-btn"
@@ -163,9 +152,7 @@ export const ComparisonWorkflowFooter: React.FC<ComparisonWorkflowFooterProps> =
                 onClick={handleCopyEmail}
               >
                 <span id="copy-email-label">
-                  {copiedEmail
-                    ? '✓ Đã sao chép: mizu2711@gmail.com'
-                    : 'Sao chép email: mizu2711@gmail.com'}
+                  {copiedEmail ? t.closing.copyEmailDone : t.closing.copyEmailBtn}
                 </span>
               </button>
             </div>

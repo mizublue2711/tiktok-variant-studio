@@ -232,8 +232,8 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     groupId: 'deal-shock',
     presetId: 'price-shock',
     hookLabel: 'Hook 01 · Online',
-    title: 'Xe đẩy 3D nền #FFD2BB -50%',
-    shortDesc: 'Nền kem ấm thương hiệu KINGFOODMART, nổi bật mức giảm -50% & Freeship.',
+    title: 'Xe đẩy 3D nền kem ấm -50%',
+    shortDesc: 'Nền kem ấm thương hiệu Kingfoodmart, nổi bật mức giảm -50% & Freeship.',
     badge: '-50%',
     eyebrow: 'ĐẠI TIỆC CUỐI NĂM',
     subline: 'GIẢM ĐẾN 50% · FREESHIP ONLINE',
@@ -283,7 +283,7 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     presetId: 'combo-save',
     hookLabel: 'Hook 03 · Giỏ cam',
     title: 'Giỏ xách cam + Mặt tiền siêu thị -40%',
-    shortDesc: 'Phối cảnh mặt tiền KINGFOODMART kèm giỏ cam 3D đầy món tiệc Cá Saba -40%.',
+    shortDesc: 'Phối cảnh mặt tiền Kingfoodmart kèm giỏ cam 3D đầy món tiệc Cá Saba -40%.',
     badge: '-40%',
     eyebrow: 'MÓN NGON BÀN TIỆC · CÁ SABA',
     subline: 'TIẾT KIỆM 46.000Đ · GIÁ SỐC 69K',
@@ -307,8 +307,8 @@ export const VARIANTS: Record<VariantId, VariantConfig> = {
     groupId: 'market-party',
     presetId: 'combo-save',
     hookLabel: 'Hook 05 · Siêu thị',
-    title: 'Xe đẩy 3D + Mặt tiền kingfood.png -50%',
-    shortDesc: 'Nhấn nhận diện điểm bán KINGFOODMART kết hợp xe đẩy combo cuối năm -50%.',
+    title: 'Xe đẩy 3D + Mặt tiền siêu thị -50%',
+    shortDesc: 'Nhấn nhận diện điểm bán Kingfoodmart kết hợp xe đẩy combo cuối năm -50%.',
     badge: '-50%',
     eyebrow: 'GIỎ HÀNG ĐẠI TIỆC',
     subline: 'CHỐT ĐƠN HÔM NAY · ĐỦ ĐẦY MÓN',
@@ -389,7 +389,7 @@ export const LOBBY_ITEMS: LobbyItem[] = [
     id: 'lobby-v05-9x16',
     variantId: 'v05',
     ratioKey: '9:16',
-    title: 'Xe đẩy 3D nền kem #FFD2BB',
+    title: 'Xe đẩy 3D nền kem thương hiệu',
     tag: 'V05 · HOOK 01',
     badge: '-50%',
     videoUrl: VARIANTS.v05.videoUrl,
@@ -448,14 +448,14 @@ export const LOBBY_ITEMS: LobbyItem[] = [
 ];
 
 export const RAIL_STEPS: readonly RailStepConfig[] = [
-  { id: 1, code: '01 · 00%', label: 'Đỉnh BG & Chữ', shortLabel: 'Đỉnh', start: 0.0, end: 0.25 },
-  { id: 2, code: '02 · 25%', label: 'Rơi qua Mặt Tiền', shortLabel: 'Rơi', start: 0.25, end: 0.5 },
-  { id: 3, code: '03 · 50%', label: 'Mốc Sàn Xanh', shortLabel: 'Sàn', start: 0.5, end: 0.75 },
-  { id: 4, code: '04 · 75%', label: 'Menu Giảm Giá', shortLabel: 'Menu', start: 0.75, end: 1.0 },
+  { id: 1, code: '01 · 00%', label: 'Nền đầu & Tiêu đề', shortLabel: 'Mở đầu', start: 0.0, end: 0.25 },
+  { id: 2, code: '02 · 25%', label: 'Rơi qua mặt tiền', shortLabel: 'Sản phẩm', start: 0.25, end: 0.5 },
+  { id: 3, code: '03 · 50%', label: 'Cố định sàn xanh', shortLabel: 'Hộp quà', start: 0.5, end: 0.75 },
+  { id: 4, code: '04 · 75%', label: 'Hoàn thiện Deal', shortLabel: 'Giao diện', start: 0.75, end: 1.0 },
 ];
 
 export const RECEIPT_ITEMS: readonly ReceiptItemConfig[] = [
   { label: 'Gạo ST25 túi 3kg', price: 'GIÁ SỐC' },
-  { label: 'Cá saba Nauy 300g', price: '69.000đ' },
+  { label: 'Cá Saba Na Uy 300g', price: '69.000đ' },
   { label: 'Nước mắm Hồng Hạnh', price: '33.000đ' },
 ];

@@ -13,9 +13,9 @@ import {
   HOOK05_BANNER_URL,
   HOOK05_STORE_BG_TALL_URL,
   RAIL_STEPS,
-  RECEIPT_ITEMS,
 } from '../data';
 import { AlphaSequenceCanvas } from './AlphaSequenceCanvas';
+import { useDemoLocale } from '../i18n/context';
 
 export interface ScrollytellingRailProps {
   isActive: boolean;
@@ -46,6 +46,7 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
   isActive,
   reducedMotion,
 }) => {
+  const { t } = useDemoLocale();
   const trackRef = useRef<HTMLDivElement | null>(null);
   const bgContainerRef = useRef<HTMLDivElement | null>(null);
   const bgImgRef = useRef<HTMLImageElement | null>(null);
@@ -172,14 +173,14 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
     setProgressPct((prev) => (prev !== nextPct ? nextPct : prev));
   });
 
-  const activeStepMeta = RAIL_STEPS[activeStep - 1] ?? RAIL_STEPS[0];
+  const activeStepCopy = t.rail.steps[activeStep];
 
   // Reduced-motion static fallback: locked cleanly on 50/50 storefront + blue floor
   if (reducedMotion) {
     return (
       <section
         className="scroll-rail scroll-rail--static"
-        aria-label="Sân khấu lắp ráp 4 nấc Kingfoodmart"
+        aria-label={t.rail.ariaLabelStatic}
         data-active-step="4"
       >
         <div className="rail-static-stage">
@@ -193,10 +194,10 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
           </div>
           <div className="rail-static-inner layout-shell">
             <div className="type-mono-tag" style={{ color: 'var(--accent)' }}>
-              01–04 // TỪ 1 DỮ LIỆU GỐC → LẮP RÁP TỰ ĐỘNG
+              {t.rail.staticMeta}
             </div>
             <h2 className="rail-static-title">
-              TỪ 1 DỮ LIỆU GỐC · LẮP RÁP TỰ ĐỘNG
+              {t.rail.staticTitle}
             </h2>
             <div className="rail-static-cart">
               <AlphaSequenceCanvas
@@ -209,7 +210,7 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
                 reducedMotion
                 staticFrameIndex={CART_SEQUENCE_URLS.length - 1}
                 className="rail-cart-canvas"
-                ariaLabel="Xe đẩy 3D Kingfoodmart đã đầy hàng và mở hộp quà trên nền sàn xanh"
+                ariaLabel={t.rail.staticCartAria}
               />
             </div>
           </div>
@@ -222,7 +223,7 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
     <section
       ref={trackRef}
       className="scroll-rail"
-      aria-label="Hành trình lắp ráp full-screen 4 nấc Kingfoodmart"
+      aria-label={t.rail.ariaLabel}
       data-active-step={activeStep}
       data-progress-pct={progressPct}
     >
@@ -257,7 +258,7 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
             style={{ opacity: headlineMetaOpacity }}
           >
             <span className="ac-rec-dot" aria-hidden="true" />
-            <span>KFM-HOOK-05 · PAN DỌC FULL BG XUỐNG SÀN XANH</span>
+            <span>{t.rail.partingMeta}</span>
           </motion.div>
 
           <div className="parting-headline__row">
@@ -265,7 +266,7 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
               className="parting-headline__half parting-headline__left"
               style={{ x: leftHeadlineX, opacity: headlineOpacity }}
             >
-              TỪ 1 DỮ LIỆU GỐC
+              {t.rail.partingLeft}
             </motion.span>
             <motion.span
               className="parting-headline__divider"
@@ -278,7 +279,7 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
               className="parting-headline__half parting-headline__right"
               style={{ x: rightHeadlineX, opacity: headlineOpacity }}
             >
-              LẮP RÁP TỰ ĐỘNG
+              {t.rail.partingRight}
             </motion.span>
           </div>
         </div>
@@ -298,7 +299,7 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
               useImageBitmap={false}
               reducedMotion={false}
               className="rail-cart-canvas"
-              ariaLabel="Xe đẩy 3D Kingfoodmart đón 7 sản phẩm giảm giá và hộp quà mở nắp trên sàn xanh"
+              ariaLabel={t.rail.liveCartAria}
             />
           )}
         </motion.div>
@@ -310,7 +311,7 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
           aria-hidden={activeStep < 2 || activeStep > 3}
         >
           <span className="rail-drop-chip__val">-40%</span>
-          <span className="rail-drop-chip__label">Cá Saba Nauy</span>
+          <span className="rail-drop-chip__label">{t.rail.chipLeftLabel}</span>
         </motion.div>
 
         <motion.div
@@ -319,7 +320,7 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
           aria-hidden={activeStep !== 3}
         >
           <span className="rail-drop-chip__val">-50%</span>
-          <span className="rail-drop-chip__label">Lì xì Hộp Quà 3D</span>
+          <span className="rail-drop-chip__label">{t.rail.chipRightLabel}</span>
         </motion.div>
 
         {/* ─── LỚP 4: NẤC 4 ENLARGED UI OVERLAYS HUGGED CLOSE TO THE CART ─── */}
@@ -335,7 +336,7 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
                 alt="Kingfoodmart"
                 className="rail-ui-header__logo"
               />
-              <span className="rail-ui-header__deal">DEAL</span>
+              <span className="rail-ui-header__deal">{t.rail.uiDealLabel}</span>
             </div>
           </motion.div>
 
@@ -346,7 +347,7 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
           >
             <img
               src={HOOK05_BANNER_URL}
-              alt="Giỏ hàng đại tiệc -50% · Chốt đơn hôm nay · Đủ đầy món"
+              alt={t.rail.uiBannerAlt}
               className="rail-ui-banner__img"
             />
           </motion.div>
@@ -357,9 +358,9 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
             style={{ x: receiptX, opacity: receiptOpacity }}
           >
             <div className="rail-receipt-card">
-              <div className="rail-receipt-card__head">COMBO ĐẠI TIỆC</div>
+              <div className="rail-receipt-card__head">{t.rail.receiptHead}</div>
               <div className="rail-receipt-card__list">
-                {RECEIPT_ITEMS.map((item) => (
+                {t.rail.receiptItems.map((item) => (
                   <div key={item.label} className="rail-receipt-card__row">
                     <span>{item.label}</span>
                     <strong>{item.price}</strong>
@@ -367,8 +368,8 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
                 ))}
               </div>
               <div className="rail-receipt-card__total">
-                <span>GIẢM ĐẾN</span>
-                <strong>50%</strong>
+                <span>{t.rail.receiptTotalLabel}</span>
+                <strong>{t.rail.receiptTotalValue}</strong>
               </div>
             </div>
             <svg
@@ -383,7 +384,7 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
         </div>
 
         {/* ─── LỚP 5A: DESKTOP VERTICAL SCROLL RULER (0% -> 100%, LEFT EDGE) ─── */}
-        <aside className="scroll-ruler" aria-label="Thước đo tiến trình cuộn 4 nấc">
+        <aside className="scroll-ruler" aria-label={t.rail.rulerAriaLabel}>
           <div className="scroll-ruler__pct type-mono-tag">
             {String(progressPct).padStart(2, '0')}%
           </div>
@@ -408,6 +409,7 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
 
             <ol className="scroll-ruler__steps">
               {RAIL_STEPS.map((step) => {
+                const stepCopy = t.rail.steps[step.id];
                 const isCurrent = step.id === activeStep;
                 const isPassed = step.id < activeStep;
                 return (
@@ -419,8 +421,8 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
                   >
                     <span className="scroll-ruler__dot" aria-hidden="true" />
                     <span className="scroll-ruler__text">
-                      <span className="scroll-ruler__code">{step.code}</span>
-                      <span className="scroll-ruler__label">{step.label}</span>
+                      <span className="scroll-ruler__code">{stepCopy.code}</span>
+                      <span className="scroll-ruler__label">{stepCopy.label}</span>
                     </span>
                   </li>
                 );
@@ -433,7 +435,7 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
         <div className="scroll-ruler-mobile" aria-hidden="true">
           <div className="scroll-ruler-mobile__row">
             <span className="scroll-ruler-mobile__active">
-              <strong>{activeStepMeta.code}</strong> · {activeStepMeta.label}
+              <strong>{activeStepCopy.code}</strong> · {activeStepCopy.label}
             </span>
             <span className="scroll-ruler-mobile__pct">
               {String(progressPct).padStart(2, '0')}%
@@ -446,14 +448,17 @@ export const ScrollytellingRail: React.FC<ScrollytellingRailProps> = ({
             />
           </div>
           <div className="scroll-ruler-mobile__dots">
-            {RAIL_STEPS.map((step) => (
-              <span
-                key={step.id}
-                className={`scroll-ruler-mobile__chip${step.id === activeStep ? ' is-active' : ''}`}
-              >
-                0{step.id} {step.shortLabel}
-              </span>
-            ))}
+            {RAIL_STEPS.map((step) => {
+              const stepCopy = t.rail.steps[step.id];
+              return (
+                <span
+                  key={step.id}
+                  className={`scroll-ruler-mobile__chip${step.id === activeStep ? ' is-active' : ''}`}
+                >
+                  0{step.id} {stepCopy.shortLabel}
+                </span>
+              );
+            })}
           </div>
         </div>
       </div>
